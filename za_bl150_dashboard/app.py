@@ -152,16 +152,16 @@ def _encode_words(data):
 
 # --------------------------------------------------------------------------
 # ISDU access library LB000
-#   area 700..723:  [cmd, index, sub, len, flag, 0, 0, 0, data words...]
-#   cmd 0 = read, cmd 1 = write.  Trigger: 603=1, 611 0 -> 1.
-#   Result: 613 = 2 (read done) / 4 (write done), 614 = ISDU error code, 617 = flag.
+#   area 700..723:  [channel, index, sub, len, flag, 0, 0, 0, data words...]
+#   Trigger reg 611: 1 = read, 2 = write.  Reg 603 = 1 selects LB000.
+#   Result: 613 = 2 (done), 614 = ISDU error code, 617 = flag.
 # --------------------------------------------------------------------------
-def _run_area(area_regs):
+def _run_area(area_regs, trigger=1):
     area_regs = list(area_regs) + [0] * (AREA_LEN - len(area_regs))
     write_regs(AREA_BASE, area_regs[:AREA_LEN])
     write_regs(REG_CTL_TARGET, [ISDU_TARGET])
     write_regs(REG_TRIGGER, [0])
-    write_regs(REG_TRIGGER, [1])
+    write_regs(REG_TRIGGER, [trigger])
     time.sleep(0.03)
     result = 0
     deadline = time.time() + 2.5
@@ -208,7 +208,7 @@ def isdu_write(index, sub, data):
         raise SensorError("ISDU payload too long (%d bytes)" % len(data))
     regs = [PORT_NO, index, sub, len(data), 1, 0, 0, 0] + _encode_words(data)
     with _io_lock:
-        result, err, flag, _echo = _run_area(regs)
+        result, err, flag, _echo = _run_area(regs, 2)
     return result, err, flag
 
 

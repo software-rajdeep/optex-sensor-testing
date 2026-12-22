@@ -608,8 +608,8 @@
   }
 
   function handleWriteError(key, d) {
-    let msg = d.error || "write failed";
-    if (d.isdu_error != null) {
+    let msg = d.error || d.message || "write failed";
+    if (d.isdu_error) {
       msg = "ISDU error 0x" + Number(d.isdu_error).toString(16).toUpperCase().padStart(4, "0") +
         " (" + (d.isdu_error_text || "rejected by sensor/master") + ")";
     }
