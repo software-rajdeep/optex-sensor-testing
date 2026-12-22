@@ -143,11 +143,19 @@ def _unswap(data):
 
 
 def _encode_words(data):
-    """Little-endian byte stream -> master register words (16-bit words, byte-swapped)."""
+    """Little-endian ISDU payload -> LB000 data registers.
+
+    Empirically the UR-ES16DT LB000 write area takes 16-bit words in reverse
+    data order, each word big-endian, e.g.:
+      int16 raw 5 (05 00)        -> [0x0500]
+      int32 raw 1 (01 00 00 00)  -> [0x0000, 0x0100]
+      uint8 raw 1 (01)           -> [0x0001]
+    """
     if len(data) % 2:
-        data += b"\x00"
-    payload = _unswap(data)
-    return list(struct.unpack(">" + "H" * (len(payload) // 2), payload))
+        data = b"\x00" + data          # left-pad odd payloads (uint8)
+    words = [(data[i] << 8) | data[i + 1] for i in range(0, len(data) - 1, 2)]
+    words.reverse()
+    return words
 
 
 # --------------------------------------------------------------------------
@@ -637,8 +645,8 @@ class Handler(BaseHTTPRequestHandler):
                         return self._send(502, {"ok": False, "error": str(exc)}, "application/json")
                     if err:
                         break
-                    time.sleep(0.10)
-                    deadline = time.time() + 0.8
+                    time.sleep(0.30)
+                    deadline = time.time() + 2.5
                     while True:
                         try:
                             cand = read_param(it)
@@ -651,12 +659,12 @@ class Handler(BaseHTTPRequestHandler):
                             break
                         if time.time() >= deadline:
                             break
-                        time.sleep(0.08)
+                        time.sleep(0.25)
                     if match:
                         break
                     # Sensor occasionally drops a write when writes are rapid;
                     # send it again after a short pause.
-                    time.sleep(0.15)
+                    time.sleep(0.30)
                 if dec is None:
                     try:
                         dec = read_param(it)
