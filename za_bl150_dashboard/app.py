@@ -620,18 +620,52 @@ class Handler(BaseHTTPRequestHandler):
                 payload = encode_value(it, value)
             except SensorError as exc:
                 return self._send(400, {"ok": False, "error": str(exc)}, "application/json")
-            try:
-                result, err, flag = isdu_write(index, sub, payload)
-            except Exception as exc:
-                return self._send(502, {"ok": False, "error": str(exc)}, "application/json")
-            # Always read back so the page shows what the sensor really holds.
-            try:
-                dec = read_param(it)
-            except Exception as exc:
-                dec = {"raw": None, "value": None, "text": None,
-                       "ts": time.time(), "error": str(exc)}
-            _store_param(it["key"], dec)
             want = decode_value(it, payload)
+            # The sensor applies an ISDU write asynchronously: an immediate
+            # read-back can still return the old value (or a transient value
+            # from the master's shared ISDU buffer).  Hold the I/O lock across
+            # write + verify and poll the read-back until it matches or times out.
+            with _io_lock:
+                result = err = flag = None
+                dec = None
+                last_exc = None
+                match = False
+                for attempt in range(3):
+                    try:
+                        result, err, flag = isdu_write(index, sub, payload)
+                    except Exception as exc:
+                        return self._send(502, {"ok": False, "error": str(exc)}, "application/json")
+                    if err:
+                        break
+                    time.sleep(0.10)
+                    deadline = time.time() + 0.8
+                    while True:
+                        try:
+                            cand = read_param(it)
+                            dec = cand
+                            last_exc = None
+                        except Exception as exc:
+                            last_exc = exc
+                        if dec and dec.get("raw") == want.get("raw") and dec.get("text") == want.get("text"):
+                            match = True
+                            break
+                        if time.time() >= deadline:
+                            break
+                        time.sleep(0.08)
+                    if match:
+                        break
+                    # Sensor occasionally drops a write when writes are rapid;
+                    # send it again after a short pause.
+                    time.sleep(0.15)
+                if dec is None:
+                    try:
+                        dec = read_param(it)
+                    except Exception as exc:
+                        last_exc = exc
+                if dec is None:
+                    dec = {"raw": None, "value": None, "text": None,
+                           "ts": time.time(), "error": str(last_exc)}
+            _store_param(it["key"], dec)
             applied = dec.get("raw") == want.get("raw") and dec.get("text") == want.get("text")
             if err:
                 msg = "master returned ISDU error 0x%04X (%s)" % (
