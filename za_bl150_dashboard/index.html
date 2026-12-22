@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPTEX ZA-BL150 · Sensor Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">OP</div>
+      <div>
+        <h1>OPTEX ZA-BL150 <span class="tag">20722</span></h1>
+        <p class="sub">BGS Laser Sensor · IO-Link · via OPTEX UR-ES16DT master</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div id="conn" class="pill pill-off">Connecting…</div>
+      <div class="updated">Updated <span id="updated">—</span></div>
+      <button id="refreshBtn" class="btn btn-ghost-light" title="Re-read every parameter from the sensor">Refresh all</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- master / device notice -->
+  <div id="notice" class="notice hidden"></div>
+
+  <!-- live reading -->
+  <section class="grid-live">
+    <div class="card measure-card">
+      <div class="card-head">
+        <h2>Live measurement <span class="muted">MDC</span></h2>
+        <span class="live-dot"><i></i> live</span>
+      </div>
+      <div class="measure-body">
+        <div class="measure-value" id="m_value">—</div>
+        <div class="measure-meta" id="m_meta">waiting for the sensor…</div>
+        <div class="range-wrap">
+          <div class="range-labels"><span id="r_min">—</span><span>measured distance</span><span id="r_max">—</span></div>
+          <div class="range-track"><div class="range-fill" id="r_fill"></div><div class="range-marker" id="r_marker"></div></div>
+        </div>
+      </div>
+      <div class="chip-row" id="signal_chips">
+        <span class="chip" id="c_ssc1">SSC.1 —</span>
+        <span class="chip" id="c_ssc2">SSC.2 —</span>
+        <span class="chip" id="c_laser">Laser —</span>
+        <span class="chip" id="c_dev">Device —</span>
+      </div>
+    </div>
+
+    <div class="card device-card">
+      <div class="card-head"><h2>Device identity</h2></div>
+      <dl class="kv">
+        <dt>Vendor</dt><dd id="id_vendor">—</dd>
+        <dt>Product</dt><dd id="id_product">—</dd>
+        <dt>Product text</dt><dd id="id_text">—</dd>
+        <dt>Serial number</dt><dd id="id_serial">—</dd>
+        <dt>Hardware / firmware</dt><dd id="id_versions">—</dd>
+        <dt>Master</dt><dd id="id_master">—</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- read-only monitoring readings -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Monitoring readings <span class="badge badge-ro">Read-only</span></h2>
+      <span class="muted small">auto-refreshed from the sensor</span>
+    </div>
+    <div class="reading-grid">
+      <div class="reading"><span>Temperature</span><b id="rd_temp">—</b></div>
+      <div class="reading"><span>Input voltage</span><b id="rd_volt">—</b></div>
+      <div class="reading"><span>Total operating time</span><b id="rd_op_total">—</b></div>
+      <div class="reading"><span>Operating time</span><b id="rd_op">—</b></div>
+      <div class="reading"><span>Laser operating time</span><b id="rd_op_laser">—</b></div>
+      <div class="reading"><span>Maintenance days left</span><b id="rd_maint">—</b></div>
+      <div class="reading"><span>Laser lifetime left</span><b id="rd_life">—</b></div>
+      <div class="reading"><span>Peak distance</span><b id="rd_peak">—</b></div>
+      <div class="reading"><span>Bottom distance</span><b id="rd_bottom">—</b></div>
+      <div class="reading"><span>Edge hold</span><b id="rd_hold">—</b></div>
+      <div class="reading"><span>Count / OUT2 count</span><b id="rd_count">—</b></div>
+      <div class="reading"><span>Zero offset</span><b id="rd_zero">—</b></div>
+    </div>
+  </section>
+
+  <!-- summary strip -->
+  <section class="summary-strip">
+    <div class="sum-box"><span>Writable parameters</span><b id="sum_rw" class="navy">—</b></div>
+    <div class="sum-box"><span>Read-only parameters</span><b id="sum_ro" class="slate">—</b></div>
+    <div class="sum-box"><span>Values read</span><b id="sum_progress">—</b></div>
+    <div class="sum-box"><span>Master status</span><b id="sum_status" class="smallb">—</b></div>
+  </section>
+
+  <!-- tabs -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="menu">Setting menu (photo)</button>
+    <button class="tab" data-tab="all">All parameters</button>
+    <button class="tab" data-tab="rw">Writable inputs</button>
+    <button class="tab" data-tab="ro">Read-only</button>
+    <button class="tab" data-tab="manual">Manual reference</button>
+  </nav>
+
+  <section class="panel" id="panel-all">
+    <div id="menuInfo" class="notice hidden"></div>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search parameter, index or description…">
+      <select id="groupFilter"><option value="">All groups</option></select>
+      <span class="legend"><span class="badge badge-rw">Writable</span> input &amp; write to sensor</span>
+      <span class="legend"><span class="badge badge-ro">Read-only</span> value only, no input</span>
+    </div>
+    <div class="table-wrap">
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th style="width:24%">Parameter</th>
+            <th style="width:17%">Live value</th>
+            <th style="width:9%">Access</th>
+            <th style="width:19%">Range / options</th>
+            <th style="width:7%">Default</th>
+            <th style="width:24%">Input</th>
+          </tr>
+        </thead>
+        <tbody id="paramBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-manual">
+    <div class="card">
+      <div class="card-head">
+        <h2>ZA-BL150 Setting Menu — manual reference</h2>
+        <span class="muted small">transcribed from the supplied photo; the IODD V1.33 is used for exact IO-Link validation</span>
+      </div>
+      <div class="manual-layout">
+        <div class="manual-tables">
+          <h3>Table 1 — Setting menu list (first / second level)</h3>
+          <table class="ref-table">
+            <thead><tr><th>Menu</th><th>Setting / range</th><th>Default</th><th>Writable</th></tr></thead>
+            <tbody>
+              <tr><td>P1 NO, NC</td><td>NO / NC</td><td>NO</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>P2 Response Time</td><td>1 / 10 / 20 / 50 ms</td><td>50 ms</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>P3 Delay Mode</td><td>OFF / ON Delay / OFF Delay / One-shot</td><td>OFF</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>P4 Delay Time</td><td>0 – 9999 ms</td><td>5 ms</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>P5 Hysteresis</td><td>BL150: 0.1 – 99.9 mm (model dependent)</td><td>1 mm</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>P6 Applications</td><td>Auto / High Sensitivity / Fixed High Sensitivity</td><td>Auto</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>P7 Input</td><td>Laser OFF / Laser ON / Teach / Zero set / Count reset / Synchronous</td><td>Laser OFF</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>P8 Output / display</td><td>Output function, display language, eco, logo</td><td>—</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>P9 Initialization</td><td>Initialization / factory settings / count reset</td><td>—</td><td><span class="badge badge-rw">Input</span></td></tr>
+            </tbody>
+          </table>
+
+          <h3>Table 2 — [PA]-[K1] Function</h3>
+          <table class="ref-table">
+            <thead><tr><th>Menu</th><th>Setting / range</th><th>Default</th><th>Writable</th></tr></thead>
+            <tbody>
+              <tr><td>C1 Applications</td><td>Invert / Standard</td><td>Standard</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>C2 Peak/Bottom</td><td>Peak distance / bottom distance hold</td><td>—</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>C3 Zero-set Teach</td><td>Enable / Disable</td><td>Enable</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>C4 Zero set</td><td>ON / OFF</td><td>ON</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>C5 Hysteresis</td><td>BL150: 0.1 – 99.9 mm</td><td>1 mm</td><td><span class="badge badge-rw">Input</span></td></tr>
+            </tbody>
+          </table>
+
+          <h3>Table 3 — [PA]-[K2] Maintenance</h3>
+          <table class="ref-table">
+            <thead><tr><th>Menu</th><th>Setting / range</th><th>Default</th><th>Writable</th></tr></thead>
+            <tbody>
+              <tr><td>E1 Maintenance Days</td><td>0 – 5000 days</td><td>5000</td><td><span class="badge badge-ro">Read-only</span> (monitor)</td></tr>
+              <tr><td>E2 Maintenance Event</td><td>0 – 5000 days</td><td>0</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>E3 Laser Lifetime</td><td>0 – 5000 days</td><td>5000</td><td><span class="badge badge-ro">Read-only</span> (monitor)</td></tr>
+              <tr><td>E4 Laser Lifetime Event</td><td>0 – 5000 days</td><td>0</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>E5 Total Operating Time</td><td>seconds</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>E6 Operating Time</td><td>seconds</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>E7 Laser Operating Time</td><td>seconds</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>E8 Temperature</td><td>°C</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>E9 Input Voltage</td><td>V</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>E10 Model Name</td><td>ZA-BL150</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>E11 Serial Number</td><td>2552207220001L</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>E12 Firmware Version</td><td>22.1</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>E13 Error</td><td>error information</td><td>0</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>E14 Transmission Rate</td><td>COM3 / COM2</td><td>COM3</td><td><span class="badge badge-rw">Input</span></td></tr>
+            </tbody>
+          </table>
+
+          <h3>Table 4 — [PA]-[K3] Output 2</h3>
+          <table class="ref-table">
+            <thead><tr><th>Menu</th><th>Setting / range</th><th>Default</th><th>Writable</th></tr></thead>
+            <tbody>
+              <tr><td>U1 Target Model</td><td>Displacement / 1-point / window / two point</td><td>Displacement</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>U2 Threshold 1</td><td>Same as SSC.2 SP1</td><td>0</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>U3 Threshold 2</td><td>Same as SSC.2 SP2</td><td>0</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>U4 NO / NC</td><td>Same as P1</td><td>NO</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>U5 Delay Mode</td><td>Same as P3</td><td>OFF</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>U6 Delay Time</td><td>Same as P4</td><td>5 ms</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>U7 Hysteresis</td><td>Same as P5</td><td>1 mm</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>U8 OUT2 Function</td><td>Normal / count / edge / error</td><td>Normal</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>U9 Counter</td><td>OUT2 count / count threshold</td><td>0</td><td><span class="badge badge-rw">Input</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="manual-photo">
+          <h3>Supplied manual photo</h3>
+          <a href="/manual-photo.jpeg" target="_blank" rel="noopener"><img src="/manual-photo.jpeg" alt="ZA-BL150 setting menu manual photo"></a>
+          <p class="muted small">Click the image to open it full size. The parameter tables above use IO-Link index / subindex numbers from the sensor IODD (V1.33).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
