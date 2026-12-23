@@ -316,6 +316,70 @@ for v in alltag("Variable"):
         "group": group_for(idx, name), "items": items,
     })
 
+# Standard IO-Link system parameters that are not listed as Variable elements
+# in the IODD XML but are part of the device's IO-Link interface (and in the
+# manufacturer's IODD CSV export): System Command (index 2) and Device Access
+# Locks / local-parameterization lock (index 12).
+STANDARD_PARAMS = [
+    {
+        "index": 2, "sub": 0, "var_id": "V_Sys_SystemCommand",
+        "var_name": "System Command", "name": "System command",
+        "label": "System Command", "desc": "IO-Link standard system command (write-only).",
+        "access": "wo", "kind": "uint", "bits": 8,
+        "values": [
+            {"value": "64", "name": "Teach Apply"},
+            {"value": "65", "name": "Teach SP1"},
+            {"value": "66", "name": "Teach SP2"},
+            {"value": "67", "name": "Teach SP1 TP1"},
+            {"value": "68", "name": "Teach SP1 TP2"},
+            {"value": "69", "name": "Teach SP2 TP1"},
+            {"value": "70", "name": "Teach SP2 TP2"},
+            {"value": "71", "name": "Teach SP1 Start"},
+            {"value": "72", "name": "Teach SP1 Stop"},
+            {"value": "73", "name": "Teach SP2 Start"},
+            {"value": "74", "name": "Teach SP2 Stop"},
+            {"value": "79", "name": "Teach Cancel"},
+            {"value": "80", "name": "Start unlocking sequence"},
+            {"value": "81", "name": "Unlocking command 1"},
+            {"value": "82", "name": "Unlocking command 2"},
+            {"value": "126", "name": "Locator Start"},
+            {"value": "127", "name": "Locator Stop"},
+            {"value": "128", "name": "Device reset"},
+            {"value": "129", "name": "Application reset"},
+            {"value": "130", "name": "Restore factory setting"},
+            {"value": "131", "name": "Back-to-box"},
+            {"value": "165", "name": "Count reset"},
+            {"value": "166", "name": "Zero set"},
+        ],
+        "group": "Device commands",
+    },
+    {
+        "index": 12, "sub": 0, "var_id": "V_DeviceAccessLocks",
+        "var_name": "Device Access Locks", "name": "Device lock (Local parameterization)",
+        "label": "Device Lock (Local Parameterization)",
+        "desc": "Locks/unlocks parameterization from the device's local UI (index 12, bit 0).",
+        "access": "rw", "kind": "uint", "bits": 16,
+        "values": [
+            {"value": "0", "name": "None (unlocked)"},
+            {"value": "1", "name": "Locked"},
+        ],
+        "group": "Device commands",
+    },
+]
+for sp in STANDARD_PARAMS:
+    entry = {
+        "index": sp["index"], "sub": sp["sub"], "var_id": sp["var_id"],
+        "var_name": sp["var_name"], "name": sp["name"], "label": sp["label"],
+        "desc": sp["desc"], "access": sp["access"], "kind": sp["kind"],
+        "bits": sp["bits"], "range": None, "values": sp["values"],
+        "default": None, "gradient": 0, "unit": "", "displayFormat": "",
+        "group": sp["group"],
+    }
+    variables.append({
+        "index": sp["index"], "var_id": sp["var_id"], "name": sp["var_name"],
+        "access": sp["access"], "group": sp["group"], "items": [entry],
+    })
+
 # Process data input definition (PDin 32 bit)
 pdin_def = dtypes["D_SSP_MSDC32_1"]
 pdin = parse_type(pdin_def)

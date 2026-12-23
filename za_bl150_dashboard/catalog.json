@@ -2363,6 +2363,164 @@
      "group": "Process data descriptor"
     }
    ]
+  },
+  {
+   "index": 2,
+   "var_id": "V_Sys_SystemCommand",
+   "name": "System Command",
+   "access": "wo",
+   "group": "Device commands",
+   "items": [
+    {
+     "index": 2,
+     "sub": 0,
+     "var_id": "V_Sys_SystemCommand",
+     "var_name": "System Command",
+     "name": "System command",
+     "label": "System Command",
+     "desc": "IO-Link standard system command (write-only).",
+     "access": "wo",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "64",
+       "name": "Teach Apply"
+      },
+      {
+       "value": "65",
+       "name": "Teach SP1"
+      },
+      {
+       "value": "66",
+       "name": "Teach SP2"
+      },
+      {
+       "value": "67",
+       "name": "Teach SP1 TP1"
+      },
+      {
+       "value": "68",
+       "name": "Teach SP1 TP2"
+      },
+      {
+       "value": "69",
+       "name": "Teach SP2 TP1"
+      },
+      {
+       "value": "70",
+       "name": "Teach SP2 TP2"
+      },
+      {
+       "value": "71",
+       "name": "Teach SP1 Start"
+      },
+      {
+       "value": "72",
+       "name": "Teach SP1 Stop"
+      },
+      {
+       "value": "73",
+       "name": "Teach SP2 Start"
+      },
+      {
+       "value": "74",
+       "name": "Teach SP2 Stop"
+      },
+      {
+       "value": "79",
+       "name": "Teach Cancel"
+      },
+      {
+       "value": "80",
+       "name": "Start unlocking sequence"
+      },
+      {
+       "value": "81",
+       "name": "Unlocking command 1"
+      },
+      {
+       "value": "82",
+       "name": "Unlocking command 2"
+      },
+      {
+       "value": "126",
+       "name": "Locator Start"
+      },
+      {
+       "value": "127",
+       "name": "Locator Stop"
+      },
+      {
+       "value": "128",
+       "name": "Device reset"
+      },
+      {
+       "value": "129",
+       "name": "Application reset"
+      },
+      {
+       "value": "130",
+       "name": "Restore factory setting"
+      },
+      {
+       "value": "131",
+       "name": "Back-to-box"
+      },
+      {
+       "value": "165",
+       "name": "Count reset"
+      },
+      {
+       "value": "166",
+       "name": "Zero set"
+      }
+     ],
+     "default": null,
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "group": "Device commands"
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "var_id": "V_DeviceAccessLocks",
+   "name": "Device Access Locks",
+   "access": "rw",
+   "group": "Device commands",
+   "items": [
+    {
+     "index": 12,
+     "sub": 0,
+     "var_id": "V_DeviceAccessLocks",
+     "var_name": "Device Access Locks",
+     "name": "Device lock (Local parameterization)",
+     "label": "Device Lock (Local Parameterization)",
+     "desc": "Locks/unlocks parameterization from the device's local UI (index 12, bit 0).",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "None (unlocked)"
+      },
+      {
+       "value": "1",
+       "name": "Locked"
+      }
+     ],
+     "default": null,
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "group": "Device commands"
+    }
+   ]
   }
  ],
  "items": [
@@ -4282,6 +4440,146 @@
    "unit": "",
    "displayFormat": "",
    "group": "Process data descriptor"
+  },
+  {
+   "index": 2,
+   "sub": 0,
+   "var_id": "V_Sys_SystemCommand",
+   "var_name": "System Command",
+   "name": "System command",
+   "label": "System Command",
+   "desc": "IO-Link standard system command (write-only).",
+   "access": "wo",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "64",
+     "name": "Teach Apply"
+    },
+    {
+     "value": "65",
+     "name": "Teach SP1"
+    },
+    {
+     "value": "66",
+     "name": "Teach SP2"
+    },
+    {
+     "value": "67",
+     "name": "Teach SP1 TP1"
+    },
+    {
+     "value": "68",
+     "name": "Teach SP1 TP2"
+    },
+    {
+     "value": "69",
+     "name": "Teach SP2 TP1"
+    },
+    {
+     "value": "70",
+     "name": "Teach SP2 TP2"
+    },
+    {
+     "value": "71",
+     "name": "Teach SP1 Start"
+    },
+    {
+     "value": "72",
+     "name": "Teach SP1 Stop"
+    },
+    {
+     "value": "73",
+     "name": "Teach SP2 Start"
+    },
+    {
+     "value": "74",
+     "name": "Teach SP2 Stop"
+    },
+    {
+     "value": "79",
+     "name": "Teach Cancel"
+    },
+    {
+     "value": "80",
+     "name": "Start unlocking sequence"
+    },
+    {
+     "value": "81",
+     "name": "Unlocking command 1"
+    },
+    {
+     "value": "82",
+     "name": "Unlocking command 2"
+    },
+    {
+     "value": "126",
+     "name": "Locator Start"
+    },
+    {
+     "value": "127",
+     "name": "Locator Stop"
+    },
+    {
+     "value": "128",
+     "name": "Device reset"
+    },
+    {
+     "value": "129",
+     "name": "Application reset"
+    },
+    {
+     "value": "130",
+     "name": "Restore factory setting"
+    },
+    {
+     "value": "131",
+     "name": "Back-to-box"
+    },
+    {
+     "value": "165",
+     "name": "Count reset"
+    },
+    {
+     "value": "166",
+     "name": "Zero set"
+    }
+   ],
+   "default": null,
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "group": "Device commands"
+  },
+  {
+   "index": 12,
+   "sub": 0,
+   "var_id": "V_DeviceAccessLocks",
+   "var_name": "Device Access Locks",
+   "name": "Device lock (Local parameterization)",
+   "label": "Device Lock (Local Parameterization)",
+   "desc": "Locks/unlocks parameterization from the device's local UI (index 12, bit 0).",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "None (unlocked)"
+    },
+    {
+     "value": "1",
+     "name": "Locked"
+    }
+   ],
+   "default": null,
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "group": "Device commands"
   }
  ]
 }

@@ -11,11 +11,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-mark">OP</div>
-      <div>
-        <h1>OPTEX ZA-BL150 <span class="tag">20722</span></h1>
-        <p class="sub">BGS Laser Sensor · IO-Link · via OPTEX UR-ES16DT master</p>
-      </div>
+      <h1>OPTEX ZA-BL150</h1>
     </div>
     <div class="topbar-right">
       <div id="conn" class="pill pill-off">Connecting…</div>
@@ -34,14 +30,13 @@
   <section class="grid-live">
     <div class="card measure-card">
       <div class="card-head">
-        <h2>Live measurement <span class="muted">MDC</span></h2>
-        <span class="live-dot"><i></i> live</span>
+        <h2>Live measurement</h2>
       </div>
       <div class="measure-body">
         <div class="measure-value" id="m_value">—</div>
         <div class="measure-meta" id="m_meta">waiting for the sensor…</div>
         <div class="range-wrap">
-          <div class="range-labels"><span id="r_min">—</span><span>measured distance</span><span id="r_max">—</span></div>
+          <div class="range-labels"><span id="r_min">—</span><span id="r_max">—</span></div>
           <div class="range-track"><div class="range-fill" id="r_fill"></div><div class="range-marker" id="r_marker"></div></div>
         </div>
       </div>
@@ -56,12 +51,9 @@
     <div class="card device-card">
       <div class="card-head"><h2>Device identity</h2></div>
       <dl class="kv">
-        <dt>Vendor</dt><dd id="id_vendor">—</dd>
         <dt>Product</dt><dd id="id_product">—</dd>
-        <dt>Product text</dt><dd id="id_text">—</dd>
         <dt>Serial number</dt><dd id="id_serial">—</dd>
         <dt>Hardware / firmware</dt><dd id="id_versions">—</dd>
-        <dt>Master</dt><dd id="id_master">—</dd>
       </dl>
     </div>
   </section>
@@ -69,8 +61,7 @@
   <!-- read-only monitoring readings -->
   <section class="card">
     <div class="card-head">
-      <h2>Monitoring readings <span class="badge badge-ro">Read-only</span></h2>
-      <span class="muted small">auto-refreshed from the sensor</span>
+      <h2>Monitoring</h2>
     </div>
     <div class="reading-grid">
       <div class="reading"><span>Temperature</span><b id="rd_temp">—</b></div>
@@ -88,17 +79,9 @@
     </div>
   </section>
 
-  <!-- summary strip -->
-  <section class="summary-strip">
-    <div class="sum-box"><span>Writable parameters</span><b id="sum_rw" class="navy">—</b></div>
-    <div class="sum-box"><span>Read-only parameters</span><b id="sum_ro" class="slate">—</b></div>
-    <div class="sum-box"><span>Values read</span><b id="sum_progress">—</b></div>
-    <div class="sum-box"><span>Master status</span><b id="sum_status" class="smallb">—</b></div>
-  </section>
-
   <!-- tabs -->
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="menu">Setting menu (photo)</button>
+    <button class="tab active" data-tab="menu">Setting menu</button>
     <button class="tab" data-tab="all">All parameters</button>
     <button class="tab" data-tab="rw">Writable inputs</button>
     <button class="tab" data-tab="ro">Read-only</button>
@@ -106,12 +89,9 @@
   </nav>
 
   <section class="panel" id="panel-all">
-    <div id="menuInfo" class="notice hidden"></div>
     <div class="toolbar">
-      <input type="search" id="search" placeholder="Search parameter, index or description…">
+      <input type="search" id="search" placeholder="Search parameters…">
       <select id="groupFilter"><option value="">All groups</option></select>
-      <span class="legend"><span class="badge badge-rw">Writable</span> input &amp; write to sensor</span>
-      <span class="legend"><span class="badge badge-ro">Read-only</span> value only, no input</span>
     </div>
     <div class="table-wrap">
       <table class="param-table">
@@ -133,8 +113,7 @@
   <section class="panel hidden" id="panel-manual">
     <div class="card">
       <div class="card-head">
-        <h2>ZA-BL150 Setting Menu — manual reference</h2>
-        <span class="muted small">transcribed from the supplied photo; the IODD V1.33 is used for exact IO-Link validation</span>
+        <h2>Manual reference</h2>
       </div>
       <div class="manual-layout">
         <div class="manual-tables">
@@ -204,9 +183,8 @@
           </table>
         </div>
         <div class="manual-photo">
-          <h3>Supplied manual photo</h3>
+          <h3>Manual photo</h3>
           <a href="/manual-photo.jpeg" target="_blank" rel="noopener"><img src="/manual-photo.jpeg" alt="ZA-BL150 setting menu manual photo"></a>
-          <p class="muted small">Click the image to open it full size. The parameter tables above use IO-Link index / subindex numbers from the sensor IODD (V1.33).</p>
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const GROUP_ORDER = [
     "Identification tags", "Teach", "Output 1 — SSC.1", "Output 2 — SSC.2",
-    "Common settings", "Edge detection", "Timers", "Analog output",
+    "Common settings", "Device commands", "Edge detection", "Timers", "Analog output",
     "Maintenance", "Monitoring / device", "Diagnostics / identity",
     "Process data descriptor", "Device identity (read-only)"
   ];
@@ -187,21 +187,7 @@
         if (!it.menuCodes.includes(tag)) it.menuCodes.push(tag);
       });
     });
-    const menuItems = catalog.items.filter((it) => it.inMenu);
-    const menuRw = menuItems.filter((it) => it.access === "rw").length;
-    const menuRo = menuItems.length - menuRw;
-    $("menuInfo").innerHTML =
-      "<b>Setting-menu photo subset:</b> " + menuItems.length + " rows — " +
-      '<span class="badge badge-rw">' + menuRw + " accessible / writable</span> " +
-      '<span class="badge badge-ro">' + menuRo + " read-only</span>" +
-      " (includes EC–EF product/serial/hardware/firmware from the live device identity)." +
-      " · PA Details is a submenu; PB Initialization is an action, not an ISDU parameter; C4 Zero-set is mapped to the stored Zero Offset.";
-
     buildTable();
-    const realItems = catalog.items.filter((i) => !i.synthetic);
-    const rw = realItems.filter((i) => i.access === "rw").length;
-    $("sum_rw").textContent = rw;
-    $("sum_ro").textContent = realItems.length - rw;
   }
 
   function numericRange(it) {
@@ -247,7 +233,7 @@
   }
 
   function controlHtml(it) {
-    if (it.access !== "rw") return '<span class="ro-none">— no input —</span>';
+    if (it.access !== "rw" && it.access !== "wo") return "";
     const id = "in_" + it.index + "_" + it.sub;
     if (it.kind === "string") {
       return '<div class="inp-wrap"><input type="text" id="' + id + '" data-key="' + it.key + '" placeholder="text" maxlength="' + (it.fixedLength || 32) + '">' +
@@ -268,8 +254,9 @@
         '<button class="btn btn-primary btn-sm" data-write="' + it.key + '">Write</button><div class="write-msg" id="msg_' + it.index + '_' + it.sub + '"></div></div>';
     }
     // enum select
+    const ph = it.access === "wo" ? '<option value="">Select command…</option>' : "";
     const opts = it.values.map((v) => '<option value="' + esc(v.value) + '">' + esc(v.name || v.value) + "</option>").join("");
-    return '<div class="inp-wrap"><select id="' + id + '" data-key="' + it.key + '">' + opts + "</select>" +
+    return '<div class="inp-wrap"><select id="' + id + '" data-key="' + it.key + '">' + ph + opts + "</select>" +
       '<button class="btn btn-primary btn-sm" data-write="' + it.key + '">Write</button><div class="write-msg" id="msg_' + it.index + '_' + it.sub + '"></div></div>';
   }
 
@@ -292,20 +279,19 @@
       tr.dataset.menu = it.inMenu ? "1" : "0";
       tr.dataset.search = (it.label + " " + it.var_name + " " + it.name + " " + (it.desc || "") + " " + it.index + " " + it.sub + " " + it.key + " " + (it.menuCodes || []).join(" ")).toLowerCase();
       const label = it.label || it.var_name;
-      const subLine = (label !== it.var_name) ? '<div class="p-sub">IODD object: ' + esc(it.var_name) + "</div>" : "";
-      const desc = it.desc ? '<div class="p-desc">' + esc(it.desc) + "</div>" : "";
       const def = it.default != null && it.default !== "" ? String(it.default) : "—";
       const badge = it.access === "rw"
         ? '<span class="badge badge-rw">Writable</span>'
-        : '<span class="badge badge-ro">Read-only</span>';
+        : (it.access === "wo"
+          ? '<span class="badge badge-rw">Command</span>'
+          : '<span class="badge badge-ro">Read-only</span>');
       const menuTags = (it.menuCodes || []).map((c) =>
-        '<span class="p-idx" title="Setting-menu code from the manual photo">' + esc(c) + "</span>").join(" ");
+        '<span class="p-idx">' + esc(c) + "</span>").join(" ");
       const idxText = it.idxLabel || ("#" + it.index + "." + it.sub);
       tr.innerHTML =
         '<td><div class="p-name">' + esc(label) +
-        '<span class="p-idx" title="IO-Link index/subindex">' + esc(idxText) + "</span>" + menuTags + "</div>" +
-        subLine + desc + "</td>" +
-        '<td><div class="val none" data-val="' + it.key + '">reading…</div><div class="val-raw" data-raw="' + it.key + '"></div></td>' +
+        '<span class="p-idx">' + esc(idxText) + "</span>" + menuTags + "</div></td>" +
+        '<td><div class="val none" data-val="' + it.key + '">reading…</div></td>' +
         "<td>" + badge + "</td>" +
         "<td>" + rangeHtml(it) + "</td>" +
         '<td><span class="default-text">' + esc(def) + "</span></td>" +
@@ -314,7 +300,6 @@
       rowRefs[it.key] = {
         tr: tr,
         val: tr.querySelector('[data-val="' + it.key + '"]'),
-        raw: tr.querySelector('[data-raw="' + it.key + '"]'),
         msg: tr.querySelector("#msg_" + it.index + "_" + it.sub),
         input: tr.querySelector("#in_" + it.index + "_" + it.sub)
       };
@@ -332,8 +317,6 @@
 
   // ------------------------------------------------------------------ rendering
   function applyFilters() {
-    const menuInfo = $("menuInfo");
-    if (menuInfo) menuInfo.classList.toggle("hidden", activeTab !== "menu");
     const rows = Array.from($("paramBody").children);
     rows.forEach((tr) => {
       if (tr.classList.contains("group-row")) return;
@@ -342,6 +325,7 @@
       let tabsOk;
       if (activeTab === "menu") tabsOk = true;
       else if (activeTab === "all") tabsOk = !it.synthetic;
+      else if (activeTab === "rw") tabsOk = (access === "rw" || access === "wo") && !it.synthetic;
       else tabsOk = activeTab === access && !it.synthetic;
       const menuOk = activeTab !== "menu" || tr.dataset.menu === "1";
       const searchOk = !searchText || (tr.dataset.search || "").includes(searchText);
@@ -391,7 +375,11 @@
         const lv = (state.live || {})[it.liveField];
         ref.val.className = (lv != null && lv !== "") ? "val" : "val none";
         ref.val.textContent = (lv != null && lv !== "") ? String(lv) : "—";
-        ref.raw.textContent = "device identity (ISDU)";
+        return;
+      }
+      if (it.access === "wo") {
+        ref.val.className = "val none";
+        ref.val.textContent = "—";
         return;
       }
       const p = params[it.key];
@@ -399,20 +387,14 @@
       if (!p) {
         ref.val.textContent = "reading…";
         ref.val.classList.add("none");
-        ref.raw.textContent = "";
         return;
       }
       if (p.error) {
         ref.val.textContent = "—";
         ref.val.classList.add("none");
-        ref.raw.innerHTML = '<span class="val-err" title="' + esc(p.error) + '">' + esc(p.error) + "</span>";
         return;
       }
       ref.val.textContent = p.text != null ? p.text : "—";
-      let rawTxt = "raw " + p.raw;
-      if (p.scale && p.scale !== 1) rawTxt += " × " + p.scale;
-      ref.raw.textContent = rawTxt;
-      if (p.error) ref.val.classList.add("special");
     });
   }
 
@@ -428,8 +410,6 @@
     const chNo = m.port_no != null ? m.port_no : 0;
     const chName = "CH " + chNo.toString(16).toUpperCase() + " (" + chNo + ")";
     const noSensor = l.ok && l.sensor_present === false;
-    const pdRaw = Number(l.port_pdin ? ((l.port_pdin[1] << 16) >>> 0 | l.port_pdin[0]) : 0);
-    const pdHex = pdRaw.toString(16).toUpperCase().padStart(8, "0");
     const now = Date.now() / 1000;
     const conn = $("conn");
     if (l.ok) {
@@ -458,10 +438,9 @@
       big.className = "measure-value special";
     }
     if (noSensor) {
-      $("m_meta").textContent = "master " + (m.host || "—") + ":" + (m.port || 502) +
-        " reachable · no IO-Link device on " + chName + " · PDin 0x" + pdHex;
+      $("m_meta").textContent = "no sensor on " + chName;
     } else if (l.ok) {
-      $("m_meta").textContent = "raw " + l.measurement_raw + " · scale " + l.scale + " · PDin 0x" + pdHex + " · " + l.device_status_text;
+      $("m_meta").textContent = l.device_status_text || "";
     } else {
       $("m_meta").textContent = l.error || "waiting for the sensor…";
     }
@@ -498,12 +477,9 @@
     }
 
     // identity
-    $("id_vendor").textContent = l.vendor || "OPTEX FA";
     $("id_product").textContent = (l.product || "ZA-BL150") + "  (ID 20722)";
-    $("id_text").textContent = l.product_text || "BGS Laser Sensor";
     $("id_serial").textContent = l.serial || "…";
     $("id_versions").textContent = (l.hardware != null ? "HW " + l.hardware : "HW —") + " / " + (l.firmware != null ? "FW " + l.firmware : "FW —");
-    $("id_master").textContent = (m.host || "—") + ":" + (m.port || 502) + " · port " + (m.port_no != null ? m.port_no : 0) + " (LB000)";
 
     // monitoring readings
     $("rd_temp").textContent = paramText("191/1");
@@ -521,13 +497,6 @@
     $("rd_count").textContent = (cnt && cnt.value != null ? cnt.value : "—") + " / " + (cnt2 && cnt2.value != null ? cnt2.value : "—");
     $("rd_zero").textContent = paramText("65/0");
 
-    // summary
-    const meta = state.meta || {};
-    $("sum_progress").textContent = (meta.pass_done || 0) + " / " + (meta.pass_total || 0);
-    $("sum_status").textContent = l.status_word != null
-      ? "0x" + Number(l.status_word).toString(16).toUpperCase().padStart(4, "0") + " · " + l.device_status_text
-      : "—";
-
     // notices
     const notice = $("notice");
     if (!l.ok) {
@@ -536,22 +505,15 @@
         " — check the master at " + esc((m.host || "—") + ":" + (m.port || 502)) + ".";
     } else if (noSensor) {
       notice.className = "notice warn";
-      const others = (l.channel_devices || []).map((d) =>
-        "CH " + Number(d.channel).toString(16).toUpperCase() + " (" + d.channel + "): " + d.model).join(", ");
-      notice.innerHTML = "<b>Master is reachable, but no IO-Link sensor is connected on " + esc(chName) + ".</b> " +
-        "Live values stay empty and parameter reads keep returning errors (0x0083) until a sensor is connected on this channel. " +
-        (others ? "Master currently sees: " + esc(others) + "." : "Master does not see any device on any channel.");
+      notice.innerHTML = "<b>No sensor connected on " + esc(chName) + ".</b>";
     } else if (l.error_flag) {
       notice.className = "notice warn";
       const code = l.master_error_code != null ? "0x" + Number(l.master_error_code).toString(16).toUpperCase().padStart(4, "0") : "—";
-      notice.innerHTML = "<b>Master error flag is set (latest error " + esc(code) + ", index " + esc(l.master_error_index) +
-        ", sub " + esc(l.master_error_sub) + ").</b> Live readings and all read-only values are updating normally. Parameter writes through the master may be rejected until this flag is cleared (power-cycle the UR-ES16DT master).";
+      notice.innerHTML = "<b>Master error " + esc(code) + ".</b> Power-cycle the UR-ES16DT master.";
     } else {
       notice.className = "notice hidden";
       notice.innerHTML = "";
     }
-    const dot = document.querySelector(".live-dot");
-    if (dot) dot.className = "live-dot" + (l.ok ? "" : " stale");
   }
 
   function render() {
@@ -567,7 +529,7 @@
     if (!it || !ref || !ref.input) return;
     const rawVal = ref.input.value;
     if (rawVal === "" || rawVal == null) {
-      showMsg(key, "Enter a value first", "err");
+      showMsg(key, it.access === "wo" ? "Select a command first" : "Enter a value first", "err");
       return;
     }
     let value = rawVal;

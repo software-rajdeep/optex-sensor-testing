@@ -214,7 +214,7 @@ def isdu_read(index, sub=0):
 def isdu_write(index, sub, data):
     if len(data) > 32:
         raise SensorError("ISDU payload too long (%d bytes)" % len(data))
-    regs = [PORT_NO, index, sub, len(data), 1, 0, 0, 0] + _encode_words(data)
+    regs = [PORT_NO, index, sub, len(data), 0, 0, 0, 0] + _encode_words(data)
     with _io_lock:
         result, err, flag, _echo = _run_area(regs, 2)
     return result, err, flag
@@ -357,7 +357,7 @@ STATE = {
     "params": {},          # key -> {"raw", "value", "text", "ts", "error"}
     "last_full_refresh": 0,
     "pass_started": 0,
-    "pass_total": len(ITEMS),
+    "pass_total": len([it for it in ITEMS if it["access"] != "wo"]),
     "pass_done": 0,
     "master": {"host": MASTER_HOST, "port": MASTER_PORT, "unit": 1, "port_no": PORT_NO},
 }
@@ -499,7 +499,8 @@ ISDU_PER_CYCLE = 1          # gentle: one ISDU parameter per cycle (~1.2 reads/s
 
 
 def poller():
-    queue = list(ITEMS)
+    readable = [it for it in ITEMS if it["access"] != "wo"]
+    queue = list(readable)
     identity_done = False
     with _state_lock:
         STATE["pass_started"] = time.time()
@@ -507,7 +508,7 @@ def poller():
         cycle_start = time.time()
         if REFRESH_FLAG.is_set():
             REFRESH_FLAG.clear()
-            queue = list(ITEMS)
+            queue = list(readable)
             with _state_lock:
                 STATE["pass_started"] = cycle_start
                 STATE["pass_done"] = 0
@@ -534,7 +535,7 @@ def poller():
                     STATE["last_full_refresh"] = time.time()
                     STATE["pass_started"] = time.time()
                     STATE["pass_done"] = 0
-                queue = list(ITEMS)
+                queue = list(readable)
             it = queue.pop(0)
             try:
                 entry = read_param(it)
@@ -622,13 +623,33 @@ class Handler(BaseHTTPRequestHandler):
             it = ITEM_BY_KEY.get((index, sub))
             if it is None:
                 return self._send(404, {"ok": False, "error": "unknown parameter"}, "application/json")
-            if it["access"] != "rw":
+            if it["access"] not in ("rw", "wo"):
                 return self._send(403, {"ok": False, "error": "parameter is read-only"}, "application/json")
             try:
                 payload = encode_value(it, value)
             except SensorError as exc:
                 return self._send(400, {"ok": False, "error": str(exc)}, "application/json")
             want = decode_value(it, payload)
+            # Write-only commands (e.g. IO-Link System Command index 2) cannot be
+            # read back; send them once and report the master/ISDU result.
+            if it["access"] == "wo":
+                try:
+                    result, err, flag = isdu_write(index, sub, payload)
+                except Exception as exc:
+                    return self._send(502, {"ok": False, "error": str(exc)}, "application/json")
+                if err:
+                    msg = "master returned ISDU error 0x%04X (%s)" % (
+                        err, ISDU_ERRORS.get(err & 0xFF, "unknown"))
+                    return self._send(502, {
+                        "ok": False, "error": msg, "isdu_result": result, "isdu_error": err,
+                        "isdu_error_text": ISDU_ERRORS.get(err & 0xFF, "unknown"),
+                        "flag": flag, "applied": False,
+                    }, "application/json")
+                return self._send(200, {
+                    "ok": True, "isdu_result": result, "isdu_error": 0,
+                    "applied": True, "readback": None,
+                    "message": "command sent",
+                }, "application/json")
             # The sensor applies an ISDU write asynchronously: an immediate
             # read-back can still return the old value (or a transient value
             # from the master's shared ISDU buffer).  Hold the I/O lock across
