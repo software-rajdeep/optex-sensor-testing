@@ -1,0 +1,1083 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Device Description -->
+<!-- Basic structure -->
+<IODevice xmlns="http://www.io-link.com/IODD/2010/10" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.io-link.com/IODD/2010/10 IODD1.1.xsd">
+  <!-- Meta information -->
+  <!-- Document Info -->
+  <DocumentInfo copyright="Copyright 2020-2022, OPTEX FA" releaseDate="2022-01-14" version="V1.03" />
+  <!-- Profile Header -->
+  <ProfileHeader>
+    <ProfileIdentification>IO Device Profile</ProfileIdentification>
+    <ProfileRevision>1.1</ProfileRevision>
+    <ProfileName>Device Profile for IO Devices</ProfileName>
+    <ProfileSource>IO-Link Consortium</ProfileSource>
+    <ProfileClassID>Device</ProfileClassID>
+    <ISO15745Reference>
+      <ISO15745Part>1</ISO15745Part>
+      <ISO15745Edition>1</ISO15745Edition>
+      <ProfileTechnology>IODD</ProfileTechnology>
+    </ISO15745Reference>
+  </ProfileHeader>
+  <!-- Profile Body -->
+  <ProfileBody>
+    <!-- Device Identity -->
+    <DeviceIdentity vendorId="1076" vendorName="OPTEX FA" deviceId="98305">
+<!-- For Device Test(vendorId:SICK OPTEX)
+    <DeviceIdentity vendorId="930" vendorName="OPTEX FA" deviceId="98305">
+ -->
+      <VendorText textId="TI_VendorText" />
+      <VendorUrl textId="TI_VendorUrl" />
+      <VendorLogo name="OPTEX_FA-logo.png" />
+      <DeviceName textId="TI_DeviceName" />
+      <DeviceFamily textId="TI_DeviceFamily" />
+      <DeviceVariantCollection>
+        <DeviceVariant productId="SA-80T-4IO      " deviceIcon="OPTEX_FA-SA-icon.png" deviceSymbol="OPTEX_FA-SA-pic.png">
+          <Name textId="TI_DeviceVariant" />
+          <Description textId="TD_DeviceVariant" />
+        </DeviceVariant>
+      </DeviceVariantCollection>
+    </DeviceIdentity>
+    <!-- Device Function -->
+    <DeviceFunction>
+      <!-- Features -->
+      <Features blockParameter="false" dataStorage="true">
+        <SupportedAccessLocks parameter="true" dataStorage="true" localParameterization="false" localUserInterface="false" />
+      </Features>
+      <!-- Variable Collection -->
+      <VariableCollection>
+        <StdVariableRef excludedFromDataStorage="false" id="V_DirectParameters_1" />
+        <StdVariableRef excludedFromDataStorage="false" id="V_DirectParameters_2" />
+        <!-- System Command -->
+        <StdVariableRef excludedFromDataStorage="false" id="V_SystemCommand">
+           <StdSingleValueRef value="130"/>
+           <SingleValue value="160">
+              <Name textId="TI_HoldReset"/>
+           </SingleValue>
+        </StdVariableRef>
+        <!-- Device Access Lock -->
+        <StdVariableRef excludedFromDataStorage="false" id="V_DeviceAccessLocks">
+           <StdRecordItemRef defaultValue="0" subindex="1"/>
+           <StdRecordItemRef defaultValue="0" subindex="2"/>
+        </StdVariableRef>
+        <!-- Identification -->
+        <StdVariableRef excludedFromDataStorage="false" id="V_VendorName" defaultValue="OPTEX FA" />
+        <StdVariableRef excludedFromDataStorage="false" id="V_VendorText" defaultValue="www.optex-fa.com" />
+        <StdVariableRef excludedFromDataStorage="false" id="V_ProductName" defaultValue="SA-80T-4IO      " />
+        <StdVariableRef excludedFromDataStorage="false" id="V_ProductID" defaultValue="SA-80T-4IO      " />
+        <StdVariableRef excludedFromDataStorage="false" id="V_ProductText" defaultValue="IO-Link thermometer" />
+        <StdVariableRef excludedFromDataStorage="false" id="V_SerialNumber" />
+        <StdVariableRef excludedFromDataStorage="false" id="V_HardwareRevision" />
+        <StdVariableRef excludedFromDataStorage="false" id="V_FirmwareRevision" />
+        <StdVariableRef id="V_ApplicationSpecificTag" fixedLengthRestriction="16" />
+        <StdVariableRef excludedFromDataStorage="false" id="V_ErrorCount" />
+        <StdVariableRef excludedFromDataStorage="false" id="V_DeviceStatus" />
+        <!-- Teach Status -->
+        <Variable excludedFromDataStorage="false" id="V_Teach_Status" accessRights="ro" dynamic="true" index="193">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_ItemTSok"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_ItemTSrangeover"/>
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_ItemTSnot_hot"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_TeachStatus" />
+        </Variable>
+        <!-- Alarm High -->
+        <Variable excludedFromDataStorage="false" id="V_Alarm_High" accessRights="rw" index="67" defaultValue="4000">
+          <Datatype xsi:type="UIntegerT" bitLength="16" >
+            <ValueRange lowerValue="0" upperValue="7520"/>
+          </Datatype>
+          <Name textId="TI_AlarmHigh" />
+        </Variable>
+        <!-- Alarm Low -->
+        <Variable excludedFromDataStorage="false" id="V_Alarm_Low" accessRights="rw" index="68" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="16" >
+            <ValueRange lowerValue="0" upperValue="7520"/>
+          </Datatype>
+          <Name textId="TI_AlarmLow" />
+        </Variable>
+        <!-- Emissivity -->
+        <Variable excludedFromDataStorage="false" id="V_Emissivity" accessRights="rw" index="64" defaultValue="950">
+          <Datatype xsi:type="UIntegerT" bitLength="16" >
+            <ValueRange lowerValue="100" upperValue="1200"/>
+          </Datatype>
+          <Name textId="TI_Emissivity" />
+        </Variable>
+        <!-- Response Time -->
+        <Variable excludedFromDataStorage="false" id="V_Response_Time" accessRights="rw" index="65" defaultValue="10">
+          <Datatype xsi:type="UIntegerT" bitLength="8" >
+            <ValueRange lowerValue="1" upperValue="100"/>
+          </Datatype>
+          <Name textId="TI_ResponseTime" />
+        </Variable>
+        <!-- Auto Emissivity -->
+        <Variable excludedFromDataStorage="false" id="V_Auto_Emissivity" accessRights="rw" dynamic="true" index="66" defaultValue="1000">
+          <Datatype xsi:type="UIntegerT" bitLength="16" >
+            <ValueRange lowerValue="0" upperValue="7520"/>
+          </Datatype>
+          <Name textId="TI_AutoEmissivity" />
+        </Variable>
+<!-- 
+        <Variable excludedFromDataStorage="false" id="V_Actual_Sensitivity" accessRights="ro" index="64">
+          <Datatype xsi:type="UIntegerT" bitLength="16" />
+          <Name textId="TI_ActualSensitivity" />
+        </Variable>
+        <Variable id="V_Sensitivity_Setting" accessRights="rw" index="65" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <ValueRange lowerValue="1" upperValue="1001"/>
+            <SingleValue value="0">
+              <Name textId="TI_ItemSSvolume"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_SensitivitySetting" />
+        </Variable>
+        <Variable id="V_Switching_Hysteresis" accessRights="rw" index="67" defaultValue="1">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_ItemSHsmall"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_ItemSHmedium"/>
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_ItemSHbig"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_SwHysteresis" />
+        </Variable>
+        <Variable id="V_Synchronization" accessRights="rw" index="68" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_SYasync"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_SYsync0"/>
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_SYsync10"/>
+            </SingleValue>
+            <SingleValue value="3">
+              <Name textId="TI_SYsync20"/>
+            </SingleValue>
+            <SingleValue value="4">
+              <Name textId="TI_SYsync30"/>
+            </SingleValue>
+            <SingleValue value="5">
+              <Name textId="TI_SYsync40"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_Synchronization" />
+        </Variable>
+        <Variable id="V_LD_Selection" accessRights="rw" index="128" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_LDvolume"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_LDlight"/>
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_LDdark"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_LDselection" />
+        </Variable>
+ -->
+        <!-- Timer Selection -->
+        <Variable id="V_Timer_Selection" accessRights="rw" index="128" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_TSnotimer"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_TSdelay"/>
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_TSoneshot"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_TimerSelection" />
+        </Variable>
+        <!-- One Shot Timer -->
+        <Variable id="V_One_Shot_Timer" accessRights="rw" index="129" defaultValue="10">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <ValueRange lowerValue="1" upperValue="100"/>
+          </Datatype>
+          <Name textId="TI_OneShotTimer" />
+        </Variable>
+        <!-- On Delay Timer -->
+        <Variable id="V_On_Delay_Timer" accessRights="rw" index="130" defaultValue="10">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <ValueRange lowerValue="0" upperValue="100"/>
+          </Datatype>
+          <Name textId="TI_OnDelayTimer" />
+        </Variable>
+        <!-- Off Delay Timer -->
+        <Variable id="V_Off_Delay_Timer" accessRights="rw" index="131" defaultValue="10">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <ValueRange lowerValue="0" upperValue="100"/>
+          </Datatype>
+          <Name textId="TI_OffDelayTimer" />
+        </Variable>
+        <!-- Alarm Selection -->
+        <Variable id="V_Alarm_Selection" accessRights="rw" index="132" defaultValue="3">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_ASnone"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_ASoveronly"/>
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_ASunderonly"/>
+            </SingleValue>
+            <SingleValue value="3">
+              <Name textId="TI_ASboth"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_AlarmSelection" />
+        </Variable>
+        <!-- Alarm Hysteresis -->
+        <Variable id="V_Alarm_Hysteresis" accessRights="rw" index="133" defaultValue="20">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <ValueRange lowerValue="0" upperValue="180" />
+          </Datatype>
+          <Name textId="TI_AlarmHysteresis" />
+        </Variable>
+        <!-- Expected Maintain -->
+        <Variable excludedFromDataStorage="false" id="V_Expected_Days_for_Maintain" accessRights="ro" index="160" defaultValue="3653">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <ValueRange lowerValue="0" upperValue="3653" />
+          </Datatype>
+          <Name textId="TI_ExpectedMaintain" />
+        </Variable>
+        <!-- Maintain Event -->
+        <Variable id="V_Maintain_Event_Hours" accessRights="rw" index="161" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="32">
+            <ValueRange lowerValue="0" upperValue="88000" />
+          </Datatype>
+          <Name textId="TI_MaintainEvent" />
+        </Variable>
+        <!-- Operation Hours -->
+        <Variable excludedFromDataStorage="false" id="V_Operation_Hours" accessRights="ro" index="162">
+          <Datatype xsi:type="UIntegerT" bitLength="32" />
+          <Name textId="TI_OpeHours" />
+        </Variable>
+<!-- 
+        <Variable excludedFromDataStorage="false" id="V_Detection_Margin" accessRights="ro" index="163">
+          <Datatype xsi:type="UIntegerT" bitLength="16" />
+          <Name textId="TI_DetectMargin" />
+        </Variable>
+ -->
+        <!-- Process Data Selection -->
+        <Variable id="V_Process_Data_Selection" accessRights="rw" index="192" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_PD_PeakHold_c"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_PD_ValleyHold_c"/>
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_PD_Head_Temp_c"/>
+            </SingleValue>
+            <SingleValue value="3">
+              <Name textId="TI_PD_PeakHold_f"/>
+            </SingleValue>
+            <SingleValue value="4">
+              <Name textId="TI_PD_ValleyHold_f"/>
+            </SingleValue>
+            <SingleValue value="5">
+              <Name textId="TI_PD_Head_Temp_f"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_PdSelection" />
+        </Variable>
+<!-- 
+        <Variable id="V_Find_Me" accessRights="rw" index="204" excludedFromDataStorage="true">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_FMnone"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_FMyes"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_FindMe" />
+        </Variable>
+ -->
+        <!-- Temperature Unit -->
+<!-- 
+        <Variable id="V_Temperature_Unit" accessRights="rw" index="208" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_TU_Celsius"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_TU_Fahrenheit"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_TemperatureUnit" />
+        </Variable>
+ -->
+        <!-- Calibration -->
+<!-- 
+        <Variable id="V_Calibration" accessRights="rw" modifiesOtherVariables="true" index="254">
+          <Datatype xsi:type="RecordT" bitLength="48">
+            <RecordItem subindex="1" bitOffset="0">
+              <SimpleDatatype xsi:type="UIntegerT" bitLength="16">
+                <ValueRange lowerValue="2732" upperValue="6732"/>
+              </SimpleDatatype>
+              <Name textId="TI_Calibration1"/>
+            </RecordItem>
+            <RecordItem subindex="2" bitOffset="16">
+              <SimpleDatatype xsi:type="UIntegerT" bitLength="16">
+                <ValueRange lowerValue="2732" upperValue="6732"/>
+              </SimpleDatatype>
+              <Name textId="TI_Calibration2"/>
+            </RecordItem>
+          </Datatype>
+          <RecordItemInfo defaultValue="2982" excludedFromDataStorage="false" modifiesOtherVariables="false" subindex="1"/>
+          <RecordItemInfo defaultValue="6732" excludedFromDataStorage="false" modifiesOtherVariables="false" subindex="2"/>
+          <Name textId="TI_Calibration"/>
+        </Variable>
+ -->
+      </VariableCollection>
+      <!-- Process Data Collection -->
+      <ProcessDataCollection>
+        <!-- Peak Hold(c) -->
+        <ProcessData id="PD_PeakHold_c">
+          <Condition value="0" variableId="V_Process_Data_Selection"/>
+          <ProcessDataIn id="PI_PeakHold_c" bitLength="32">
+            <Datatype xsi:type="RecordT" bitLength="32">
+              <!-- Target Temp -->
+              <RecordItem subindex="1" bitOffset="16" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="16" />
+                <Name textId="TI_PD_TargetTemp" />
+              </RecordItem>
+              <!-- Peak Hold -->
+              <RecordItem subindex="2" bitOffset="1" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="15" />
+                <Name textId="TI_PD_PeakHold_c" />
+              </RecordItem>
+              <!-- Output state -->
+              <RecordItem subindex="3" bitOffset="0" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="BooleanT">
+                  <SingleValue value="false">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_Off" />
+                  </SingleValue>
+                  <SingleValue value="true">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_On" />
+                  </SingleValue>
+                </SimpleDatatype>
+                <Name textId="TI_PD_ProcessDataIn_SwStatus" />
+              </RecordItem>
+            </Datatype>
+            <Name textId="TI_PD_ProcessDataIn" />
+          </ProcessDataIn>
+        </ProcessData>
+        <!-- Valley Hold(c) -->
+        <ProcessData id="PD_ValleyHold_c">
+          <Condition value="1" variableId="V_Process_Data_Selection"/>
+          <ProcessDataIn id="PI_ValleyHold_c" bitLength="32">
+            <Datatype xsi:type="RecordT" bitLength="32">
+              <!-- Target Temp -->
+              <RecordItem subindex="1" bitOffset="16" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="16" />
+                <Name textId="TI_PD_TargetTemp" />
+              </RecordItem>
+              <!-- Valley Hold -->
+              <RecordItem subindex="2" bitOffset="1" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="15" />
+                <Name textId="TI_PD_ValleyHold_c" />
+              </RecordItem>
+              <!-- Output state -->
+              <RecordItem subindex="3" bitOffset="0" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="BooleanT">
+                  <SingleValue value="false">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_Off" />
+                  </SingleValue>
+                  <SingleValue value="true">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_On" />
+                  </SingleValue>
+                </SimpleDatatype>
+                <Name textId="TI_PD_ProcessDataIn_SwStatus" />
+              </RecordItem>
+            </Datatype>
+            <Name textId="TI_PD_ProcessDataIn" />
+          </ProcessDataIn>
+        </ProcessData>
+        <!-- Head Temp(c) -->
+        <ProcessData id="PD_Head_Temp_c">
+          <Condition value="2" variableId="V_Process_Data_Selection"/>
+          <ProcessDataIn id="PI_Head_Temp_c" bitLength="32">
+            <Datatype xsi:type="RecordT" bitLength="32">
+              <!-- Target Temp -->
+              <RecordItem subindex="1" bitOffset="16" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="16" />
+                <Name textId="TI_PD_TargetTemp" />
+              </RecordItem>
+              <!-- Head Temp -->
+              <RecordItem subindex="2" bitOffset="1" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="15" />
+                <Name textId="TI_PD_Head_Temp_c" />
+              </RecordItem>
+              <!-- Output state -->
+              <RecordItem subindex="3" bitOffset="0" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="BooleanT">
+                  <SingleValue value="false">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_Off" />
+                  </SingleValue>
+                  <SingleValue value="true">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_On" />
+                  </SingleValue>
+                </SimpleDatatype>
+                <Name textId="TI_PD_ProcessDataIn_SwStatus" />
+              </RecordItem>
+            </Datatype>
+            <Name textId="TI_PD_ProcessDataIn" />
+          </ProcessDataIn>
+        </ProcessData>
+        <!-- Peak Hold(f) -->
+        <ProcessData id="PD_PeakHold_f">
+          <Condition value="3" variableId="V_Process_Data_Selection"/>
+          <ProcessDataIn id="PI_PeakHold_f" bitLength="32">
+            <Datatype xsi:type="RecordT" bitLength="32">
+              <!-- Target Temp -->
+              <RecordItem subindex="1" bitOffset="16" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="16" />
+                <Name textId="TI_PD_TargetTemp" />
+              </RecordItem>
+              <!-- Peak Hold -->
+              <RecordItem subindex="2" bitOffset="1" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="15" />
+                <Name textId="TI_PD_PeakHold_f" />
+              </RecordItem>
+              <!-- Output state -->
+              <RecordItem subindex="3" bitOffset="0" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="BooleanT">
+                  <SingleValue value="false">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_Off" />
+                  </SingleValue>
+                  <SingleValue value="true">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_On" />
+                  </SingleValue>
+                </SimpleDatatype>
+                <Name textId="TI_PD_ProcessDataIn_SwStatus" />
+              </RecordItem>
+            </Datatype>
+            <Name textId="TI_PD_ProcessDataIn" />
+          </ProcessDataIn>
+        </ProcessData>
+        <!-- Valley Hold(f) -->
+        <ProcessData id="PD_ValleyHold_f">
+          <Condition value="4" variableId="V_Process_Data_Selection"/>
+          <ProcessDataIn id="PI_ValleyHold_f" bitLength="32">
+            <Datatype xsi:type="RecordT" bitLength="32">
+              <!-- Target Temp -->
+              <RecordItem subindex="1" bitOffset="16" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="16" />
+                <Name textId="TI_PD_TargetTemp" />
+              </RecordItem>
+              <!-- Valley Hold -->
+              <RecordItem subindex="2" bitOffset="1" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="15" />
+                <Name textId="TI_PD_ValleyHold_f" />
+              </RecordItem>
+              <!-- Output state -->
+              <RecordItem subindex="3" bitOffset="0" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="BooleanT">
+                  <SingleValue value="false">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_Off" />
+                  </SingleValue>
+                  <SingleValue value="true">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_On" />
+                  </SingleValue>
+                </SimpleDatatype>
+                <Name textId="TI_PD_ProcessDataIn_SwStatus" />
+              </RecordItem>
+            </Datatype>
+            <Name textId="TI_PD_ProcessDataIn" />
+          </ProcessDataIn>
+        </ProcessData>
+        <!-- Head Temp(f) -->
+        <ProcessData id="PD_Head_Temp_f">
+          <Condition value="5" variableId="V_Process_Data_Selection"/>
+          <ProcessDataIn id="PI_Head_Temp_f" bitLength="32">
+            <Datatype xsi:type="RecordT" bitLength="32">
+              <!-- Target Temp -->
+              <RecordItem subindex="1" bitOffset="16" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="16" />
+                <Name textId="TI_PD_TargetTemp" />
+              </RecordItem>
+              <!-- Head Temp -->
+              <RecordItem subindex="2" bitOffset="1" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="IntegerT" bitLength="15" />
+                <Name textId="TI_PD_Head_Temp_f" />
+              </RecordItem>
+              <!-- Output state -->
+              <RecordItem subindex="3" bitOffset="0" accessRightRestriction="ro">
+                <SimpleDatatype xsi:type="BooleanT">
+                  <SingleValue value="false">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_Off" />
+                  </SingleValue>
+                  <SingleValue value="true">
+                    <Name textId="TI_PD_ProcessDataIn_Stt_On" />
+                  </SingleValue>
+                </SimpleDatatype>
+                <Name textId="TI_PD_ProcessDataIn_SwStatus" />
+              </RecordItem>
+            </Datatype>
+            <Name textId="TI_PD_ProcessDataIn" />
+          </ProcessDataIn>
+        </ProcessData>
+      </ProcessDataCollection>
+      <!-- Event Collection -->
+      <EventCollection>
+        <!-- EVENT_CODE_NON_VOLATILE_MEMORY_LOSS -->
+        <StdEventRef code="20497" />
+        <!-- EVENT_CODE_TEMPERATURE_OVERRUN -->
+        <StdEventRef code="16912" />
+        <!-- EVENT_CODE_TEMPERATURE_UNDERRUN -->
+        <StdEventRef code="16928" />
+        <!-- EVENT_CODE_MAINTENANCE_TIMING -->
+        <Event code="6144" type="Notification">
+          <Name textId="TI_EV_Maintain" />
+        </Event>
+        <!-- EVENT_CODE_STARTUP_PARAM_ERROR -->
+        <Event code="6145" type="Error">
+          <Name textId="TI_EV_FlashExpired" />
+        </Event>
+      </EventCollection>
+      <!-- User Interface -->
+      <UserInterface>
+        <!-- Process Data Ref Collection -->
+        <ProcessDataRefCollection>
+          <!-- Peak Hold(c) -->
+          <ProcessDataRef processDataId="PI_PeakHold_c">
+            <!-- Target Temp -->
+            <ProcessDataRecordItemInfo subindex="1" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" />
+            <!-- Peak Hold -->
+            <ProcessDataRecordItemInfo subindex="2" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" />
+            <!-- Output state -->
+            <ProcessDataRecordItemInfo subindex="3" />
+          </ProcessDataRef>
+          <!-- Valley Hold(c) -->
+          <ProcessDataRef processDataId="PI_ValleyHold_c">
+            <!-- Target Temp -->
+            <ProcessDataRecordItemInfo subindex="1" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" />
+            <!-- Valley Hold -->
+            <ProcessDataRecordItemInfo subindex="2" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" />
+            <!-- Output state -->
+            <ProcessDataRecordItemInfo subindex="3" />
+          </ProcessDataRef>
+          <!-- Head Temp(c) -->
+          <ProcessDataRef processDataId="PI_Head_Temp_c">
+            <!-- Target Temp -->
+            <ProcessDataRecordItemInfo subindex="1" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" />
+            <!-- Head Temp -->
+            <ProcessDataRecordItemInfo subindex="2" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" />
+            <!-- Output state -->
+            <ProcessDataRecordItemInfo subindex="3" />
+          </ProcessDataRef>
+          <!-- Peak Hold(f) -->
+          <ProcessDataRef processDataId="PI_PeakHold_f">
+            <!-- Target Temp -->
+            <ProcessDataRecordItemInfo subindex="1" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" />
+            <!-- Peak Hold -->
+            <ProcessDataRecordItemInfo subindex="2" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" />
+            <!-- Output state -->
+            <ProcessDataRecordItemInfo subindex="3" />
+          </ProcessDataRef>
+          <!-- Valley Hold(f) -->
+          <ProcessDataRef processDataId="PI_ValleyHold_f">
+            <!-- Target Temp -->
+            <ProcessDataRecordItemInfo subindex="1" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" />
+            <!-- Valley Hold -->
+            <ProcessDataRecordItemInfo subindex="2" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" />
+            <!-- Output state -->
+            <ProcessDataRecordItemInfo subindex="3" />
+          </ProcessDataRef>
+          <!-- Head Temp(f) -->
+          <ProcessDataRef processDataId="PI_Head_Temp_f">
+            <!-- Target Temp -->
+            <ProcessDataRecordItemInfo subindex="1" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" />
+            <!-- Head Temp -->
+            <ProcessDataRecordItemInfo subindex="2" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" />
+            <!-- Output state -->
+            <ProcessDataRecordItemInfo subindex="3" />
+          </ProcessDataRef>
+        </ProcessDataRefCollection>
+        <!-- Menu Collection -->
+        <MenuCollection>
+          <!-- Alarm sub menu (c) -->
+          <Menu id="M_Alarm_c">
+            <Name textId="TI_Alarm" />
+            <VariableRef variableId="V_Alarm_High" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" />
+            <VariableRef variableId="V_Alarm_Low" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" />
+            <VariableRef variableId="V_Alarm_Hysteresis" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" />
+            <VariableRef variableId="V_Alarm_Selection" />
+          </Menu>
+          <!-- Alarm sub menu (f) -->
+          <Menu id="M_Alarm_f">
+            <Name textId="TI_Alarm" />
+            <VariableRef variableId="V_Alarm_High" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" />
+            <VariableRef variableId="V_Alarm_Low" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" />
+            <VariableRef variableId="V_Alarm_Hysteresis" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" />
+            <VariableRef variableId="V_Alarm_Selection" />
+          </Menu>
+          <!-- Alarm menu -->
+          <Menu id="M_Alarm">
+            <Name textId="TI_Alarm" />
+            <MenuRef menuId="M_Alarm_c">
+              <Condition value="0" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Alarm_c">
+              <Condition value="1" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Alarm_c">
+              <Condition value="2" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Alarm_f">
+              <Condition value="3" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Alarm_f">
+              <Condition value="4" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Alarm_f">
+              <Condition value="5" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+          </Menu>
+          <!-- Alarm sub menu (c:read only) -->
+          <Menu id="M_Alarm_c_ro">
+            <Name textId="TI_Alarm" />
+            <VariableRef variableId="V_Alarm_High" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Alarm_Low" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Alarm_Hysteresis" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Alarm_Selection" accessRightRestriction="ro" />
+          </Menu>
+          <!-- Alarm sub menu (f:read only) -->
+          <Menu id="M_Alarm_f_ro">
+            <Name textId="TI_Alarm" />
+            <VariableRef variableId="V_Alarm_High" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Alarm_Low" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Alarm_Hysteresis" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Alarm_Selection" accessRightRestriction="ro" />
+          </Menu>
+          <!-- Alarm menu (read only) -->
+          <Menu id="M_Alarm_ro">
+            <Name textId="TI_Alarm" />
+            <MenuRef menuId="M_Alarm_c_ro">
+              <Condition value="0" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Alarm_c_ro">
+              <Condition value="1" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Alarm_c_ro">
+              <Condition value="2" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Alarm_f_ro">
+              <Condition value="3" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Alarm_f_ro">
+              <Condition value="4" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Alarm_f_ro">
+              <Condition value="5" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+          </Menu>
+          <!-- Emissivity sub menu (c) -->
+          <Menu id="M_Emissivity_c">
+            <Name textId="TI_Emissivity" />
+            <VariableRef variableId="V_Emissivity" gradient="0.001" offset="0" displayFormat="Dec.3" />
+            <VariableRef variableId="V_Auto_Emissivity" gradient="0.1" offset="0" unitCode="1001" displayFormat="Dec.1" />
+          </Menu>
+          <!-- Emissivity sub menu (f) -->
+          <Menu id="M_Emissivity_f">
+            <Name textId="TI_Emissivity" />
+            <VariableRef variableId="V_Emissivity" gradient="0.001" offset="0" displayFormat="Dec.3" />
+            <VariableRef variableId="V_Auto_Emissivity" gradient="0.1" offset="0" unitCode="1002" displayFormat="Dec.1" />
+          </Menu>
+          <!-- Emissivity menu -->
+          <Menu id="M_Emissivity">
+            <Name textId="TI_Emissivity" />
+            <MenuRef menuId="M_Emissivity_c">
+              <Condition value="0" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Emissivity_c">
+              <Condition value="1" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Emissivity_c">
+              <Condition value="2" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Emissivity_f">
+              <Condition value="3" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Emissivity_f">
+              <Condition value="4" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Emissivity_f">
+              <Condition value="5" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+          </Menu>
+          <!-- Calibration sub menu (c) -->
+<!-- 
+          <Menu id="M_Calibration_c">
+            <Name textId="TI_Calibration" />
+            <RecordItemRef variableId="V_Calibration" subindex="1" gradient="0.1" offset="-273.2" unitCode="1001" displayFormat="Dec.1" />
+            <RecordItemRef variableId="V_Calibration" subindex="2" gradient="0.1" offset="-273.2" unitCode="1001" displayFormat="Dec.1" />
+          </Menu>
+ -->
+          <!-- Calibration sub menu (f) -->
+<!-- 
+          <Menu id="M_Calibration_f">
+            <Name textId="TI_Calibration" />
+            <RecordItemRef variableId="V_Calibration" subindex="1" gradient="0.18" offset="-459.67" unitCode="1002" displayFormat="Dec.1" />
+            <RecordItemRef variableId="V_Calibration" subindex="2" gradient="0.18" offset="-459.67" unitCode="1002" displayFormat="Dec.1" />
+          </Menu>
+ -->
+          <!-- Calibration menu -->
+<!-- 
+          <Menu id="M_Calibration">
+            <Name textId="TI_Calibration" />
+            <MenuRef menuId="M_Calibration_c">
+              <Condition value="0" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Calibration_c">
+              <Condition value="1" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Calibration_c">
+              <Condition value="2" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Calibration_f">
+              <Condition value="3" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Calibration_f">
+              <Condition value="4" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+            <MenuRef menuId="M_Emissivity_f">
+              <Condition value="5" variableId="V_Process_Data_Selection"/>
+            </MenuRef>
+          </Menu>
+ -->
+          <!-- MENU:Identification -->
+          <Menu id="ME_Identification">
+            <Name textId="TI_ME_Identification" />
+            <VariableRef variableId="V_VendorName" accessRightRestriction="ro" />
+            <VariableRef variableId="V_VendorText" accessRightRestriction="ro" />
+            <VariableRef variableId="V_ProductName" accessRightRestriction="ro" />
+            <VariableRef variableId="V_ProductID" accessRightRestriction="ro" />
+            <VariableRef variableId="V_ProductText" accessRightRestriction="ro" />
+            <VariableRef variableId="V_SerialNumber" accessRightRestriction="ro" />
+            <VariableRef variableId="V_HardwareRevision" accessRightRestriction="ro" />
+            <VariableRef variableId="V_FirmwareRevision" accessRightRestriction="ro" />
+          </Menu>
+          <!-- MENU:Parameter -->
+          <Menu id="ME_Parameter">
+            <Name textId="TI_ME_Parameter" />
+            <MenuRef menuId="M_Alarm" />
+            <MenuRef menuId="M_Emissivity" />
+            <VariableRef variableId="V_Response_Time" gradient="0.1" offset="0" unitCode="1054" displayFormat="Dec.1" />
+            <VariableRef variableId="V_Timer_Selection" />
+            <VariableRef variableId="V_One_Shot_Timer" gradient="0.1" offset="0" unitCode="1054" displayFormat="Dec.1" />
+            <VariableRef variableId="V_On_Delay_Timer" gradient="0.1" offset="0" unitCode="1054" displayFormat="Dec.1" />
+            <VariableRef variableId="V_Off_Delay_Timer" gradient="0.1" offset="0" unitCode="1054" displayFormat="Dec.1" />
+            <VariableRef variableId="V_ApplicationSpecificTag" />
+<!-- 
+            <MenuRef menuId="M_Calibration" />
+ -->
+          </Menu>
+          <!-- MENU:Parameter for Observer -->
+          <Menu id="ME_Parameter_Observer">
+            <Name textId="TI_ME_Parameter_Observer" />
+            <MenuRef menuId="M_Alarm_ro" />
+            <VariableRef variableId="V_Emissivity" gradient="0.001" offset="0" displayFormat="Dec.3" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Response_Time" gradient="0.1" offset="0" unitCode="1054" displayFormat="Dec.1" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Timer_Selection" accessRightRestriction="ro" />
+            <VariableRef variableId="V_One_Shot_Timer" gradient="0.1" offset="0" unitCode="1054" displayFormat="Dec.1" accessRightRestriction="ro" />
+            <VariableRef variableId="V_On_Delay_Timer" gradient="0.1" offset="0" unitCode="1054" displayFormat="Dec.1" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Off_Delay_Timer" gradient="0.1" offset="0" unitCode="1054" displayFormat="Dec.1" accessRightRestriction="ro" />
+            <VariableRef variableId="V_ApplicationSpecificTag" accessRightRestriction="ro" />
+          </Menu>
+          <!-- MENU:Observation -->
+          <Menu id="ME_Observation">
+            <Name textId="TI_ME_Observation" />
+            <VariableRef variableId="V_Process_Data_Selection" />
+          </Menu>
+          <!-- MENU:Diagnosis -->
+          <Menu id="ME_Diagnosis">
+            <Name textId="TI_ME_Diagnosis" />
+            <VariableRef accessRightRestriction="wo" variableId="V_SystemCommand">
+               <Button buttonValue="160">
+                  <ActionStartedMessage textId="TI_HoldReset"/>
+               </Button>
+            </VariableRef>
+            <VariableRef accessRightRestriction="wo" variableId="V_SystemCommand">
+               <Button buttonValue="130">
+                  <ActionStartedMessage textId="TI_RestoreFactory"/>
+               </Button>
+            </VariableRef>
+            <VariableRef variableId="V_DeviceStatus" accessRightRestriction="ro" />
+            <VariableRef variableId="V_ErrorCount" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Teach_Status" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Expected_Days_for_Maintain" unitCode="1060" displayFormat="Dec" accessRightRestriction="ro" />
+            <VariableRef variableId="V_Maintain_Event_Hours" unitCode="1059" displayFormat="Dec" />
+            <VariableRef variableId="V_Operation_Hours" unitCode="1059" displayFormat="Dec" accessRightRestriction="ro" />
+          </Menu>
+        </MenuCollection>
+        <ObserverRoleMenuSet>
+          <IdentificationMenu menuId="ME_Identification" />
+          <ParameterMenu menuId="ME_Parameter_Observer" />
+          <ObservationMenu menuId="ME_Observation" />
+        </ObserverRoleMenuSet>
+        <MaintenanceRoleMenuSet>
+          <IdentificationMenu menuId="ME_Identification" />
+          <ParameterMenu menuId="ME_Parameter" />
+          <ObservationMenu menuId="ME_Observation" />
+          <DiagnosisMenu menuId="ME_Diagnosis" />
+        </MaintenanceRoleMenuSet>
+        <SpecialistRoleMenuSet>
+          <IdentificationMenu menuId="ME_Identification" />
+          <ParameterMenu menuId="ME_Parameter" />
+          <ObservationMenu menuId="ME_Observation" />
+          <DiagnosisMenu menuId="ME_Diagnosis" />
+        </SpecialistRoleMenuSet>
+      </UserInterface>
+    </DeviceFunction>
+  </ProfileBody>
+  <!-- Comm Network Profile -->
+  <CommNetworkProfile xsi:type="IOLinkCommNetworkProfileT" iolinkRevision="V1.1">
+    <TransportLayers>
+      <PhysicalLayer bitrate="COM2" minCycleTime="0" sioSupported="false" mSequenceCapability="9">
+        <Connection xsi:type="M8ConnectionT">
+          <ProductRef productId="SA-80T-4IO      " />
+          <Wire1 color="BN" function="L+" />
+          <Wire2 color="WH" function="NC" />
+          <Wire3 color="BU" function="L-" />
+          <Wire4 color="BK" function="C/Q" />
+        </Connection>
+      </PhysicalLayer>
+    </TransportLayers>
+    <Test>
+      <Config1 index="253" testValue="0x27,0x20" />
+      <Config2 index="12289" testValue="0x09" />
+      <Config3 index="24" testValue="0x40,0x41,0x42,0x43,0x44,0x45,0x46,0x47,0x48,0x49,0x4a,0x4b,0x4c,0x4d,0x4e,0x4f" />
+      <Config7 index="223">
+         <EventTrigger appearValue="4" disappearValue="132" />
+         <EventTrigger appearValue="5" disappearValue="133" />
+      </Config7>
+    </Test>
+  </CommNetworkProfile>
+  <ExternalTextCollection>
+    <PrimaryLanguage xml:lang="en">
+      <Text id="TI_VendorText" value="OPTEX FA" />
+      <Text id="TI_DeviceName" value="SA-80T-4IO      " />
+      <Text id="TI_DeviceFamily" value="Radiation Thermometers" />
+      <Text id="TI_VendorUrl" value="www.optex-fa.com" />
+      <Text id="TI_DeviceVariant" value="SA-80T-4IO      " />
+      <Text id="TD_DeviceVariant" value="OPTEX-FA SA IO-Link model" />
+      <Text id="TI_RestoreFactory" value="Restore Factory Settings" />
+      <Text id="TI_HoldReset" value="Hold Reset" />
+      <Text id="TI_TeachStatus" value="Teaching Status" />
+      <Text id="TI_Alarm" value="Alarm Output" />
+      <Text id="TI_AlarmHigh" value="Upper Limit" />
+      <Text id="TI_AlarmLow" value="Lower Limit" />
+      <Text id="TI_Emissivity" value="Emissivity" />
+      <Text id="TI_ResponseTime" value="Response Time" />
+      <Text id="TI_AutoEmissivity" value="Emissivity Teaching(Input Target Temp.)" />
+<!-- 
+      <Text id="TI_ActualSensitivity" value="Actual Sensitivity" />
+      <Text id="TI_SensitivitySetting" value="Sensitivity Setting" />
+      <Text id="TI_SwHysteresis" value="Switching Hysteresis" />
+      <Text id="TI_Synchronization" value="Synchronization" />
+      <Text id="TI_LDselection" value="Light/Dark on selection" />
+ -->
+      <Text id="TI_TimerSelection" value="Timer Function" />
+      <Text id="TI_OneShotTimer" value="One Shot Timer (s)" />
+      <Text id="TI_OnDelayTimer" value="On Delay Timer (s)" />
+      <Text id="TI_OffDelayTimer" value="Off Delay Timer (s)" />
+      <Text id="TI_AlarmSelection" value="Alarm Selection" />
+      <Text id="TI_AlarmHysteresis" value="Alarm Hysteresis" />
+      <Text id="TI_ExpectedMaintain" value="Predicted Maintain Days" />
+      <Text id="TI_MaintainEvent" value="Maintenance Event Hours" />
+      <Text id="TI_OpeHours" value="Operating Time" />
+<!-- 
+      <Text id="TI_DetectMargin" value="Detection Margin (%)" />
+ -->
+      <Text id="TI_PdSelection" value="Process Data Selection" />
+<!-- 
+      <Text id="TI_FindMe" value="Find Me" />
+      <Text id="TI_TemperatureUnit" value="Temperature Unit" />
+ -->
+      <Text id="TI_PD_ProcessDataIn" value="PD_IN_Data" />
+      <Text id="TI_PD_TargetTemp" value="Measured Temperature" />
+      <Text id="TI_PD_PeakHold_c" value="Peak Hold(C)" />
+      <Text id="TI_PD_ValleyHold_c" value="Valley Hold(C)" />
+      <Text id="TI_PD_Head_Temp_c" value="Ambient Temperature(C)" />
+      <Text id="TI_PD_PeakHold_f" value="Peak Hold(F)" />
+      <Text id="TI_PD_ValleyHold_f" value="Valley Hold(F)" />
+      <Text id="TI_PD_Head_Temp_f" value="Ambient Temperature(F)" />
+<!-- 
+      <Text id="TI_TU_Celsius" value="Celsius" />
+      <Text id="TI_TU_Fahrenheit" value="Fahrenheit" />
+ -->
+      <Text id="TI_PD_ProcessDataIn_SwStatus" value="Output State" />
+      <Text id="TI_PD_ProcessDataIn_Stt_Off" value="OFF" />
+      <Text id="TI_PD_ProcessDataIn_Stt_On" value="ON" />
+      <Text id="TI_ME_Identification" value="Identification Menu" />
+      <Text id="TI_ME_Parameter" value="Setting Menu For The Managers" />
+      <Text id="TI_ME_Parameter_Observer" value="Setting Menu" />
+      <Text id="TI_ME_Observation" value="Observation Menu" />
+      <Text id="TI_ME_Diagnosis" value="Diagnosis Menu" />
+<!-- 
+      <Text id="TI_ME_Diagnosis_Specialist" value="Diagnosis menu for the specialists" />
+ -->
+      <Text id="TI_ItemTSok" value="OK" />
+      <Text id="TI_ItemTSrangeover" value="Out of Range" />
+      <Text id="TI_ItemTSnot_hot" value="Cannot be calclulated" />
+<!-- 
+      <Text id="TI_Calibration" value="Calibration" />
+      <Text id="TI_Calibration1" value="CAL.1:Ambient Temperature(0:Reset)" />
+      <Text id="TI_Calibration2" value="CAL.2:Measured Temperature" />
+      <Text id="TI_ItemSSvolume" value="Potentiometer adjustment" />
+      <Text id="TI_ItemSHsmall" value="Small" />
+      <Text id="TI_ItemSHmedium" value="Medium" />
+      <Text id="TI_ItemSHbig" value="Big" />
+      <Text id="TI_SYasync" value="Asynchronous" />
+      <Text id="TI_SYsync0" value="Synchronous no delay" />
+      <Text id="TI_SYsync10" value="Synchronous 10us delay" />
+      <Text id="TI_SYsync20" value="Synchronous 20us delay" />
+      <Text id="TI_SYsync30" value="Synchronous 30us delay" />
+      <Text id="TI_SYsync40" value="Synchronous 40us delay" />
+      <Text id="TI_LDvolume" value="Potentiometer selection" />
+      <Text id="TI_LDlight" value="Turn on light received" />
+      <Text id="TI_LDdark" value="Turn on no light" />
+      <Text id="TI_TSoffdelay" value="Off delay" />
+      <Text id="TI_TSondelay" value="On delay" />
+      <Text id="TI_TSondelayoneshot" value="On delay + one-shot" />
+ -->
+      <Text id="TI_TSnotimer" value="Off" />
+      <Text id="TI_TSdelay" value="On+Off Delay" />
+      <Text id="TI_TSoneshot" value="One-Shot" />
+<!-- 
+      <Text id="TI_FMnone" value="Inactive" />
+      <Text id="TI_FMyes" value="Active" />
+ -->
+      <Text id="TI_ASnone" value="None" />
+      <Text id="TI_ASoveronly" value="Upper Limit Only" />
+      <Text id="TI_ASunderonly" value="Lower Limit Only" />
+      <Text id="TI_ASboth" value="Upper+Lower Limit" />
+      <Text id="TI_EV_Maintain" value="Maintenance Time Reached" />
+      <Text id="TI_EV_FlashExpired" value="Write count exceeded" />
+    </PrimaryLanguage>
+    <Language xml:lang="ja">
+      <Text id="TI_VendorText" value="OPTEX FA" />
+      <Text id="TI_DeviceName" value="SA-80T-4IO      " />
+      <Text id="TI_DeviceFamily" value="Radiation Thermometers" />
+      <Text id="TI_VendorUrl" value="www.optex-fa.com" />
+      <Text id="TI_DeviceVariant" value="SA-80T-4IO      " />
+      <Text id="TD_DeviceVariant" value="OPTEX-FA SA IO-Link model" />
+      <Text id="TI_RestoreFactory" value="設定値初期化" />
+      <Text id="TI_HoldReset" value="ホールドリセット" />
+      <Text id="TI_TeachStatus" value="ティーチングステータス" />
+      <Text id="TI_Alarm" value="アラーム出力" />
+      <Text id="TI_AlarmHigh" value="アラーム上限" />
+      <Text id="TI_AlarmLow" value="アラーム下限" />
+      <Text id="TI_Emissivity" value="放射率" />
+      <Text id="TI_ResponseTime" value="応答時間" />
+      <Text id="TI_AutoEmissivity" value="放射率ティーチング(対象温度を指定)" />
+<!-- 
+      <Text id="TI_ActualSensitivity" value="実際の感度設定値" />
+      <Text id="TI_SensitivitySetting" value="感度設定" />
+      <Text id="TI_SwHysteresis" value="応差" />
+      <Text id="TI_Synchronization" value="同期機能" />
+      <Text id="TI_LDselection" value="入光/遮光オン" />
+ -->
+      <Text id="TI_TimerSelection" value="タイマ機能" />
+      <Text id="TI_OneShotTimer" value="ワンショット時間(秒)" />
+      <Text id="TI_OnDelayTimer" value="オンディレイ時間(秒)" />
+      <Text id="TI_OffDelayTimer" value="オフディレイ時間(秒)" />
+      <Text id="TI_AlarmSelection" value="アラーム選択" />
+      <Text id="TI_AlarmHysteresis" value="アラームのヒス幅" />
+      <Text id="TI_ExpectedMaintain" value="メンテナンス予測日数" />
+      <Text id="TI_MaintainEvent" value="メンテナンスイベント残り時間" />
+      <Text id="TI_OpeHours" value="稼働時間" />
+<!-- 
+      <Text id="TI_DetectMargin" value="検出余裕度(%)" />
+ -->
+      <Text id="TI_PdSelection" value="プロセスデータ選択" />
+<!-- 
+      <Text id="TI_FindMe" value="デバイス探し" />
+      <Text id="TI_TemperatureUnit" value="温度単位" />
+ -->
+      <Text id="TI_PD_ProcessDataIn" value="プロセス入力データ" />
+      <Text id="TI_PD_TargetTemp" value="測定温度" />
+      <Text id="TI_PD_PeakHold_c" value="ピークホールド温度(C)" />
+      <Text id="TI_PD_ValleyHold_c" value="バレエホールド温度(C)" />
+      <Text id="TI_PD_Head_Temp_c" value="ヘッド内部温度(C)" />
+      <Text id="TI_PD_PeakHold_f" value="ピークホールド温度(F)" />
+      <Text id="TI_PD_ValleyHold_f" value="バレエホールド温度(F)" />
+      <Text id="TI_PD_Head_Temp_f" value="ヘッド内部温度(F)" />
+<!-- 
+      <Text id="TI_TU_Celsius" value="摂氏" />
+      <Text id="TI_TU_Fahrenheit" value="華氏" />
+ -->
+      <Text id="TI_PD_ProcessDataIn_SwStatus" value="判定出力" />
+      <Text id="TI_PD_ProcessDataIn_Stt_Off" value="オフ" />
+      <Text id="TI_PD_ProcessDataIn_Stt_On" value="オン" />
+      <Text id="TI_ME_Identification" value="識別情報" />
+      <Text id="TI_ME_Parameter" value="管理者用設定メニュー" />
+      <Text id="TI_ME_Parameter_Observer" value="設定メニュー" />
+      <Text id="TI_ME_Observation" value="モニタメニュー" />
+      <Text id="TI_ME_Diagnosis" value="診断メニュー" />
+<!-- 
+      <Text id="TI_ME_Diagnosis_Specialist" value="サービスマン向け" />
+ -->
+      <Text id="TI_ItemTSok" value="正常" />
+      <Text id="TI_ItemTSrangeover" value="範囲外" />
+      <Text id="TI_ItemTSnot_hot" value="対象温度不足" />
+<!-- 
+      <Text id="TI_Calibration" value="校正" />
+      <Text id="TI_Calibration1" value="校正1：内部温度を指定(0で解除)" />
+      <Text id="TI_Calibration2" value="校正2：高温対象温度を指定" />
+      <Text id="TI_ItemSSvolume" value="内蔵ボリューム設定" />
+      <Text id="TI_ItemSHsmall" value="小" />
+      <Text id="TI_ItemSHmedium" value="中" />
+      <Text id="TI_ItemSHbig" value="大" />
+      <Text id="TI_SYasync" value="非同期" />
+      <Text id="TI_SYsync0" value="同期遅延0us" />
+      <Text id="TI_SYsync10" value="同期遅延10us" />
+      <Text id="TI_SYsync20" value="同期遅延20us" />
+      <Text id="TI_SYsync30" value="同期遅延30us" />
+      <Text id="TI_SYsync40" value="同期遅延40us" />
+      <Text id="TI_LDvolume" value="内蔵スイッチ設定" />
+      <Text id="TI_LDlight" value="入光オン" />
+      <Text id="TI_LDdark" value="遮光オン" />
+      <Text id="TI_TSoffdelay" value="オフディレイ" />
+      <Text id="TI_TSondelay" value="オンディレイ" />
+      <Text id="TI_TSondelayoneshot" value="オンディレイ+ワンショット" />
+ -->
+      <Text id="TI_TSnotimer" value="オフ" />
+      <Text id="TI_TSdelay" value="ディレイ" />
+      <Text id="TI_TSoneshot" value="ワンショット" />
+<!-- 
+      <Text id="TI_FMnone" value="なし" />
+      <Text id="TI_FMyes" value="あり" />
+ -->
+      <Text id="TI_ASnone" value="無効" />
+      <Text id="TI_ASoveronly" value="上限のみ有効" />
+      <Text id="TI_ASunderonly" value="下限のみ有効" />
+      <Text id="TI_ASboth" value="両方有効" />
+      <Text id="TI_EV_Maintain" value="清掃目安の時間に到達しました" />
+      <Text id="TI_EV_FlashExpired" value="設定値メモリの書き換え回数が上限値を超えました" />
+    </Language>
+  </ExternalTextCollection>
+<!-- 
+  <Stamp crc="0"><Checker name="" version="V0.0.0.0"/></Stamp>
+ -->
+  <Stamp crc="3257612661"><Checker name="IODD-Checker V1.1.4" version="V1.1.4.0"/></Stamp>
+</IODevice>

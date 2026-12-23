@@ -1,0 +1,2129 @@
+<?xml version='1.0' encoding='utf-8'?>
+<IODevice xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.io-link.com/IODD/2010/10" xsi:schemaLocation="http://www.io-link.com/IODD/2010/10 IODD1.1.xsd">
+  <DocumentInfo releaseDate="2026-07-06" copyright="Copyright 2026, OPTEX FA" version="V1.0.1"/>
+  <ProfileHeader>
+    <ProfileIdentification>IO Device Profile</ProfileIdentification>
+    <ProfileRevision>1.1</ProfileRevision>
+    <ProfileName>Device Profile for IO Devices</ProfileName>
+    <ProfileSource>IO-Link Consortium</ProfileSource>
+    <ProfileClassID>Device</ProfileClassID>
+    <ISO15745Reference>
+      <ISO15745Part>1</ISO15745Part>
+      <ISO15745Edition>1</ISO15745Edition>
+      <ProfileTechnology>IODD</ProfileTechnology>
+    </ISO15745Reference>
+  </ProfileHeader>
+  <ProfileBody>
+    <DeviceIdentity vendorId="1076" vendorName="OPTEX FA" deviceId="77832">
+      <VendorText textId="TI_VendorText"/>
+      <VendorUrl textId="TI_VendorUrl"/>
+      <VendorLogo name="OPTEX_FA-logo.png"/>
+      <DeviceName textId="TI_DeviceName_Variant"/>
+      <DeviceFamily textId="TI_DeviceFamily"/>
+      <DeviceVariantCollection>
+        <DeviceVariant productId="20823" deviceSymbol="OPTEX_FA-CD2S_160px-icon-pic.png" deviceIcon="OPTEX_FA-CD2S_48px-icon.png">
+          <Name textId="TI_DeviceName_Variant1"/>
+          <Description textId="TI_DeviceText1"/>
+        </DeviceVariant>
+        <DeviceVariant productId="20981" deviceSymbol="OPTEX_FA-CD2S_160px-icon-pic.png" deviceIcon="OPTEX_FA-CD2S_48px-icon.png">
+          <Name textId="TI_DeviceName_Variant2"/>
+          <Description textId="TI_DeviceText2"/>
+        </DeviceVariant>
+      </DeviceVariantCollection>
+    </DeviceIdentity>
+    <DeviceFunction>
+      <Features blockParameter="true" dataStorage="true" profileCharacteristic="20 49 16384 32780 32787 33025">
+        <SupportedAccessLocks parameter="false" dataStorage="false" localParameterization="false" localUserInterface="true"/>
+      </Features>
+      <DatatypeCollection>
+        <Datatype id="D_SSP_TI_TeachSelect_1" xsi:type="UIntegerT" bitLength="8">
+          <SingleValue value="0">
+            <Name textId="TN_SV_SSP_TI_TeachSelect_default"/>
+          </SingleValue>
+          <SingleValue value="1">
+            <Name textId="TN_SV_SSP_TI_TeachSelect_ssc01"/>
+          </SingleValue>
+          <SingleValue value="2">
+            <Name textId="TN_SV_SSP_TI_TeachSelect_ssc02"/>
+          </SingleValue>
+          <SingleValue value="192">
+            <Name textId="TN_SV_SSP_TI_TeachSelect_custom"/>
+          </SingleValue>
+        </Datatype>
+        <Datatype id="D_SSP_TI_TeachFlagB" xsi:type="BooleanT">
+          <SingleValue value="false">
+            <Name textId="TN_SV_SSP_TI_TeachResult_FlagSpTp_notok"/>
+          </SingleValue>
+          <SingleValue value="true">
+            <Name textId="TN_SV_SSP_TI_TeachResult_FlagSpTp_ok"/>
+          </SingleValue>
+        </Datatype>
+        <Datatype id="D_SSP_TI_TeachResult_2SP" xsi:type="RecordT" bitLength="8" subindexAccessSupported="false">
+          <RecordItem subindex="1" bitOffset="0">
+            <SimpleDatatype xsi:type="UIntegerT" bitLength="4">
+              <SingleValue value="0">
+                <Name textId="TN_SV_SSP_TI_TeachResult_State_idle"/>
+              </SingleValue>
+              <SingleValue value="1">
+                <Name textId="TN_SV_SSP_TI_TeachResult_State_sp1success"/>
+              </SingleValue>
+              <SingleValue value="2">
+                <Name textId="TN_SV_SSP_TI_TeachResult_State_sp2success"/>
+              </SingleValue>
+              <SingleValue value="3">
+                <Name textId="TN_SV_SSP_TI_TeachResult_State_sp12success"/>
+              </SingleValue>
+              <SingleValue value="4">
+                <Name textId="TN_SV_SSP_TI_TeachResult_State_waitforcommand"/>
+              </SingleValue>
+              <SingleValue value="5">
+                <Name textId="TN_SV_SSP_TI_TeachResult_State_busy"/>
+              </SingleValue>
+              <SingleValue value="7">
+                <Name textId="TN_SV_SSP_TI_TeachResult_State_error"/>
+              </SingleValue>
+            </SimpleDatatype>
+            <Name textId="TN_V_SSP_TI_TeachResult_State"/>
+            <Description textId="TD_V_SSP_TI_TeachResult_State"/>
+          </RecordItem>
+          <RecordItem subindex="2" bitOffset="4">
+            <DatatypeRef datatypeId="D_SSP_TI_TeachFlagB"/>
+            <Name textId="TN_V_SSP_TI_TeachResult_FlagSp1Tp1"/>
+            <Description textId="TD_V_SSP_TI_TeachResult_FlagSpTp"/>
+          </RecordItem>
+          <RecordItem subindex="3" bitOffset="5">
+            <DatatypeRef datatypeId="D_SSP_TI_TeachFlagB"/>
+            <Name textId="TN_V_SSP_TI_TeachResult_FlagSp1Tp2"/>
+            <Description textId="TD_V_SSP_TI_TeachResult_FlagSpTp"/>
+          </RecordItem>
+          <RecordItem subindex="4" bitOffset="6">
+            <DatatypeRef datatypeId="D_SSP_TI_TeachFlagB"/>
+            <Name textId="TN_V_SSP_TI_TeachResult_FlagSp2Tp1"/>
+            <Description textId="TD_V_SSP_TI_TeachResult_FlagSpTp"/>
+          </RecordItem>
+          <RecordItem subindex="5" bitOffset="7">
+            <DatatypeRef datatypeId="D_SSP_TI_TeachFlagB"/>
+            <Name textId="TN_V_SSP_TI_TeachResult_FlagSp2Tp2"/>
+            <Description textId="TD_V_SSP_TI_TeachResult_FlagSpTp"/>
+          </RecordItem>
+        </Datatype>
+        <Datatype id="D_SSP_SSC10_SetpointI32" xsi:type="IntegerT" bitLength="32">
+          <ValueRange lowerValue="-524287" upperValue="524287"/>
+        </Datatype>
+        <Datatype id="D_SSP_SSC10_Param" xsi:type="RecordT" bitLength="64" subindexAccessSupported="true">
+          <RecordItem subindex="1" bitOffset="32">
+            <DatatypeRef datatypeId="D_SSP_SSC10_SetpointI32"/>
+            <Name textId="TN_V_SSP_SSC_SP1"/>
+            <Description textId="TD_V_SSP_SSC_SP1"/>
+          </RecordItem>
+          <RecordItem subindex="2" bitOffset="0">
+            <DatatypeRef datatypeId="D_SSP_SSC10_SetpointI32"/>
+            <Name textId="TN_V_SSP_SSC_SP2"/>
+            <Description textId="TD_V_SSP_SSC_SP2"/>
+          </RecordItem>
+        </Datatype>
+        <Datatype id="D_SSP_SSC_Logic" xsi:type="UIntegerT" bitLength="8">
+          <SingleValue value="0">
+            <Name textId="TN_SV_SSP_SSC_Logic_highactive"/>
+          </SingleValue>
+          <SingleValue value="1">
+            <Name textId="TN_SV_SSP_SSC_Logic_lowactive"/>
+          </SingleValue>
+        </Datatype>
+        <Datatype id="D_SSP_SSC10_Mode" xsi:type="UIntegerT" bitLength="8">
+          <SingleValue value="0">
+            <Name textId="TN_SV_SSP_SSC_Mode_deactivated"/>
+          </SingleValue>
+          <SingleValue value="1">
+            <Name textId="TN_SV_SSP_SSC_Mode_singlepoint"/>
+          </SingleValue>
+          <SingleValue value="2">
+            <Name textId="TN_SV_SSP_SSC_Mode_window"/>
+          </SingleValue>
+          <SingleValue value="3">
+            <Name textId="TN_SV_SSP_SSC_Mode_twopoint"/>
+          </SingleValue>
+          <SingleValue value="128">
+            <Name textId="TN_SV_SSP_SSC_Mode_custom_fgs"/>
+          </SingleValue>
+          <SingleValue value="131">
+            <Name textId="TN_SV_SSP_SSC_Mode_custom_signal_level_warning"/>
+          </SingleValue>
+        </Datatype>
+        <Datatype id="D_SSP_SSC10_HysteresisI32" xsi:type="IntegerT" bitLength="32">
+          <ValueRange lowerValue="1" upperValue="524287"/>
+          <SingleValue value="0">
+            <Name textId="TN_SV_SSP_SSC_Hysteresis_none"/>
+          </SingleValue>
+        </Datatype>
+        <Datatype id="D_SSP_SSC10_Config" xsi:type="RecordT" bitLength="48" subindexAccessSupported="true">
+          <RecordItem subindex="1" bitOffset="40">
+            <DatatypeRef datatypeId="D_SSP_SSC_Logic"/>
+            <Name textId="TN_V_SSP_SSC_Logic"/>
+            <Description textId="TD_V_SSP_SSC_Logic"/>
+          </RecordItem>
+          <RecordItem subindex="2" bitOffset="32">
+            <DatatypeRef datatypeId="D_SSP_SSC10_Mode"/>
+            <Name textId="TN_V_SSP_SSC_Mode"/>
+            <Description textId="TD_V_SSP_SSC_Mode"/>
+          </RecordItem>
+          <RecordItem subindex="3" bitOffset="0">
+            <DatatypeRef datatypeId="D_SSP_SSC10_HysteresisI32"/>
+            <Name textId="TN_V_SSP_SSC_Hysteresis"/>
+            <Description textId="TD_V_SSP_SSC_Hysteresis"/>
+          </RecordItem>
+        </Datatype>
+        <Datatype id="D_SSP_MDC_Descriptor" xsi:type="RecordT" bitLength="88" subindexAccessSupported="false">
+          <RecordItem subindex="1" bitOffset="56">
+            <SimpleDatatype xsi:type="IntegerT" bitLength="32"/>
+            <Name textId="TN_V_SSP_MDC_Descriptor_LowerValue"/>
+            <Description textId="TD_V_SSP_MDC_Descriptor_LowerValue"/>
+          </RecordItem>
+          <RecordItem subindex="2" bitOffset="24">
+            <SimpleDatatype xsi:type="IntegerT" bitLength="32"/>
+            <Name textId="TN_V_SSP_MDC_Descriptor_UpperValue"/>
+            <Description textId="TD_V_SSP_MDC_Descriptor_UpperValue"/>
+          </RecordItem>
+          <RecordItem subindex="3" bitOffset="8">
+            <DatatypeRef datatypeId="D_SSP_MDC_Descriptor_UnitCode"/>
+            <Name textId="TN_V_SSP_MDC_Descriptor_UnitCode"/>
+            <Description textId="TD_V_SSP_MDC_Descriptor_UnitCode"/>
+          </RecordItem>
+          <RecordItem subindex="4" bitOffset="0">
+            <SimpleDatatype xsi:type="IntegerT" bitLength="8"/>
+            <Name textId="TN_V_SSP_MDC_Descriptor_Scale"/>
+            <Description textId="TD_V_SSP_MDC_Descriptor_Scale"/>
+          </RecordItem>
+        </Datatype>
+        <Datatype id="D_SSP_MDC_Descriptor_UnitCode" xsi:type="UIntegerT" bitLength="16">
+          <SingleValue value="1001">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_temperature"/>
+          </SingleValue>
+          <SingleValue value="1005">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_angle"/>
+          </SingleValue>
+          <SingleValue value="1010">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_distance"/>
+          </SingleValue>
+          <SingleValue value="1034">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_volume"/>
+          </SingleValue>
+          <SingleValue value="1061">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_velocity"/>
+          </SingleValue>
+          <SingleValue value="1076">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_acceleration"/>
+          </SingleValue>
+          <SingleValue value="1077">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_frequency"/>
+          </SingleValue>
+          <SingleValue value="1085">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_rotation"/>
+          </SingleValue>
+          <SingleValue value="1088">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_weight"/>
+          </SingleValue>
+          <SingleValue value="1120">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_force"/>
+          </SingleValue>
+          <SingleValue value="1126">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_torque"/>
+          </SingleValue>
+          <SingleValue value="1130">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_pressure"/>
+          </SingleValue>
+          <SingleValue value="1164">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_viscosity"/>
+          </SingleValue>
+          <SingleValue value="1186">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_power"/>
+          </SingleValue>
+          <SingleValue value="1209">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_current"/>
+          </SingleValue>
+          <SingleValue value="1240">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_voltage"/>
+          </SingleValue>
+          <SingleValue value="1299">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_conductivity"/>
+          </SingleValue>
+          <SingleValue value="1322">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_massFlow"/>
+          </SingleValue>
+          <SingleValue value="1342">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_percentage"/>
+          </SingleValue>
+          <SingleValue value="1349">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_volumeFlow"/>
+          </SingleValue>
+          <SingleValue value="1383">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_attenuation"/>
+          </SingleValue>
+          <SingleValue value="1422">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_acidity"/>
+          </SingleValue>
+          <SingleValue value="1423">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_massFraction"/>
+          </SingleValue>
+          <SingleValue value="1675">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_byteRate"/>
+          </SingleValue>
+          <SingleValue value="1684">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_bitRate"/>
+          </SingleValue>
+          <SingleValue value="1689">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_decibel"/>
+          </SingleValue>
+          <SingleValue value="1691">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_turnRate"/>
+          </SingleValue>
+          <SingleValue value="1692">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_turnAcceleration"/>
+          </SingleValue>
+          <SingleValue value="1694">
+            <Name textId="TN_SV_SSP_MDC_Descriptor_UnitCode_dataQuantity"/>
+          </SingleValue>
+        </Datatype>
+        <Datatype id="D_SSP_MDC1_MVI32" xsi:type="IntegerT" bitLength="32">
+          <ValueRange lowerValue="-524287" upperValue="524287"/>
+          <SingleValue value="2147483644">
+            <Name textId="TN_SV_SSP_MV_nomeasdata"/>
+          </SingleValue>
+          <SingleValue value="-2147483640">
+            <Name textId="TN_SV_SSP_MV_outofrangeminus"/>
+          </SingleValue>
+          <SingleValue value="2147483640">
+            <Name textId="TN_SV_SSP_MV_outofrangeplus"/>
+          </SingleValue>
+        </Datatype>
+        <Datatype id="D_SSP_SSC_StateB" xsi:type="BooleanT">
+          <SingleValue value="false">
+            <Name textId="TN_SV_SSP_SSC_State_low"/>
+          </SingleValue>
+          <SingleValue value="true">
+            <Name textId="TN_SV_SSP_SSC_State_high"/>
+          </SingleValue>
+        </Datatype>
+        <Datatype id="D_SSP_MSDC48_1" xsi:type="RecordT" bitLength="48" subindexAccessSupported="false">
+          <RecordItem subindex="1" bitOffset="16">
+            <DatatypeRef datatypeId="D_SSP_MDC1_MVI32"/>
+            <Name textId="TN_V_SSP_MDC_MV"/>
+            <Description textId="TD_V_SSP_MDC_MV"/>
+          </RecordItem>
+          <RecordItem subindex="2" bitOffset="8">
+            <SimpleDatatype xsi:type="IntegerT" bitLength="8"/>
+            <Name textId="TN_V_SSP_MDC_Scale"/>
+            <Description textId="TD_V_SSP_MDC_Scale"/>
+          </RecordItem>
+          <RecordItem subindex="3" bitOffset="0">
+            <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+            <Name textId="TN_V_SSP_SSC01_SwSig"/>
+            <Description textId="TD_V_SSP_SSC01_SwSig"/>
+          </RecordItem>
+          <RecordItem subindex="4" bitOffset="1">
+            <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+            <Name textId="TN_V_SSP_SSC02_SwSig"/>
+            <Description textId="TD_V_SSP_SSC02_SwSig"/>
+          </RecordItem>
+          <RecordItem subindex="5" bitOffset="2">
+            <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+            <Name textId="TN_V_Peak_Detection_Error"/>
+            <Description textId="TD_V_Peak_Detection_Error"/>
+          </RecordItem>
+          <RecordItem subindex="6" bitOffset="3">
+            <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+            <Name textId="TN_V_SignalLevelWarning"/>
+            <Description textId="TD_V_SignalLevelWarning"/>
+          </RecordItem>
+          <RecordItem subindex="7" bitOffset="4">
+            <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+            <Name textId="TN_V_SignalPeakWarning"/>
+            <Description textId="TD_V_SignalPeakWarning"/>
+          </RecordItem>
+          <RecordItem subindex="8" bitOffset="5">
+            <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+            <Name textId="TN_V_SignalPeakShapeWarning"/>
+            <Description textId="TD_V_SignalPeakShapeWarning"/>
+          </RecordItem>
+          <RecordItem subindex="9" bitOffset="6">
+            <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+            <Name textId="TN_V_EstimatedPeakWarning"/>
+            <Description textId="TD_V_EstimatedPeakWarning"/>
+          </RecordItem>
+          <RecordItem subindex="10" bitOffset="7">
+            <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+            <Name textId="TN_V_ExposureTimeWarning"/>
+            <Description textId="TD_V_ExposureTimeWarning"/>
+          </RecordItem>
+        </Datatype>
+        <Datatype id="D_SSP_CSC_SensorCtrlB" xsi:type="BooleanT">
+          <SingleValue value="false">
+            <Name textId="TN_SV_SSP_CSC_SensorCtrl_enable"/>
+          </SingleValue>
+          <SingleValue value="true">
+            <Name textId="TN_SV_SSP_CSC_SensorCtrl_disable"/>
+          </SingleValue>
+        </Datatype>
+        <Datatype id="D_SSP_CSC_1" xsi:type="RecordT" bitLength="1" subindexAccessSupported="false">
+          <RecordItem subindex="1" bitOffset="0">
+            <DatatypeRef datatypeId="D_SSP_CSC_SensorCtrlB"/>
+            <Name textId="TN_V_SSP_CSC_SensorCtrl"/>
+            <Description textId="TD_V_SSP_CSC_SensorCtrl"/>
+          </RecordItem>
+        </Datatype>
+      </DatatypeCollection>
+      <VariableCollection>
+        <StdVariableRef id="V_DirectParameters_1"/>
+        <StdVariableRef excludedFromDataStorage="false" id="V_SystemCommand">
+          <StdSingleValueRef value="129"/>
+          <StdSingleValueRef value="131"/>
+          <SingleValue value="65">
+            <Name textId="TN_SSP_TI_SystemCommand_TeachSp1"/>
+          </SingleValue>
+          <SingleValue value="66">
+            <Name textId="TN_SSP_TI_SystemCommand_TeachSp2"/>
+          </SingleValue>
+          <SingleValue value="80">
+            <Name textId="TN_FU_SystemCommand_BM_UNLOCK_S"/>
+          </SingleValue>
+          <SingleValue value="81">
+            <Name textId="TN_FU_SystemCommand_BM_UNLOCK_F"/>
+          </SingleValue>
+          <SingleValue value="82">
+            <Name textId="TN_FU_SystemCommand_BM_UNLOCK_T"/>
+          </SingleValue>
+          <SingleValue value="126">
+            <Name textId="TN_CP_SystemCommand_LocatorStart"/>
+          </SingleValue>
+          <SingleValue value="127">
+            <Name textId="TN_CP_SystemCommand_LocatorStop"/>
+          </SingleValue>
+          <SingleValue value="192">
+            <Name textId="TI_SaveCustSett" />
+          </SingleValue>
+          <SingleValue value="193">
+            <Name textId="TI_RestoreCustSett" />
+          </SingleValue>
+          <SingleValue value="194">
+            <Name textId="TI_ZeroPointTeach" />
+          </SingleValue>
+          <SingleValue value="195">
+            <Name textId="TI_ZeroPointReset" />
+          </SingleValue>
+          <SingleValue value="196">
+            <Name textId="TN_SystemCommand_Calibration"/>
+          </SingleValue>
+        </StdVariableRef>
+        <StdVariableRef id="V_DeviceAccessLocks"/>
+        <StdVariableRef id="V_VendorName" defaultValue="OPTEX FA"/>
+        <StdVariableRef id="V_VendorText" defaultValue="www.optex-fa.jp"/>
+        <StdVariableRef id="V_ProductName" defaultValue="CD2S-50"/>
+        <StdVariableRef id="V_ProductID"/>
+        <StdVariableRef id="V_ProductText" defaultValue="Displacement Sensor"/>
+        <StdVariableRef id="V_SerialNumber"/>
+        <StdVariableRef id="V_HardwareRevision"/>
+        <StdVariableRef id="V_FirmwareRevision"/>
+        <StdVariableRef id="V_ApplicationSpecificTag" defaultValue="***"/>
+        <StdVariableRef id="V_ErrorCount" defaultValue="0"/>
+        <StdVariableRef id="V_DeviceStatus"/>
+        <StdVariableRef fixedLengthRestriction="3" id="V_DetailedDeviceStatus"/>
+        <StdVariableRef id="V_ProcessDataInput"/>
+        <StdVariableRef id="V_ProcessDataOutput"/>
+        <Variable id="V_CP_FunctionTag" index="25" accessRights="rw" excludedFromDataStorage="false" defaultValue="***">
+          <Datatype xsi:type="StringT" encoding="UTF-8" fixedLength="32"/>
+          <Name textId="TN_V_CP_FunctionTag"/>
+          <Description textId="TD_V_CP_FunctionTag"/>
+        </Variable>
+        <Variable id="V_CP_LocationTag" index="26" accessRights="rw" excludedFromDataStorage="false" defaultValue="***">
+          <Datatype xsi:type="StringT" encoding="UTF-8" fixedLength="32"/>
+          <Name textId="TN_V_CP_LocationTag"/>
+          <Description textId="TD_V_CP_LocationTag"/>
+        </Variable>
+        <Variable id="V_SSP_TI_TeachSelect" index="58" accessRights="rw" defaultValue="1" excludedFromDataStorage="true">
+          <DatatypeRef datatypeId="D_SSP_TI_TeachSelect_1"/>
+          <Name textId="TN_V_SSP_TI_TeachSelect"/>
+          <Description textId="TD_V_SSP_TI_TeachSelect"/>
+        </Variable>
+        <Variable id="V_SSP_TI_TeachResult" index="59" accessRights="ro" dynamic="true">
+          <DatatypeRef datatypeId="D_SSP_TI_TeachResult_2SP"/>
+          <RecordItemInfo subindex="1" defaultValue="0"/>
+          <RecordItemInfo subindex="2" defaultValue="false"/>
+          <RecordItemInfo subindex="3" defaultValue="false"/>
+          <RecordItemInfo subindex="4" defaultValue="false"/>
+          <RecordItemInfo subindex="5" defaultValue="false"/>
+          <Name textId="TN_V_SSP_TI_TeachResult"/>
+          <Description textId="TD_V_SSP_TI_TeachResult"/>
+        </Variable>
+        <Variable id="V_SSP_SSC01_Param" index="60" accessRights="rw" excludedFromDataStorage="false">
+          <DatatypeRef datatypeId="D_SSP_SSC10_Param"/>
+          <RecordItemInfo subindex="1" defaultValue="-15000"/>
+          <RecordItemInfo subindex="2" defaultValue="15000"/>
+          <Name textId="TN_V_SSP_SSC01_Param"/>
+          <Description textId="TD_V_SSP_SSC01_Param"/>
+        </Variable>
+        <Variable id="V_SSP_SSC02_Param" index="62" accessRights="rw" excludedFromDataStorage="false">
+          <DatatypeRef datatypeId="D_SSP_SSC10_Param"/>
+          <RecordItemInfo subindex="1" defaultValue="-15000"/>
+          <RecordItemInfo subindex="2" defaultValue="15000"/>
+          <Name textId="TN_V_SSP_SSC02_Param"/>
+          <Description textId="TD_V_SSP_SSC02_Param"/>
+        </Variable>
+        <Variable id="V_SSP_SSC01_Config" index="61" accessRights="rw" excludedFromDataStorage="false">
+          <DatatypeRef datatypeId="D_SSP_SSC10_Config"/>
+          <RecordItemInfo subindex="1" defaultValue="0"/>
+          <RecordItemInfo subindex="2" defaultValue="1"/>
+          <RecordItemInfo subindex="3" defaultValue="150"/>
+          <Name textId="TN_V_SSP_SSC01_Config"/>
+          <Description textId="TD_V_SSP_SSC01_Config"/>
+        </Variable>
+        <Variable id="V_SSP_SSC02_Config" index="63" accessRights="rw" excludedFromDataStorage="false">
+          <DatatypeRef datatypeId="D_SSP_SSC10_Config"/>
+          <RecordItemInfo subindex="1" defaultValue="0"/>
+          <RecordItemInfo subindex="2" defaultValue="1"/>
+          <RecordItemInfo subindex="3" defaultValue="150"/>
+          <Name textId="TN_V_SSP_SSC02_Config"/>
+          <Description textId="TD_V_SSP_SSC02_Config"/>
+        </Variable>
+        <Variable id="V_MfFunction" index="122" accessRights="rw" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TN_MfFunction_deactivated"/>
+            </SingleValue>
+            <SingleValue value="16">
+              <Name textId="TN_MfFunction_SenderOff"/>
+            </SingleValue>
+            <SingleValue value="17">
+              <Name textId="TN_MfFunction_Teach"/>
+            </SingleValue>
+            <SingleValue value="80">
+              <Name textId="TN_MfFunction_MeasuredValue"/>
+            </SingleValue>
+            <SingleValue value="81">
+              <Name textId="TN_MfFunction_PeakValue"/>
+            </SingleValue>
+            <SingleValue value="82">
+              <Name textId="TN_MfFunction_LowestValue"/>
+            </SingleValue>
+            <SingleValue value="85">
+              <Name textId="TN_MfFunction_ZeroPointTeach"/>
+            </SingleValue>
+            <SingleValue value="86">
+              <Name textId="TN_MfFunction_AnalogTeach"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TN_V_MfFunction"/>
+        </Variable>
+        <Variable id="V_Level" index="175" accessRights="ro" defaultValue="0" dynamic="true">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <ValueRange lowerValue="0" upperValue="4095"/>
+          </Datatype>
+          <Name textId="TN_V_Level"/>
+          <Description textId="TD_V_Level"/>
+        </Variable>
+        <Variable id="V_SystemState" index="226" accessRights="ro" dynamic="true">
+          <Datatype xsi:type="RecordT" bitLength="16" subindexAccessSupported="false">
+            <RecordItem subindex="1" bitOffset="7">
+              <SimpleDatatype xsi:type="BooleanT">
+                <SingleValue value="true">
+                  <Name textId="TI_ExternalInputHigh" />
+                </SingleValue>
+                <SingleValue value="false">
+                  <Name textId="TI_ExternalInputLow" />
+                </SingleValue>
+              </SimpleDatatype>
+              <Name textId="TI_InputSignalStatePin5" />
+            </RecordItem>
+          </Datatype>
+          <RecordItemInfo subindex="1" defaultValue="0" />
+          <Name textId="TI_V_SystemState" />
+          <Description textId="TD_V_SystemState" />
+        </Variable>
+        <Variable id="V_Notificationhandling" index="227" accessRights="rw" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_AllEnabled" />
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_AllDisabled" />
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_EventsEnabledPDInvalidFlagDisabled" />
+            </SingleValue>
+            <SingleValue value="3">
+              <Name textId="TI_EventsDisabledPDInvalidFlagEnabled" />
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_V_NotificationHandling" />
+        </Variable>
+        <Variable id="V_Distance_to_object" index="229" accessRights="ro" dynamic="true">
+          <Datatype xsi:type="RecordT" bitLength="40">
+            <RecordItem subindex="1" bitOffset="8">
+              <SimpleDatatype bitLength="32" xsi:type="IntegerT">
+                <ValueRange lowerValue="-524287" upperValue="524287" />
+              </SimpleDatatype>
+              <Name textId="TI_Distance" />
+            </RecordItem>
+            <RecordItem subindex="2" bitOffset="0">
+              <SimpleDatatype xsi:type="UIntegerT" bitLength="8">
+                <SingleValue value="0">
+                  <Name textId="TI_DistanceInRange" />
+                </SingleValue>
+                <SingleValue value="1">
+                  <Name textId="TI_DistanceOverRun" />
+                </SingleValue>
+                <SingleValue value="2">
+                  <Name textId="TI_DistanceUnderRun" />
+                </SingleValue>
+                <SingleValue value="3">
+                  <Name textId="TI_NoDistanceInformation" />
+                </SingleValue>
+              </SimpleDatatype>
+              <Name textId="TI_DistanceQualifier" />
+            </RecordItem>
+          </Datatype>
+          <RecordItemInfo subindex="1" defaultValue="0"/>
+          <RecordItemInfo subindex="2" defaultValue="0"/>
+          <Name textId="TN_V_Distance_to_object"/>
+          <Description textId="TD_V_Distance_to_object"/>
+        </Variable>
+        <Variable id="V_Display_settings" index="234" accessRights="rw">
+          <Datatype xsi:type="RecordT" bitLength="48">
+            <RecordItem subindex="1" bitOffset="40">
+              <SimpleDatatype xsi:type="UIntegerT" bitLength="8">
+                <SingleValue value="10">
+                  <Name textId="TI_DisplayBrightness10" />
+                </SingleValue>
+                <SingleValue value="20">
+                  <Name textId="TI_DisplayBrightness20" />
+                </SingleValue>
+                <SingleValue value="30">
+                  <Name textId="TI_DisplayBrightness30" />
+                </SingleValue>
+                <SingleValue value="40">
+                  <Name textId="TI_DisplayBrightness40" />
+                </SingleValue>
+                <SingleValue value="50">
+                  <Name textId="TI_DisplayBrightness50" />
+                </SingleValue>
+                <SingleValue value="60">
+                  <Name textId="TI_DisplayBrightness60" />
+                </SingleValue>
+                <SingleValue value="70">
+                  <Name textId="TI_DisplayBrightness70" />
+                </SingleValue>
+                <SingleValue value="80">
+                  <Name textId="TI_DisplayBrightness80" />
+                </SingleValue>
+                <SingleValue value="90">
+                  <Name textId="TI_DisplayBrightness90" />
+                </SingleValue>
+                <SingleValue value="100">
+                  <Name textId="TI_DisplayBrightness100" />
+                </SingleValue>
+              </SimpleDatatype>
+              <Name textId="TI_DisplayBrightness" />
+            </RecordItem>
+            <RecordItem subindex="2" bitOffset="24">
+              <SimpleDatatype xsi:type="UIntegerT" bitLength="16">
+                <SingleValue value="0">
+                  <Name textId="TI_DisplayDeactivated" />
+                </SingleValue>
+                <SingleValue value="10">
+                  <Name textId="TI_Display10s" />
+                </SingleValue>
+                <SingleValue value="20">
+                  <Name textId="TI_Display20s" />
+                </SingleValue>
+                <SingleValue value="60">
+                  <Name textId="TI_Display60s" />
+                </SingleValue>
+                <SingleValue value="300">
+                  <Name textId="TI_Display300s" />
+                </SingleValue>
+                <SingleValue value="1200">
+                  <Name textId="TI_Display1200s" />
+                </SingleValue>
+                <SingleValue value="3600">
+                  <Name textId="TI_Display3600s" />
+                </SingleValue>
+              </SimpleDatatype>
+              <Name textId="TI_EcoMode" />
+              <Description textId="TD_EcoMode" />
+            </RecordItem>
+            <RecordItem subindex="3" bitOffset="16">
+              <SimpleDatatype xsi:type="UIntegerT" bitLength="8">
+                <SingleValue value="0">
+                  <Name textId="TI_TurnDisplay0" />
+                </SingleValue>
+                <SingleValue value="1">
+                  <Name textId="TI_TurnDisplay180" />
+                </SingleValue>
+              </SimpleDatatype>
+              <Name textId="TI_TurnDisplay" />
+              <Description textId="TD_TurnDisplay" />
+            </RecordItem>
+            <RecordItem subindex="4" bitOffset="8">
+              <SimpleDatatype xsi:type="UIntegerT" bitLength="8">
+                <SingleValue value="0">
+                  <Name textId="TI_DisplayLanguageEnglish" />
+                </SingleValue>
+                <SingleValue value="1">
+                  <Name textId="TI_DisplayLanguageGerman" />
+                </SingleValue>
+                <SingleValue value="2">
+                  <Name textId="TI_DisplayLanguageSpanish" />
+                </SingleValue>
+                <SingleValue value="3">
+                  <Name textId="TI_DisplayLanguageJapanese" />
+                </SingleValue>
+                <SingleValue value="4">
+                  <Name textId="TI_DisplayLanguageSimplifiedChinese" />
+                </SingleValue>
+                <SingleValue value="5">
+                  <Name textId="TI_DisplayLanguageTraditionalChinese" />
+                </SingleValue>
+                <SingleValue value="6">
+                  <Name textId="TI_DisplayLanguageKorean" />
+                </SingleValue>
+              </SimpleDatatype>
+              <Name textId="TI_DisplayLanguage" />
+            </RecordItem>
+            <RecordItem subindex="5" bitOffset="0">
+              <SimpleDatatype xsi:type="UIntegerT" bitLength="8">
+                <SingleValue value="0">
+                  <Name textId="TI_DecimalDigits1" />
+                </SingleValue>
+                <SingleValue value="1">
+                  <Name textId="TI_DecimalDigits01" />
+                </SingleValue>
+                <SingleValue value="2">
+                  <Name textId="TI_DecimalDigits001" />
+                </SingleValue>
+                <SingleValue value="3">
+                  <Name textId="TI_DecimalDigits0001" />
+                </SingleValue>
+              </SimpleDatatype>
+              <Name textId="TI_DecimalDigits" />
+              <Description textId="TD_DecimalDigits" />
+            </RecordItem>
+          </Datatype>
+          <RecordItemInfo subindex="1" defaultValue="30"/>
+          <RecordItemInfo subindex="2" defaultValue="300"/>
+          <RecordItemInfo subindex="3" defaultValue="0"/>
+          <RecordItemInfo subindex="4" defaultValue="3"/>
+          <RecordItemInfo subindex="5" defaultValue="2"/>
+          <Name textId="TN_V_Display_settings"/>
+        </Variable>
+        <Variable id="V_MDC1_AO_Param" index="630" accessRights="rw">
+          <Datatype xsi:type="RecordT" subindexAccessSupported="true" bitLength="64">
+            <RecordItem bitOffset="32" subindex="1">
+              <SimpleDatatype xsi:type="IntegerT" bitLength="32">
+                <ValueRange lowerValue="-524287" upperValue="524287"/>
+              </SimpleDatatype>
+              <Name textId="TN_V_AO_MDC1_AO_Param_MVlow"/>
+              <Description textId="TD_V_AO_MDC1_AO_Param_MVlow"/>
+            </RecordItem>
+            <RecordItem bitOffset="0" subindex="2">
+              <SimpleDatatype xsi:type="IntegerT" bitLength="32">
+                <ValueRange lowerValue="-524287" upperValue="524287"/>
+              </SimpleDatatype>
+              <Name textId="TN_V_AO_MDC1_AO_Param_MVhigh"/>
+              <Description textId="TD_V_AO_MDC1_AO_Param_MVhigh"/>
+            </RecordItem>
+          </Datatype>
+          <RecordItemInfo subindex="1" defaultValue="-15000"/>
+          <RecordItemInfo subindex="2" defaultValue="15000"/>
+          <Name textId="TN_V_AO_MDC1_AO_Param"/>
+          <Description textId="TD_V_AO_MDC1_AO_Param"/>
+        </Variable>
+        <Variable id="V_Pin2_AO_Value" index="635" accessRights="ro" defaultValue="0">
+          <Datatype xsi:type="Float32T"/>
+          <Name textId="TN_V_AO_Value"/>
+          <Description textId="TD_V_AO_Value"/>
+        </Variable>
+        <Variable id="V_SSC1_Timer_mode" index="1085" accessRights="rw" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_SSC1TimerModeDeactivated" />
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_SSC1TimerModeTOnDelay" />
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_SSC1TimerModeTOffDelay" />
+            </SingleValue>
+            <SingleValue value="3">
+              <Name textId="TI_SSC1TimerModeTOnOffDelay" />
+            </SingleValue>
+            <SingleValue value="4">
+              <Name textId="TI_SSC1TimerModeImpulse" />
+            </SingleValue>
+          </Datatype>
+          <Name textId="TN_V_SSC1_Timer_mode"/>
+        </Variable>
+        <Variable id="V_SSC1_Timer_setup" index="1087" accessRights="rw" defaultValue="100">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <ValueRange lowerValue="1" upperValue="10000"/>
+          </Datatype>
+          <Name textId="TN_V_SSC1_Timer_setup"/>
+          <Description textId="TD_V_SSC1_Timer_setup"/>
+        </Variable>
+        <Variable id="V_Light_data_1" accessRights="ro" dynamic="true" excludedFromDataStorage="false" modifiesOtherVariables="false" index="4360" defaultValue="0">
+          <Datatype xsi:type="ArrayT" subindexAccessSupported="false" count="116">
+            <SimpleDatatype xsi:type="UIntegerT" bitLength="16"/>
+          </Datatype>
+          <Name textId="TN_V_V_Light_data_1"/>
+          <Description textId="TD_V_V_Light_data_1"/>
+        </Variable>
+        <Variable id="V_Light_data_2" accessRights="ro" dynamic="true" excludedFromDataStorage="false" modifiesOtherVariables="false" index="4361" defaultValue="0">
+          <Datatype xsi:type="ArrayT" subindexAccessSupported="false" count="116">
+            <SimpleDatatype xsi:type="UIntegerT" bitLength="16"/>
+          </Datatype>
+          <Name textId="TN_V_V_Light_data_2"/>
+          <Description textId="TD_V_V_Light_data_2"/>
+        </Variable>
+        <Variable id="V_Light_data_3" accessRights="ro" dynamic="true" excludedFromDataStorage="false" modifiesOtherVariables="false" index="4362" defaultValue="0">
+          <Datatype xsi:type="ArrayT" subindexAccessSupported="false" count="116">
+            <SimpleDatatype xsi:type="UIntegerT" bitLength="16"/>
+          </Datatype>
+          <Name textId="TN_V_V_Light_data_3"/>
+          <Description textId="TD_V_V_Light_data_3"/>
+        </Variable>
+        <Variable id="V_Light_data_4" accessRights="ro" dynamic="true" excludedFromDataStorage="false" modifiesOtherVariables="false" index="4363" defaultValue="0">
+          <Datatype xsi:type="ArrayT" subindexAccessSupported="false" count="116">
+            <SimpleDatatype xsi:type="UIntegerT" bitLength="16"/>
+          </Datatype>
+          <Name textId="TN_V_V_Light_data_4"/>
+          <Description textId="TD_V_V_Light_data_4"/>
+        </Variable>
+        <Variable id="V_Light_data_5" accessRights="ro" dynamic="true" excludedFromDataStorage="false" modifiesOtherVariables="false" index="4364" defaultValue="0">
+          <Datatype xsi:type="ArrayT" subindexAccessSupported="false" count="48">
+            <SimpleDatatype xsi:type="UIntegerT" bitLength="16"/>
+          </Datatype>
+          <Name textId="TN_V_V_Light_data_5"/>
+          <Description textId="TD_V_V_Light_data_5"/>
+        </Variable>
+        <Variable id="V_roiSetup" index="4367" accessRights="rw" modifiesOtherVariables="true">
+          <Datatype xsi:type="RecordT" bitLength="64">
+            <RecordItem subindex="1" bitOffset="32">
+              <SimpleDatatype bitLength="32" xsi:type="IntegerT">
+                <ValueRange lowerValue="-16500" upperValue="16500"/>
+              </SimpleDatatype>
+              <Name textId="TI_ROINear" />
+              <Description textId="TD_ROINear" />
+            </RecordItem>
+            <RecordItem subindex="2" bitOffset="0">
+              <SimpleDatatype bitLength="32" xsi:type="IntegerT">
+                <ValueRange lowerValue="-16500" upperValue="16500"/>
+              </SimpleDatatype>
+              <Name textId="TI_ROIFar" />
+              <Description textId="TD_ROIFar" />
+            </RecordItem>
+          </Datatype>
+          <RecordItemInfo subindex="1" defaultValue="-16500"/>
+          <RecordItemInfo subindex="2" defaultValue="16500"/>
+          <Name textId="TN_V_roiSetup"/>
+          <Description textId="TD_V_roiSetup"/>
+        </Variable>
+        <Variable id="V_samplePeriod" index="4368" accessRights="rw" defaultValue="1000">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <SingleValue value="0">
+              <Name textId="TI_SamplePeriodAuto" />
+            </SingleValue>
+            <SingleValue value="333">
+              <Name textId="TI_SamplePeriod0333ms" />
+            </SingleValue>
+            <SingleValue value="500">
+              <Name textId="TI_SamplePeriod05ms" />
+            </SingleValue>
+            <SingleValue value="1000">
+              <Name textId="TI_SamplePeriod1ms" />
+            </SingleValue>
+            <SingleValue value="2000">
+              <Name textId="TI_SamplePeriod2ms" />
+            </SingleValue>
+            <SingleValue value="4000">
+              <Name textId="TI_SamplePeriod4ms" />
+            </SingleValue>
+            <SingleValue value="8000">
+              <Name textId="TI_SamplePeriod8ms" />
+            </SingleValue>
+            <SingleValue value="16000">
+              <Name textId="TI_SamplePeriod16ms" />
+            </SingleValue>
+          </Datatype>
+          <Name textId="TN_V_samplePeriod"/>
+        </Variable>
+        <Variable id="V_SSC1_tolerance" index="4371" accessRights="rw" defaultValue="600">
+          <Datatype bitLength="32" xsi:type="UIntegerT">
+            <ValueRange lowerValue="0" upperValue="524287"/>
+          </Datatype>
+          <Name textId="TN_V_tolerance1"/>
+        </Variable>
+        <Variable id="V_SSC2_tolerance" index="4372" accessRights="rw" defaultValue="600">
+          <Datatype bitLength="32" xsi:type="UIntegerT">
+            <ValueRange lowerValue="0" upperValue="524287"/>
+          </Datatype>
+          <Name textId="TN_V_tolerance2"/>
+        </Variable>
+        <Variable id="V_measureAverageDeep" index="4373" accessRights="rw" defaultValue="16">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <SingleValue value="0">
+              <Name textId="TI_AverageFilterDeactivated" />
+            </SingleValue>
+            <SingleValue value="4">
+              <Name textId="TI_AverageFilter4" />
+            </SingleValue>
+            <SingleValue value="16">
+              <Name textId="TI_AverageFilter16" />
+            </SingleValue>
+            <SingleValue value="64">
+              <Name textId="TI_AverageFilter64" />
+            </SingleValue>
+            <SingleValue value="128">
+              <Name textId="TI_AverageFilter128" />
+            </SingleValue>
+          </Datatype>
+          <Name textId="TN_V_measureAverageDeep"/>
+        </Variable>
+        <Variable id="V_measureMedianDeep" index="4374" accessRights="rw" defaultValue="7">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <SingleValue value="0">
+              <Name textId="TI_MedianFilterDeactivated" />
+            </SingleValue>
+            <SingleValue value="3">
+              <Name textId="TI_MedianFilter3" />
+            </SingleValue>
+            <SingleValue value="7">
+              <Name textId="TI_MedianFilter7" />
+            </SingleValue>
+            <SingleValue value="15">
+              <Name textId="TI_MedianFilter15" />
+            </SingleValue>
+          </Datatype>
+          <Name textId="TN_V_measureMedianDeep"/>
+        </Variable>
+        <Variable id="V_countingDirection" index="4375" accessRights="rw" defaultValue="1">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_MeasurementDirectionPositive" />
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_MeasurementDirectionNegative" />
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_V_MeasurementDirection" />
+        </Variable>
+        <Variable id="V_offset" index="4376" accessRights="rw" defaultValue="0">
+          <Datatype bitLength="32" xsi:type="IntegerT">
+            <ValueRange lowerValue="-400000" upperValue="400000"/>
+          </Datatype>
+          <Name textId="TN_V_offset"/>
+        </Variable>
+        <Variable id="V_errorModeTime" index="4377" accessRights="rw" defaultValue="100">
+          <Datatype xsi:type="UIntegerT" bitLength="32">
+            <ValueRange lowerValue="1" upperValue="9999"/>
+          </Datatype>
+          <Name textId="TN_V_errorModeTime"/>
+        </Variable>
+        <Variable id="V_errorValue" index="4378" accessRights="rw" defaultValue="999999">
+          <Datatype bitLength="32" xsi:type="IntegerT">
+            <ValueRange lowerValue="-999999" upperValue="999999"/>
+          </Datatype>
+          <Name textId="TN_V_errorValue"/>
+        </Variable>
+        <Variable id="V_errorOutputMode" index="4379" accessRights="rw" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_ErrorModeUserDefined" />
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_ErrorModeHoldLastValue" />
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_ErrorModeHoldLastValueTimer" />
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_V_ErrorMode" />
+        </Variable>
+        <Variable id="V_Calibration_span" index="4381" accessRights="rw" defaultValue="1.0">
+          <Datatype xsi:type="Float32T">
+            <ValueRange lowerValue="-2.0" upperValue="2.0"/>
+          </Datatype>
+          <Name textId="TN_V_Calibration_span"/>
+        </Variable>
+        <Variable id="V_MF_Debouncing" index="4400" accessRights="rw" defaultValue="false">
+          <Datatype xsi:type="BooleanT">
+            <SingleValue value="true">
+              <Name textId="TI_Pin5DebouncingYes" />
+            </SingleValue>
+            <SingleValue value="false">
+              <Name textId="TI_Pin5DebouncingNo" />
+            </SingleValue>
+          </Datatype>
+          <Name textId="TI_V_Pin5Debouncing" />
+        </Variable>
+        <Variable id="V_firmwareVerification" index="4534" accessRights="ro">
+          <Datatype xsi:type="RecordT" bitLength="304" subindexAccessSupported="false">
+            <RecordItem subindex="1" bitOffset="152">
+              <SimpleDatatype fixedLength="19" encoding="UTF-8" xsi:type="StringT" />
+              <Name textId="TI_FirmwareVerificationCode" />
+            </RecordItem>
+            <RecordItem subindex="2" bitOffset="0">
+              <SimpleDatatype fixedLength="19" encoding="UTF-8" xsi:type="StringT" />
+              <Name textId="TI_V_FirmwareBuildDate" />
+            </RecordItem>
+          </Datatype>
+          <Name textId="TI_V_FirmwareVerification" />
+          <Description textId="TI_FirmwareVerificationDescription" />
+        </Variable>
+        <Variable id="V_SSP_MDC_Descriptor" index="16512" accessRights="ro">
+          <DatatypeRef datatypeId="D_SSP_MDC_Descriptor"/>
+          <RecordItemInfo subindex="3" defaultValue="1010"/>
+          <RecordItemInfo subindex="4" defaultValue="-6"/>
+          <Name textId="TN_V_SSP_MDC_Descriptor"/>
+          <Description textId="TD_V_SSP_MDC_Descriptor"/>
+        </Variable>
+        <Variable index="17341" accessRights="wo" id="V_FU_FW_Password">
+          <Datatype xsi:type="StringT" encoding="UTF-8" fixedLength="16"/>
+          <Name textId="TN_V_FU_FW_Password"/>
+        </Variable>
+        <Variable index="17342" accessRights="ro" id="V_FU_HW_ID_Key">
+          <Datatype xsi:type="StringT" encoding="UTF-8" fixedLength="32"/>
+          <Name textId="TN_V_FU_HW_ID_Key"/>
+          <Description textId="TD_V_FU_HW_ID_Key"/>
+        </Variable>
+        <Variable index="17343" accessRights="ro" dynamic="true" id="V_FU_BootmodeStatus">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TN_SV_FU_BootmodeStatus_inactive"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TN_SV_FU_BootmodeStatus_active"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TN_V_FU_BootmodeStatus"/>
+        </Variable>
+        <Variable id="V_DeviceSpecificName" index="64" accessRights="rw" defaultValue="***" excludedFromDataStorage="true">
+          <Datatype fixedLength="32" encoding="UTF-8" xsi:type="StringT"/>
+          <Name textId="TN_V_DeviceSpecificName"/>
+          <Description textId="TD_V_DeviceSpecificName"/>
+        </Variable>
+        <Variable id="V_Pin2Configuration" index="121" accessRights="rw" defaultValue="16">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TN_SV_SP2_Deactivated"/>
+            </SingleValue>
+            <SingleValue value="16">
+              <Name textId="TN_SV_AO_Current_Output"/>
+            </SingleValue>
+            <SingleValue value="17">
+              <Name textId="TN_SV_AO_Voltage_Output"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TN_V_QaConfiguration"/>
+        </Variable>
+        <Variable id="V_Temperature" index="153" accessRights="ro" dynamic="true">
+          <Datatype xsi:type="RecordT" bitLength="40">
+            <RecordItem subindex="1" bitOffset="32">
+              <SimpleDatatype bitLength="8" xsi:type="IntegerT">
+                <ValueRange lowerValue="-128" upperValue="127"/>
+              </SimpleDatatype>
+              <Name textId="TN_V_SP2_CurrentTemperature"/>
+            </RecordItem>
+            <RecordItem subindex="2" bitOffset="24">
+              <SimpleDatatype bitLength="8" xsi:type="IntegerT">
+                <ValueRange lowerValue="-128" upperValue="127"/>
+              </SimpleDatatype>
+              <Name textId="TN_V_SP2_MaxTemperatureAllTime"/>
+            </RecordItem>
+            <RecordItem subindex="3" bitOffset="16">
+              <SimpleDatatype bitLength="8" xsi:type="IntegerT">
+                <ValueRange lowerValue="-128" upperValue="127"/>
+              </SimpleDatatype>
+              <Name textId="TN_V_SP2_MinTemperatureAllTime"/>
+            </RecordItem>
+            <RecordItem subindex="4" bitOffset="8">
+              <SimpleDatatype bitLength="8" xsi:type="IntegerT">
+                <ValueRange lowerValue="-128" upperValue="127"/>
+              </SimpleDatatype>
+              <Name textId="TN_V_SP2_MaxTemperatureSinceReset"/>
+            </RecordItem>
+            <RecordItem subindex="5" bitOffset="0">
+              <SimpleDatatype bitLength="8" xsi:type="IntegerT">
+                <ValueRange lowerValue="-128" upperValue="127"/>
+              </SimpleDatatype>
+              <Name textId="TN_V_SP2_MinTemperatureSinceReset"/>
+            </RecordItem>
+          </Datatype>
+          <RecordItemInfo subindex="1" defaultValue="0"/>
+          <RecordItemInfo subindex="2" defaultValue="0"/>
+          <RecordItemInfo subindex="3" defaultValue="0"/>
+          <RecordItemInfo subindex="4" defaultValue="0"/>
+          <RecordItemInfo subindex="5" defaultValue="0"/>
+          <Name textId="TN_V_SP2_Temperature"/>
+          <Description textId="TD_V_SP2_Temperature"/>
+        </Variable>
+        <Variable id="V_Operatinghours" index="190" accessRights="ro" dynamic="true">
+          <Datatype xsi:type="RecordT" bitLength="64">
+            <RecordItem subindex="1" bitOffset="32">
+              <SimpleDatatype xsi:type="UIntegerT" bitLength="32">
+                <ValueRange lowerValue="0" upperValue="1000000"/>
+              </SimpleDatatype>
+              <Name textId="TN_V_SP2_TotalOperatingHours"/>
+            </RecordItem>
+            <RecordItem subindex="2" bitOffset="0">
+              <SimpleDatatype xsi:type="UIntegerT" bitLength="32">
+                <ValueRange lowerValue="0" upperValue="1000000"/>
+              </SimpleDatatype>
+              <Name textId="TN_V_SP2_OperatingHoursSinceReset"/>
+            </RecordItem>
+          </Datatype>
+          <RecordItemInfo subindex="1" defaultValue="0"/>
+          <RecordItemInfo subindex="2" defaultValue="0"/>
+          <Name textId="TN_V_Operatinghours"/>
+        </Variable>
+        <Variable id="V_DeviceIDSetup" index="16000" accessRights="rw" defaultValue="0" excludedFromDataStorage="true">
+          <Datatype xsi:type="UIntegerT" bitLength="32"/>
+          <Name textId="TN_V_DeviceIDSetup"/>
+          <Description textId="TD_V_DeviceIDSetup"/>
+        </Variable>
+        <Variable id="V_SSC2_Timer_mode" index="1086" accessRights="rw" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_SSC1TimerModeDeactivated" />
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_SSC1TimerModeTOnDelay" />
+            </SingleValue>
+            <SingleValue value="2">
+              <Name textId="TI_SSC1TimerModeTOffDelay" />
+            </SingleValue>
+            <SingleValue value="3">
+              <Name textId="TI_SSC1TimerModeTOnOffDelay" />
+            </SingleValue>
+            <SingleValue value="4">
+              <Name textId="TI_SSC1TimerModeImpulse" />
+            </SingleValue>
+          </Datatype>
+          <Name textId="TN_V_SSC2_Timer_mode"/>
+        </Variable>
+        <Variable id="V_SSC2_Timer_setup" index="1088" accessRights="rw" defaultValue="100">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <ValueRange lowerValue="1" upperValue="10000"/>
+          </Datatype>
+          <Name textId="TN_V_SSC2_Timer_setup"/>
+          <Description textId="TD_V_SSC2_Timer_setup"/>
+        </Variable>
+        <Variable id="V_LevelSwitchingPoint" accessRights="rw" dynamic="false" excludedFromDataStorage="false" modifiesOtherVariables="false" index="176" defaultValue="2048">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <ValueRange lowerValue="0" upperValue="4095">
+            </ValueRange>
+          </Datatype>
+          <Name textId="TN_V_LevelSwitchingPoint"/>
+          <Description textId="TD_V_LevelSwitchingPoint"/>
+        </Variable>
+        <Variable id="V_ExposureTime" index="177" accessRights="ro" defaultValue="0" dynamic="true">
+          <Datatype xsi:type="UIntegerT" bitLength="16"/>
+          <Name textId="TN_V_ExposureTime"/>
+          <Description textId="TD_V_ExposureTime"/>
+        </Variable>
+        <Variable id="V_ErrorHistory" index="4389" accessRights="ro" dynamic="true">
+          <Datatype xsi:type="RecordT" bitLength="1040">
+            <RecordItem subindex="1" bitOffset="936">
+              <SimpleDatatype fixedLength="13" xsi:type="OctetStringT" />
+              <Name textId="TI_History1" />
+            </RecordItem>
+            <RecordItem subindex="2" bitOffset="832">
+              <SimpleDatatype fixedLength="13" xsi:type="OctetStringT" />
+              <Name textId="TI_History2" />
+            </RecordItem>
+            <RecordItem subindex="3" bitOffset="728">
+              <SimpleDatatype fixedLength="13" xsi:type="OctetStringT" />
+              <Name textId="TI_History3" />
+            </RecordItem>
+            <RecordItem subindex="4" bitOffset="624">
+              <SimpleDatatype fixedLength="13" xsi:type="OctetStringT" />
+              <Name textId="TI_History4" />
+            </RecordItem>
+            <RecordItem subindex="5" bitOffset="520">
+              <SimpleDatatype fixedLength="13" xsi:type="OctetStringT" />
+              <Name textId="TI_History5" />
+            </RecordItem>
+            <RecordItem subindex="6" bitOffset="416">
+              <SimpleDatatype fixedLength="13" xsi:type="OctetStringT" />
+              <Name textId="TI_History6" />
+            </RecordItem>
+            <RecordItem subindex="7" bitOffset="312">
+              <SimpleDatatype fixedLength="13" xsi:type="OctetStringT" />
+              <Name textId="TI_History7" />
+            </RecordItem>
+            <RecordItem subindex="8" bitOffset="208">
+              <SimpleDatatype fixedLength="13" xsi:type="OctetStringT" />
+              <Name textId="TI_History8" />
+            </RecordItem>
+            <RecordItem subindex="9" bitOffset="104">
+              <SimpleDatatype fixedLength="13" xsi:type="OctetStringT" />
+              <Name textId="TI_History9" />
+            </RecordItem>
+            <RecordItem subindex="10" bitOffset="0">
+              <SimpleDatatype fixedLength="13" xsi:type="OctetStringT" />
+              <Name textId="TI_History10" />
+            </RecordItem>
+          </Datatype>
+          <Name textId="TN_V_ErrorHistory"/>
+        </Variable>
+        <Variable id="V_ErrorCounter" index="4390" accessRights="ro" dynamic="true">
+          <Datatype xsi:type="RecordT" bitLength="640">
+            <RecordItem subindex="1" bitOffset="576">
+              <SimpleDatatype fixedLength="8" xsi:type="OctetStringT" />
+              <Name textId="TI_ErrorCounterHighTemp" />
+              <Description textId="TD_ErrorCounterHighTemp" />
+            </RecordItem>
+            <RecordItem subindex="2" bitOffset="512">
+              <SimpleDatatype fixedLength="8" xsi:type="OctetStringT" />
+              <Name textId="TI_ErrorCounterLowTemp" />
+              <Description textId="TD_ErrorCounterLowTemp" />
+            </RecordItem>
+            <RecordItem subindex="3" bitOffset="448">
+              <SimpleDatatype fixedLength="8" xsi:type="OctetStringT" />
+              <Name textId="TI_ErrorCounterOutShort" />
+              <Description textId="TD_ErrorCounterOutShort" />
+            </RecordItem>
+            <RecordItem subindex="4" bitOffset="384">
+              <SimpleDatatype fixedLength="8" xsi:type="OctetStringT" />
+              <Name textId="TI_ErrorCounterPhyHighTemp" />
+              <Description textId="TD_ErrorCounterPhyHighTemp" />
+            </RecordItem>
+            <RecordItem subindex="5" bitOffset="320">
+              <SimpleDatatype fixedLength="8" xsi:type="OctetStringT" />
+              <Name textId="TI_ErrorCounterPowerHigh" />
+              <Description textId="TD_ErrorCounterPowerHigh" />
+            </RecordItem>
+            <RecordItem subindex="6" bitOffset="256">
+              <SimpleDatatype fixedLength="8" xsi:type="OctetStringT" />
+              <Name textId="TI_ErrorCounterPowerLow" />
+              <Description textId="TD_ErrorCounterPowerLow" />
+            </RecordItem>
+            <RecordItem subindex="7" bitOffset="192">
+              <SimpleDatatype fixedLength="8" xsi:type="OctetStringT" />
+              <Name textId="TI_ErrorCounterLaserDeg" />
+              <Description textId="TD_ErrorCounterLaserDeg" />
+            </RecordItem>
+            <RecordItem subindex="8" bitOffset="128">
+              <SimpleDatatype fixedLength="8" xsi:type="OctetStringT" />
+              <Name textId="TI_ErrorCounterAnCurrOpen" />
+              <Description textId="TD_ErrorCounterAnCurrOpen" />
+            </RecordItem>
+            <RecordItem subindex="9" bitOffset="64">
+              <SimpleDatatype fixedLength="8" xsi:type="OctetStringT" />
+              <Name textId="TI_ErrorCounterAnVoltShort" />
+              <Description textId="TD_ErrorCounterAnVoltShort" />
+            </RecordItem>
+            <RecordItem subindex="10" bitOffset="0">
+              <SimpleDatatype fixedLength="8" xsi:type="OctetStringT" />
+              <Name textId="TI_ErrorCounterAnCompHeat" />
+              <Description textId="TD_ErrorCounterAnCompHeat" />
+            </RecordItem>
+          </Datatype>
+          <Name textId="TN_V_ErrorCounter"/>
+        </Variable>
+        <Variable id="V_Peak_width" index="4384" accessRights="ro" dynamic="true">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <ValueRange lowerValue="0" upperValue="511"/>
+          </Datatype>
+          <Name textId="TN_V_Peak_width"/>
+          <Description textId="TD_V_Peak_width"/>
+        </Variable>
+        <Variable id="V_Peak_Select" index="4369" accessRights="rw" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TN_V_Peak_select_off"/>
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TN_V_Peak_select_near"/>
+            </SingleValue>
+            <SingleValue value="3">
+              <Name textId="TN_V_Peak_select_far"/>
+            </SingleValue>
+          </Datatype>
+          <Name textId="TN_V_Peak_Select"/>
+        </Variable>
+        <Variable id="V_Inverter_Ext_input" index="1093" accessRights="rw" defaultValue="0">
+          <Datatype xsi:type="UIntegerT" bitLength="8">
+            <SingleValue value="0">
+              <Name textId="TI_HighActive" />
+            </SingleValue>
+            <SingleValue value="1">
+              <Name textId="TI_LowActive" />
+            </SingleValue>
+          </Datatype>
+          <Name textId="TN_V_Inverter_Ext_input"/>
+        </Variable>
+        <Variable id="V_SEC_TI_SecurityLog" index="16010" accessRights="ro">
+          <Datatype xsi:type="ArrayT" subindexAccessSupported="false" count="16">
+            <SimpleDatatype xsi:type="StringT" encoding="UTF-8" fixedLength="12"/>
+          </Datatype>
+          <Name textId="TI_SEC_SecurityLog"/>
+        </Variable>
+        <Variable id="V_ReferenceThickness" index="4396" accessRights="rw" excludedFromDataStorage="true">
+          <Datatype xsi:type="IntegerT" bitLength="32">
+            <ValueRange lowerValue="-524287" upperValue="524287"/>
+          </Datatype>
+          <Name textId="TN_V_ReferenceThickness"/>
+          <Description textId="TD_V_ReferenceThickness"/>
+        </Variable>
+        <Variable id="V_DetectionThreshold" index="4397" accessRights="rw" defaultValue="250">
+          <Datatype xsi:type="UIntegerT" bitLength="16">
+            <ValueRange lowerValue="0" upperValue="4095"/>
+          </Datatype>
+          <Name textId="TN_V_DetectionThreshold"/>
+          <Description textId="TD_V_DetectionThreshold"/>
+        </Variable>
+        <Variable id="V_MeasurementSignalStatus" index="4399" accessRights="ro">
+          <Datatype xsi:type="RecordT" subindexAccessSupported="false" bitLength="8">
+            <RecordItem subindex="1" bitOffset="5">
+              <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+              <Name textId="TN_V_Peak_Detection_Error"/>
+              <Description textId="TD_V_Peak_Detection_Error"/>
+            </RecordItem>
+            <RecordItem subindex="2" bitOffset="4">
+              <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+              <Name textId="TN_V_SignalLevelWarning"/>
+              <Description textId="TD_V_SignalLevelWarning"/>
+            </RecordItem>
+            <RecordItem subindex="3" bitOffset="3">
+              <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+              <Name textId="TN_V_SignalPeakWarning"/>
+              <Description textId="TD_V_SignalPeakWarning"/>
+            </RecordItem>
+            <RecordItem subindex="4" bitOffset="2">
+              <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+              <Name textId="TN_V_SignalPeakShapeWarning"/>
+              <Description textId="TD_V_SignalPeakShapeWarning"/>
+            </RecordItem>
+            <RecordItem subindex="5" bitOffset="1">
+              <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+              <Name textId="TN_V_EstimatedPeakWarning"/>
+              <Description textId="TD_V_EstimatedPeakWarning"/>
+            </RecordItem>
+            <RecordItem subindex="6" bitOffset="0">
+              <DatatypeRef datatypeId="D_SSP_SSC_StateB"/>
+              <Name textId="TN_V_ExposureTimeWarning"/>
+              <Description textId="TD_V_ExposureTimeWarning"/>
+            </RecordItem>
+          </Datatype>
+          <Name textId="TN_V_MeasurementSignalStatus"/>
+          <Description textId="TD_V_MeasurementSignalStatus"/>
+        </Variable>
+      </VariableCollection>
+      <ProcessDataCollection>
+        <ProcessData id="P_ProcessData">
+          <ProcessDataIn id="PI_SSP_PDI48_MSDC48_1" bitLength="48">
+            <DatatypeRef datatypeId="D_SSP_MSDC48_1"/>
+            <Name textId="TN_PI_SSP_PDI48_MSDC48"/>
+          </ProcessDataIn>
+          <ProcessDataOut id="PO_SSP_PDO8_CSC" bitLength="1">
+            <DatatypeRef datatypeId="D_SSP_CSC_1"/>
+            <Name textId="TN_PO_SSP_PDO8_CSC_1"/>
+          </ProcessDataOut>
+        </ProcessData>
+      </ProcessDataCollection>
+      <ErrorTypeCollection/>
+      <EventCollection>
+        <StdEventRef code="16912"/>
+        <StdEventRef code="16928"/>
+        <StdEventRef code="30480"/>
+        <Event code="36001" type="Notification">
+          <Name textId="TI_EV_NewParam" />
+          <Description textId="TD_EV_NewParam" />
+        </Event>
+      </EventCollection>
+      <UserInterface>
+        <ProcessDataRefCollection>
+          <ProcessDataRef processDataId="PI_SSP_PDI48_MSDC48_1">
+            <ProcessDataRecordItemInfo subindex="1" displayFormat="Dec" offset="0" gradient="1" unitCode="1014"/>
+            <ProcessDataRecordItemInfo subindex="3"/>
+            <ProcessDataRecordItemInfo subindex="4"/>
+            <ProcessDataRecordItemInfo subindex="5"/>
+            <ProcessDataRecordItemInfo subindex="6"/>
+            <ProcessDataRecordItemInfo subindex="7"/>
+            <ProcessDataRecordItemInfo subindex="8"/>
+            <ProcessDataRecordItemInfo subindex="9"/>
+            <ProcessDataRecordItemInfo subindex="10"/>
+          </ProcessDataRef>
+          <ProcessDataRef processDataId="PO_SSP_PDO8_CSC">
+            <ProcessDataRecordItemInfo subindex="1"/>
+          </ProcessDataRef>
+        </ProcessDataRefCollection>
+        <MenuCollection>
+          <Menu id="M_OR_Ident">
+            <VariableRef variableId="V_VendorName"/>
+            <VariableRef variableId="V_VendorText"/>
+            <VariableRef variableId="V_ProductName"/>
+            <VariableRef variableId="V_ProductText"/>
+            <VariableRef variableId="V_FU_HW_ID_Key"/>
+            <VariableRef variableId="V_DeviceSpecificName"/>
+            <VariableRef variableId="V_ProductID"/>
+            <VariableRef variableId="V_SerialNumber"/>
+            <VariableRef variableId="V_HardwareRevision"/>
+            <VariableRef variableId="V_FirmwareRevision"/>
+            <VariableRef variableId="V_ApplicationSpecificTag" accessRightRestriction="ro"/>
+            <VariableRef variableId="V_CP_FunctionTag" accessRightRestriction="ro"/>
+            <VariableRef variableId="V_CP_LocationTag" accessRightRestriction="ro"/>
+          </Menu>
+          <Menu id="M_MSR_Ident">
+            <VariableRef variableId="V_VendorName"/>
+            <VariableRef variableId="V_VendorText"/>
+            <VariableRef variableId="V_ProductName"/>
+            <VariableRef variableId="V_ProductText"/>
+            <VariableRef variableId="V_FU_HW_ID_Key"/>
+            <VariableRef variableId="V_DeviceSpecificName"/>
+            <VariableRef variableId="V_ProductID"/>
+            <VariableRef variableId="V_SerialNumber"/>
+            <VariableRef variableId="V_HardwareRevision"/>
+            <VariableRef variableId="V_FirmwareRevision"/>
+            <VariableRef variableId="V_ApplicationSpecificTag"/>
+            <VariableRef variableId="V_CP_FunctionTag"/>
+            <VariableRef variableId="V_CP_LocationTag"/>
+          </Menu>
+          <Menu id="M_OR_Param">
+            <MenuRef menuId="ME_Basic_settings"/>
+            <MenuRef menuId="ME_Application_settings"/>
+            <MenuRef menuId="M_OR_SSP_Param_SSC01"/>
+            <MenuRef menuId="M_OR_SSP_Param_SSC02"/>
+            <MenuRef menuId="M_OR_AO"/>
+            <MenuRef menuId="M_OR_CP_Param_GeneralSettings"/>
+            <MenuRef menuId="M_OMSR_SP2_Param_Output"/>
+          </Menu>
+          <Menu id="M_MSR_Param">
+            <MenuRef menuId="ME_Basic_settings"/>
+            <MenuRef menuId="ME_Application_settings"/>
+            <MenuRef menuId="M_MSR_SSP_Param_SSC01"/>
+            <MenuRef menuId="M_MSR_SSP_Param_SSC02"/>
+            <MenuRef menuId="M_MSR_AO"/>
+            <MenuRef menuId="M_MSR_CP_Param_GeneralSettings"/>
+            <MenuRef menuId="M_OMSR_SP2_Param_Output"/>
+            <MenuRef menuId="M_MSR_SSP_Param_Teach"/>
+            <MenuRef menuId="M_MSR_CP_Param_ServiceFunctions"/>
+          </Menu>
+          <Menu id="M_OMSR_Observe">
+            <VariableRef variableId="V_Pin2_AO_Value"/>
+            <RecordItemRef variableId="V_Distance_to_object" subindex="1" unitCode="1014"/>
+            <RecordItemRef variableId="V_Distance_to_object" subindex="2"/>
+            <RecordItemRef variableId="V_SystemState" subindex="1"/>
+          </Menu>
+          <Menu id="M_OR_Diag">
+            <MenuRef menuId="M_OMSR_SSP_Diag_InfoMeasSignal"/>
+            <MenuRef menuId="M_OMSR_SSP_Diag_InfoMeasData"/>
+            <MenuRef menuId="M_OR_CP_Diag_ServiceFunctions"/>
+            <MenuRef menuId="M_OMSR_SP2_Diag_DeviceDiagnostics"/>
+            <MenuRef menuId="M_OMSR_CP_Diag_DeviceStatusInfo"/>
+          </Menu>
+          <Menu id="M_MSR_Diag">
+            <MenuRef menuId="M_OMSR_SSP_Diag_InfoMeasSignal"/>
+            <MenuRef menuId="M_OMSR_SSP_Diag_InfoMeasData"/>
+            <MenuRef menuId="M_MSR_CP_Diag_ServiceFunctions"/>
+            <MenuRef menuId="M_OMSR_SP2_Diag_DeviceDiagnostics"/>
+            <MenuRef menuId="M_OMSR_CP_Diag_DeviceStatusInfo"/>
+          </Menu>
+          <Menu id="ME_Application_settings">
+            <Name textId="TN_Menu_ApplicationSettings"/>
+            <VariableRef variableId="V_SSC1_Timer_mode"/>
+            <VariableRef variableId="V_SSC1_Timer_setup" unitCode="1056"/>
+            <VariableRef variableId="V_SSC2_Timer_mode"/>
+            <VariableRef variableId="V_SSC2_Timer_setup" unitCode="1056"/>
+            <VariableRef variableId="V_SSC1_tolerance"/>
+            <VariableRef variableId="V_SSC2_tolerance"/>
+          </Menu>
+          <Menu id="ME_Basic_settings">
+            <Name textId="TN_Menu_BasicSettings"/>
+            <VariableRef variableId="V_samplePeriod"/>
+            <VariableRef variableId="V_countingDirection"/>
+            <VariableRef variableId="V_offset" unitCode="1014"/>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="194">
+                <Description textId="TN_Menu_BasicSettings_ZeroTeach"/>
+              </Button>
+            </VariableRef>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="195">
+                <Description textId="TN_Menu_BasicSettings_ZeroReset"/>
+              </Button>
+            </VariableRef>
+            <VariableRef variableId="V_measureAverageDeep"/>
+            <VariableRef variableId="V_measureMedianDeep"/>
+            <VariableRef variableId="V_errorOutputMode"/>
+            <VariableRef variableId="V_errorValue" unitCode="1014"/>
+            <VariableRef variableId="V_errorModeTime" unitCode="1056"/>
+            <VariableRef variableId="V_Peak_Select"/>
+            <VariableRef variableId="V_DetectionThreshold"/>
+            <VariableRef variableId="V_Calibration_span"/>
+            <VariableRef variableId="V_ReferenceThickness" unitCode="1014"/>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="196">
+                <Description textId="TI_ResetCalib" />
+              </Button>
+            </VariableRef>
+            <RecordItemRef variableId="V_roiSetup" subindex="1" unitCode="1014"/>
+            <RecordItemRef variableId="V_roiSetup" subindex="2" unitCode="1014"/>
+          </Menu>
+          <Menu id="M_OMSR_CP_Diag_DeviceStatusInfo">
+            <Name textId="TN_M_CP_Diag_DeviceStatusInfo"/>
+            <VariableRef variableId="V_DeviceStatus"/>
+            <VariableRef variableId="V_DetailedDeviceStatus"/>
+          </Menu>
+          <Menu id="M_OMSR_SSP_Diag_InfoMeasData">
+            <Name textId="TN_M_SSP_Diag_InfoMeasData"/>
+            <VariableRef variableId="V_SSP_MDC_Descriptor"/>
+          </Menu>
+          <Menu id="M_OMSR_SSP_Diag_InfoMeasSignal">
+            <Name textId="TN_M_SSP_Diag_InfoMeasSignal"/>
+            <VariableRef variableId="V_Level"/>
+            <VariableRef variableId="V_LevelSwitchingPoint"/>
+            <VariableRef variableId="V_Peak_width"/>
+            <VariableRef variableId="V_ExposureTime"/>
+            <VariableRef variableId="V_MeasurementSignalStatus"/>
+          </Menu>
+          <Menu id="M_OR_CP_Diag_ServiceFunctions">
+            <Name textId="TN_M_CP_Diag_ServiceFunctions"/>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="126">
+                <Description textId="TD_CP_SystemCommand_LocatorStart"/>
+                <ActionStartedMessage textId="TD_CP_SystemCommand_ActLocatorStart"/>
+              </Button>
+            </VariableRef>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="127">
+                <Description textId="TD_CP_SystemCommand_LocatorStop"/>
+                <ActionStartedMessage textId="TD_CP_SystemCommand_ActLocatorStop"/>
+              </Button>
+            </VariableRef>
+          </Menu>
+          <Menu id="M_MSR_CP_Diag_ServiceFunctions">
+            <Name textId="TN_M_CP_Diag_ServiceFunctions"/>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="126">
+                <Description textId="TD_CP_SystemCommand_LocatorStart"/>
+                <ActionStartedMessage textId="TD_CP_SystemCommand_ActLocatorStart"/>
+              </Button>
+            </VariableRef>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="127">
+                <Description textId="TD_CP_SystemCommand_LocatorStop"/>
+                <ActionStartedMessage textId="TD_CP_SystemCommand_ActLocatorStop"/>
+              </Button>
+            </VariableRef>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="131">
+                <Description textId="TD_STD_SystemCommand_BackToBox"/>
+              </Button>
+            </VariableRef>
+          </Menu>
+          <Menu id="M_MSR_CP_Param_ServiceFunctions">
+            <Name textId="TN_M_CP_Param_ServiceFunctions"/>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="131">
+                <Description textId="TD_STD_SystemCommand_BackToBox"/>
+              </Button>
+            </VariableRef>
+          </Menu>
+          <Menu id="M_OR_CP_Param_GeneralSettings">
+            <Name textId="TN_M_CP_Param_GeneralSettings"/>
+            <VariableRef variableId="V_Notificationhandling" accessRightRestriction="ro"/>
+            <VariableRef variableId="V_Display_settings" accessRightRestriction="ro"/>
+            <VariableRef variableId="V_DeviceIDSetup" accessRightRestriction="ro"/>
+            <RecordItemRef variableId="V_DeviceAccessLocks" subindex="4" accessRightRestriction="ro"/>
+          </Menu>
+          <Menu id="M_MSR_CP_Param_GeneralSettings">
+            <Name textId="TN_M_CP_Param_GeneralSettings"/>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="129">
+                <Description textId="TD_STD_SystemCommand_ApplicationReset"/>
+              </Button>
+            </VariableRef>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="193">
+                <Description textId="TD_RestoreCustSett" />
+              </Button>
+            </VariableRef>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="192">
+                <Description textId="TD_SaveCustSett" />
+              </Button>
+            </VariableRef>
+            <VariableRef variableId="V_Notificationhandling"/>
+            <VariableRef variableId="V_Display_settings"/>
+            <VariableRef variableId="V_DeviceIDSetup"/>
+            <RecordItemRef variableId="V_DeviceAccessLocks" subindex="4"/>
+          </Menu>
+          <Menu id="M_OMSR_SP2_Param_Output">
+            <Name textId="TN_M_SP2_Param_Output"/>
+            <VariableRef variableId="V_Pin2Configuration"/>
+            <VariableRef variableId="V_MfFunction"/>
+            <VariableRef variableId="V_MF_Debouncing"/>
+            <VariableRef variableId="V_Inverter_Ext_input"/>
+          </Menu>
+          <Menu id="M_OMSR_SP2_Diag_DeviceDiagnostics">
+            <Name textId="TN_M_SP2_Diag_DeviceDiagnostics"/>
+            <RecordItemRef variableId="V_Temperature" subindex="1" unitCode="1001"/>
+            <RecordItemRef variableId="V_Temperature" subindex="2" unitCode="1001"/>
+            <RecordItemRef variableId="V_Temperature" subindex="3" unitCode="1001"/>
+            <RecordItemRef variableId="V_Temperature" subindex="4" unitCode="1001"/>
+            <RecordItemRef variableId="V_Temperature" subindex="5" unitCode="1001"/>
+            <RecordItemRef variableId="V_Operatinghours" subindex="1" unitCode="1059"/>
+            <RecordItemRef variableId="V_Operatinghours" subindex="2" unitCode="1059"/>
+          </Menu>
+          <Menu id="M_MSR_SSP_Param_Teach">
+            <Name textId="TN_M_SSP_Param_Teach"/>
+            <VariableRef variableId="V_SSP_TI_TeachSelect"/>
+            <MenuRef menuId="M_MSR_SSP_Param_TeachSingleValue"/>
+            <MenuRef menuId="M_MSR_SSP_Param_TeachTwoValue"/>
+          </Menu>
+          <Menu id="M_MSR_SSP_Param_TeachSingleValue">
+            <Name textId="TN_M_SSP_Param_TeachSingleValue"/>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="65">
+                <Description textId="TD_SSP_TI_SystemCommand_TeachSp1"/>
+                <ActionStartedMessage textId="TD_SSP_TI_SystemCommand_ActTeachSp1"/>
+              </Button>
+            </VariableRef>
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="66">
+                <Description textId="TD_SSP_TI_SystemCommand_TeachSp2"/>
+                <ActionStartedMessage textId="TD_SSP_TI_SystemCommand_ActTeachSp2"/>
+              </Button>
+            </VariableRef>
+            <RecordItemRef variableId="V_SSP_TI_TeachResult" subindex="1"/>
+          </Menu>
+          <Menu id="M_OR_SSP_Param_SSC01">
+            <Name textId="TN_M_SSP_Param_SSC01"/>
+            <RecordItemRef variableId="V_SSP_SSC01_Param" subindex="1" accessRightRestriction="ro" displayFormat="Dec" offset="0" gradient="1" unitCode="1014"/>
+            <RecordItemRef variableId="V_SSP_SSC01_Param" subindex="2" accessRightRestriction="ro" displayFormat="Dec" offset="0" gradient="1" unitCode="1014"/>
+            <RecordItemRef variableId="V_SSP_SSC01_Config" subindex="1" accessRightRestriction="ro"/>
+            <RecordItemRef variableId="V_SSP_SSC01_Config" subindex="2" accessRightRestriction="ro"/>
+            <RecordItemRef variableId="V_SSP_SSC01_Config" subindex="3" accessRightRestriction="ro"/>
+          </Menu>
+          <Menu id="M_OR_SSP_Param_SSC02">
+            <Name textId="TN_M_SSP_Param_SSC02"/>
+            <RecordItemRef variableId="V_SSP_SSC02_Param" subindex="1" accessRightRestriction="ro" displayFormat="Dec" offset="0" gradient="1" unitCode="1014"/>
+            <RecordItemRef variableId="V_SSP_SSC02_Param" subindex="2" accessRightRestriction="ro" displayFormat="Dec" offset="0" gradient="1" unitCode="1014"/>
+            <RecordItemRef variableId="V_SSP_SSC02_Config" subindex="1" accessRightRestriction="ro"/>
+            <RecordItemRef variableId="V_SSP_SSC02_Config" subindex="2" accessRightRestriction="ro"/>
+            <RecordItemRef variableId="V_SSP_SSC02_Config" subindex="3" accessRightRestriction="ro"/>
+          </Menu>
+          <Menu id="M_MSR_SSP_Param_SSC01">
+            <Name textId="TN_M_SSP_Param_SSC01"/>
+            <RecordItemRef variableId="V_SSP_SSC01_Param" subindex="1" displayFormat="Dec" offset="0" gradient="1" unitCode="1014"/>
+            <RecordItemRef variableId="V_SSP_SSC01_Param" subindex="2" displayFormat="Dec" offset="0" gradient="1" unitCode="1014"/>
+            <RecordItemRef variableId="V_SSP_SSC01_Config" subindex="1"/>
+            <RecordItemRef variableId="V_SSP_SSC01_Config" subindex="2"/>
+            <RecordItemRef variableId="V_SSP_SSC01_Config" subindex="3"/>
+          </Menu>
+          <Menu id="M_MSR_SSP_Param_SSC02">
+            <Name textId="TN_M_SSP_Param_SSC02"/>
+            <RecordItemRef variableId="V_SSP_SSC02_Param" subindex="1" displayFormat="Dec" offset="0" gradient="1" unitCode="1014"/>
+            <RecordItemRef variableId="V_SSP_SSC02_Param" subindex="2" displayFormat="Dec" offset="0" gradient="1" unitCode="1014"/>
+            <RecordItemRef variableId="V_SSP_SSC02_Config" subindex="1"/>
+            <RecordItemRef variableId="V_SSP_SSC02_Config" subindex="2"/>
+            <RecordItemRef variableId="V_SSP_SSC02_Config" subindex="3"/>
+          </Menu>
+          <Menu id="M_MSR_SSP_Param_TeachTwoValue">
+            <Name textId="TN_M_SSP_Param_TeachTwoValue"/>
+            <RecordItemRef variableId="V_SSP_TI_TeachResult" subindex="2"/>
+            <RecordItemRef variableId="V_SSP_TI_TeachResult" subindex="3"/>
+            <RecordItemRef variableId="V_SSP_TI_TeachResult" subindex="4"/>
+            <RecordItemRef variableId="V_SSP_TI_TeachResult" subindex="5"/>
+            <RecordItemRef variableId="V_SSP_TI_TeachResult" subindex="1"/>
+          </Menu>
+          <Menu id="M_OR_AO">
+            <Name textId="TN_M_AO_AO"/>
+            <VariableRef variableId="V_MDC1_AO_Param" accessRightRestriction="ro"/>
+            <RecordItemRef subindex="1" variableId="V_MDC1_AO_Param" accessRightRestriction="ro" unitCode="1014"/>
+            <RecordItemRef subindex="2" variableId="V_MDC1_AO_Param" accessRightRestriction="ro" unitCode="1014"/>
+          </Menu>
+          <Menu id="M_MSR_AO">
+            <Name textId="TN_M_AO_AO"/>
+            <VariableRef variableId="V_MDC1_AO_Param"/>
+            <RecordItemRef subindex="1" variableId="V_MDC1_AO_Param"/>
+            <RecordItemRef subindex="2" variableId="V_MDC1_AO_Param"/>
+          </Menu>
+        </MenuCollection>
+        <ObserverRoleMenuSet>
+          <IdentificationMenu menuId="M_OR_Ident"/>
+          <ParameterMenu menuId="M_OR_Param"/>
+          <ObservationMenu menuId="M_OMSR_Observe"/>
+          <DiagnosisMenu menuId="M_OR_Diag"/>
+        </ObserverRoleMenuSet>
+        <MaintenanceRoleMenuSet>
+          <IdentificationMenu menuId="M_MSR_Ident"/>
+          <ParameterMenu menuId="M_MSR_Param"/>
+          <ObservationMenu menuId="M_OMSR_Observe"/>
+          <DiagnosisMenu menuId="M_MSR_Diag"/>
+        </MaintenanceRoleMenuSet>
+        <SpecialistRoleMenuSet>
+          <IdentificationMenu menuId="M_MSR_Ident"/>
+          <ParameterMenu menuId="M_MSR_Param"/>
+          <ObservationMenu menuId="M_OMSR_Observe"/>
+          <DiagnosisMenu menuId="M_MSR_Diag"/>
+        </SpecialistRoleMenuSet>
+      </UserInterface>
+    </DeviceFunction>
+  </ProfileBody>
+  <CommNetworkProfile xsi:type="IOLinkCommNetworkProfileT" iolinkRevision="V1.1">
+    <TransportLayers>
+      <PhysicalLayer minCycleTime="800" sioSupported="true" mSequenceCapability="27" bitrate="COM3">
+        <Connection connectionSymbol="OPTEX_FA-IM0072758-1-con-pic.png" xsi:type="M12-5ConnectionT">
+          <ProductRef productId="20823"/>
+          <Wire1 color="BN" function="L+"/>
+          <Wire2 color="WH" function="Other">
+            <Name textId="TI_WireQa" />
+          </Wire2>
+          <Wire3 color="BU" function="L-"/>
+          <Wire4 color="BK" function="C/Q"/>
+          <Wire5 color="GY" function="NC">
+            <Name textId="TI_WireIn1" />
+          </Wire5>
+        </Connection>
+        <Connection connectionSymbol="OPTEX_FA-IM0072758-1-con-pic.png" xsi:type="CableConnectionT">
+          <ProductRef productId="20981"/>
+          <Wire1 function="L+" color="BN">
+            <Name textId="TN_Wire_BN"/>
+          </Wire1>
+          <Wire2 function="Other" color="WH">
+            <Name textId="TN_Wire_WH"/>
+          </Wire2>
+          <Wire3 function="L-" color="BU">
+            <Name textId="TN_Wire_BU"/>
+          </Wire3>
+          <Wire4 function="C/Q" color="BK">
+            <Name textId="TN_Wire_BK"/>
+          </Wire4>
+          <Wire5 function="Other" color="GY">
+            <Name textId="TN_Wire_GY"/>
+          </Wire5>
+        </Connection>
+      </PhysicalLayer>
+    </TransportLayers>
+    <Test>
+      <Config1 index="121" testValue="0x00"/>
+      <Config2 index="16000" testValue="0x00,0x00,0x00,0x00"/>
+      <Config3 index="24" testValue="0x41,0x42,0x43,0x44,0x45,0x46,0x47,0x48,0x49,0x4A,0x4B,0x4C,0x4D,0x4E,0x4F,0x50"/>
+      <Config7 index="10015">
+        <EventTrigger appearValue="252" disappearValue="253"/>
+      </Config7>
+    </Test>
+  </CommNetworkProfile>
+  <ExternalTextCollection>
+    <PrimaryLanguage xml:lang="en">
+      <Text id="TI_VendorText" value="OPTEX FA"/>
+      <Text id="TI_VendorUrl" value="http://www.optex-fa.jp"/>
+      <Text id="TI_DeviceFamily" value="Distance sensors"/>
+      <Text id="TI_DeviceName_Variant" value="CD2S-50"/>
+      <Text id="TI_DeviceName_Variant1" value="CD2S-50M12"/>
+      <Text id="TI_DeviceName_Variant2" value="CD2S-50"/>
+      <Text id="TI_DeviceText1" value="CD2S 50mm M12"/>
+      <Text id="TI_DeviceText2" value="CD2S 50mm Open wire cable"/>
+      <Text id="TN_SV_SSP_CSC_SensorCtrl_enable" value="Enabled"/>
+      <Text id="TN_SV_SSP_CSC_SensorCtrl_disable" value="Disabled"/>
+      <Text id="TN_V_SSP_CSC_SensorCtrl" value="CSC - Sensor Control"/>
+      <Text id="TD_V_SSP_CSC_SensorCtrl" value="Controls the laser output. If disabled, the laser output turned off."/>
+      <Text id="TN_V_MfFunction" value="Pin 5 configuration"/>
+      <Text id="TN_MfFunction_deactivated" value="Deactivated"/>
+      <Text id="TN_MfFunction_SenderOff" value="Sender off"/>
+      <Text id="TN_MfFunction_Teach" value="Teach-in"/>
+      <Text id="TN_MfFunction_MeasuredValue" value="Measured value"/>
+      <Text id="TN_MfFunction_PeakValue" value="Peak value"/>
+      <Text id="TN_MfFunction_LowestValue" value="Lowest value"/>
+      <Text id="TN_MfFunction_ZeroPointTeach" value="Zero point teach-in"/>
+      <Text id="TN_MfFunction_AnalogTeach" value="Analog teach-in"/>
+      <Text id="TN_V_Level" value="Signal level"/>
+      <Text id="TD_V_Level" value="Read current signal level (intensity value)"/>
+      <Text id="TI_V_SystemState" value="System state" />
+      <Text id="TD_V_SystemState" value="Communication and sensor application status" />
+      <Text id="TI_InputSignalStatePin5" value="Input signal state Pin 5" />
+      <Text id="TI_ExternalInputHigh" value="External input HIGH" />
+      <Text id="TI_ExternalInputLow" value="External input LOW" />
+      <Text id="TI_V_NotificationHandling" value="Notification handling" />
+      <Text id="TI_AllEnabled" value="All enabled" />
+      <Text id="TI_AllDisabled" value="All disabled" />
+      <Text id="TI_EventsEnabledPDInvalidFlagDisabled" value="Events enabled, PD invalid flag disabled" />
+      <Text id="TI_EventsDisabledPDInvalidFlagEnabled" value="Events disabled, PD invalid flag enabled" />
+      <Text id="TN_V_Distance_to_object" value="Distance to object" />
+      <Text id="TD_V_Distance_to_object" value="Read current distance to object / distance to background" />
+      <Text id="TI_Distance" value="Distance" />
+      <Text id="TI_DistanceQualifier" value="Distance qualifier" />
+      <Text id="TI_DistanceInRange" value="Distance in range" />
+      <Text id="TI_DistanceOverRun" value="Distance over-run" />
+      <Text id="TI_DistanceUnderRun" value="Distance under-run" />
+      <Text id="TI_NoDistanceInformation" value="No distance information" />
+      <Text id="TN_V_Display_settings" value="Display settings" />
+      <Text id="TI_DisplayBrightness" value="Display brightness" />
+      <Text id="TI_DisplayBrightness10" value="10%" />
+      <Text id="TI_DisplayBrightness20" value="20%" />
+      <Text id="TI_DisplayBrightness30" value="30%" />
+      <Text id="TI_DisplayBrightness40" value="40%" />
+      <Text id="TI_DisplayBrightness50" value="50%" />
+      <Text id="TI_DisplayBrightness60" value="60%" />
+      <Text id="TI_DisplayBrightness70" value="70%" />
+      <Text id="TI_DisplayBrightness80" value="80%" />
+      <Text id="TI_DisplayBrightness90" value="90%" />
+      <Text id="TI_DisplayBrightness100" value="100%" />
+      <Text id="TI_EcoMode" value="Eco mode" />
+      <Text id="TD_EcoMode" value="By enabling the eco mode, display is deactivated 20 seconds after last key was pushed." />
+      <Text id="TI_DisplayDeactivated" value="Deactivated" />
+      <Text id="TI_Display10s" value="10 s" />
+      <Text id="TI_Display20s" value="20 s" />
+      <Text id="TI_Display60s" value="60 s" />
+      <Text id="TI_Display300s" value="300 s" />
+      <Text id="TI_Display1200s" value="1200 s" />
+      <Text id="TI_Display3600s" value="3600 s" />
+      <Text id="TI_TurnDisplay" value="Turn display" />
+      <Text id="TD_TurnDisplay" value="This function turns the display figures by 180°." />
+      <Text id="TI_TurnDisplay0" value="0°" />
+      <Text id="TI_TurnDisplay180" value="180°" />
+      <Text id="TI_DisplayLanguage" value="Display language" />
+      <Text id="TI_DisplayLanguageEnglish" value="English" />
+      <Text id="TI_DisplayLanguageGerman" value="German" />
+      <Text id="TI_DisplayLanguageSpanish" value="Spanish" />
+      <Text id="TI_DisplayLanguageJapanese" value="Japanese" />
+      <Text id="TI_DisplayLanguageSimplifiedChinese" value="Simplified Chinese" />
+      <Text id="TI_DisplayLanguageTraditionalChinese" value="Traditional Chinese" />
+      <Text id="TI_DisplayLanguageKorean" value="Korean" />
+      <Text id="TI_DecimalDigits" value="Decimal digits" />
+      <Text id="TD_DecimalDigits" value="Display format of decimal places" />
+      <Text id="TI_DecimalDigits1" value="1" />
+      <Text id="TI_DecimalDigits01" value="0.1" />
+      <Text id="TI_DecimalDigits001" value="0.01" />
+      <Text id="TI_DecimalDigits0001" value="0.001" />
+      <Text id="TN_V_SSC1_Timer_mode" value="SSC.1 Timer mode" />
+      <Text id="TI_SSC1TimerModeDeactivated" value="Deactivated" />
+      <Text id="TI_SSC1TimerModeTOnDelay" value="T-on delay" />
+      <Text id="TI_SSC1TimerModeTOffDelay" value="T-off delay" />
+      <Text id="TI_SSC1TimerModeTOnOffDelay" value="T-on/T-off delay" />
+      <Text id="TI_SSC1TimerModeImpulse" value="Impulse (one shot)" />
+      <Text id="TN_V_SSC1_Timer_setup" value="SSC.1 Timer setup" />
+      <Text id="TD_V_SSC1_Timer_setup" value="SSC.1 Timer setup time in ms" />
+      <Text id="TN_V_roiSetup" value="Region of interest" />
+      <Text id="TD_V_roiSetup" value="Setup for ROI near and far limit" />
+      <Text id="TI_ROINear" value="ROI near" />
+      <Text id="TD_ROINear" value="Near limit value has to be smaller than far limit value" />
+      <Text id="TI_ROIFar" value="ROI far" />
+      <Text id="TD_ROIFar" value="Far limit value has to be higher than near limit value" />
+      <Text id="TN_V_samplePeriod" value="Cycle time" />
+      <Text id="TI_SamplePeriodAuto" value="Auto" />
+      <Text id="TI_SamplePeriod0333ms" value="0.333ms" />
+      <Text id="TI_SamplePeriod05ms" value="0.5 ms" />
+      <Text id="TI_SamplePeriod1ms" value="1 ms" />
+      <Text id="TI_SamplePeriod2ms" value="2 ms" />
+      <Text id="TI_SamplePeriod4ms" value="4 ms" />
+      <Text id="TI_SamplePeriod8ms" value="8 ms" />
+      <Text id="TI_SamplePeriod16ms" value="16 ms" />
+      <Text id="TN_V_measureAverageDeep" value="Average filter" />
+      <Text id="TI_AverageFilterDeactivated" value="Deactivated" />
+      <Text id="TI_AverageFilter4" value="4" />
+      <Text id="TI_AverageFilter16" value="16" />
+      <Text id="TI_AverageFilter64" value="64" />
+      <Text id="TI_AverageFilter128" value="128" />
+      <Text id="TN_V_measureMedianDeep" value="Median filter" />
+      <Text id="TI_MedianFilterDeactivated" value="Deactivated" />
+      <Text id="TI_MedianFilter3" value="3" />
+      <Text id="TI_MedianFilter7" value="7" />
+      <Text id="TI_MedianFilter15" value="15" />
+      <Text id="TI_V_MeasurementDirection" value="Measurement direction" />
+      <Text id="TI_MeasurementDirectionPositive" value="Positive" />
+      <Text id="TI_MeasurementDirectionNegative" value="Negative" />
+      <Text id="TN_V_offset" value="Measurement value offset" />
+      <Text id="TN_V_tolerance1" value="SSC.1 tolerance" />
+      <Text id="TN_V_tolerance2" value="SSC.2 tolerance" />
+      <Text id="TN_V_errorModeTime" value="Error suppression time" />
+      <Text id="TN_V_errorValue" value="Substitute value" />
+      <Text id="TI_V_ErrorMode" value="Error mode" />
+      <Text id="TI_ErrorModeUserDefined" value="User-defined value" />
+      <Text id="TI_ErrorModeHoldLastValue" value="Hold last value" />
+      <Text id="TI_ErrorModeHoldLastValueTimer" value="Hold last value + timer" />
+      <Text id="TN_V_Calibration_span" value="Calibration span" />
+      <Text id="TI_V_Pin5Debouncing" value="Pin 5 debouncing" />
+      <Text id="TI_Pin5DebouncingYes" value="Yes" />
+      <Text id="TI_Pin5DebouncingNo" value="No" />
+      <Text id="TI_V_FirmwareVerification" value="Firmware verification" />
+      <Text id="TI_FirmwareVerificationDescription" value="Verification code and build date for verification of all firmware parts" />
+      <Text id="TI_FirmwareVerificationCode" value="Firmware verification" />
+      <Text id="TI_V_FirmwareBuildDate" value="Firmware build date" />
+      <Text id="TN_V_DeviceSpecificName" value="Device Specific Tag" />
+      <Text id="TD_V_DeviceSpecificName" value="This parameter will not be applicable to data storage!" />
+      <Text id="TN_V_QaConfiguration" value="Pin 2 configuration" />
+      <Text id="TN_V_SP2_Temperature" value="Temperature" />
+      <Text id="TD_V_SP2_Temperature" value="Sensor-internal temperature" />
+      <Text id="TN_V_SP2_CurrentTemperature" value="Current temperature" />
+      <Text id="TN_V_SP2_MaxTemperatureAllTime" value="Max. temperature all time" />
+      <Text id="TN_V_SP2_MinTemperatureAllTime" value="Min. temperature all time" />
+      <Text id="TN_V_SP2_MaxTemperatureSinceReset" value="Max. temperature since last reset" />
+      <Text id="TN_V_SP2_MinTemperatureSinceReset" value="Min. temperature since last reset" />
+      <Text id="TN_V_Operatinghours" value="Operating hours" />
+      <Text id="TN_V_SP2_TotalOperatingHours" value="Operating hours sensor" />
+      <Text id="TN_V_SP2_OperatingHoursSinceReset" value="Operating hours Laser" />
+      <Text id="TN_V_DeviceIDSetup" value="Device ID setup" />
+      <Text id="TD_V_DeviceIDSetup" value="Device ID change becomes active after next power cycle of the device. Device IDs supported: see value range." />
+      <Text id="TN_V_SSC2_Timer_mode" value="SSC.2 Timer mode" />
+      <Text id="TN_V_SSC2_Timer_setup" value="SSC.2 Timer setup" />
+      <Text id="TD_V_SSC2_Timer_setup" value="SSC.2 Timer setup time in ms" />
+      <Text id="TN_V_ExposureTime" value="Exposure time" />
+      <Text id="TD_V_ExposureTime" value="Current exposure time" />
+      <Text id="TN_V_ErrorHistory" value="Error history" />
+      <Text id="TI_History1" value="History 1" />
+      <Text id="TI_History2" value="History 2" />
+      <Text id="TI_History3" value="History 3" />
+      <Text id="TI_History4" value="History 4" />
+      <Text id="TI_History5" value="History 5" />
+      <Text id="TI_History6" value="History 6" />
+      <Text id="TI_History7" value="History 7" />
+      <Text id="TI_History8" value="History 8" />
+      <Text id="TI_History9" value="History 9" />
+      <Text id="TI_History10" value="History 10" />
+      <Text id="TN_V_ErrorCounter" value="Error Counter" />
+      <Text id="TI_ErrorCounterHighTemp" value="ErrCntHighTemp" />
+      <Text id="TD_ErrorCounterHighTemp" value="Error counter of device high temperature" />
+      <Text id="TI_ErrorCounterLowTemp" value="ErrCntLowTemp" />
+      <Text id="TD_ErrorCounterLowTemp" value="Error counter of device low temprerature" />
+      <Text id="TI_ErrorCounterOutShort" value="ErrCntOutShort" />
+      <Text id="TD_ErrorCounterOutShort" value="Error counter of output short-circuit" />
+      <Text id="TI_ErrorCounterPhyHighTemp" value="ErrCntIPHYHighTemp" />
+      <Text id="TD_ErrorCounterPhyHighTemp" value="Error counter of IO-Link PHY high temperature" />
+      <Text id="TI_ErrorCounterPowerHigh" value="ErrCntPowHigh" />
+      <Text id="TD_ErrorCounterPowerHigh" value="Error counter of power supply voltage is high" />
+      <Text id="TI_ErrorCounterPowerLow" value="ErrCntPowLow" />
+      <Text id="TD_ErrorCounterPowerLow" value="Error counter of power supply voltage is low" />
+      <Text id="TI_ErrorCounterLaserDeg" value="ErrCntLaserDeg" />
+      <Text id="TD_ErrorCounterLaserDeg" value="Error counter of laser degradation" />
+      <Text id="TI_ErrorCounterAnCurrOpen" value="ErrCntAnaCurrOpen" />
+      <Text id="TD_ErrorCounterAnCurrOpen" value="Error counter of analog current output open-circuit" />
+      <Text id="TI_ErrorCounterAnVoltShort" value="ErrCntAnaVolShort" />
+      <Text id="TD_ErrorCounterAnVoltShort" value="Error counter of analog voltage output short-circuit" />
+      <Text id="TI_ErrorCounterAnCompHeat" value="ErrCntAnaCompOH" />
+      <Text id="TD_ErrorCounterAnCompHeat" value="Error counter of analog component overheat" />
+      <Text id="TN_V_Peak_width" value="Peak width" />
+      <Text id="TD_V_Peak_width" value="light waveform peak width" />
+      <Text id="TN_V_Peak_Select" value="Peak selection" />
+      <Text id="TN_V_Peak_select_off" value="Off" />
+      <Text id="TN_V_Peak_select_near" value="Near side peak select" />
+      <Text id="TN_V_Peak_select_far" value="Far side peak select" />
+      <Text id="TN_V_Inverter_Ext_input" value="Pin 5 input logic" />
+      <Text id="TI_HighActive" value="High active (Not inverted)" />
+      <Text id="TI_LowActive" value="Low-active (Inverted)" />
+      <Text id="TI_RestoreCustSett" value="Restore Customer Settings" />
+      <Text id="TI_SaveCustSett" value="Save Customer Settings" />
+      <Text id="TI_ZeroPointTeach" value="Zero point teach" />
+      <Text id="TI_ZeroPointReset" value="Zero point reset" />
+      <Text id="TN_SystemCommand_Calibration" value="Calibration" />
+      <Text id="TN_CP_SystemCommand_LocatorStart" value="Locator Start" />
+      <Text id="TN_CP_SystemCommand_LocatorStop" value="Locator Stop" />
+      <Text id="TN_Menu_ApplicationSettings" value="Application settings" />
+      <Text id="TN_Menu_BasicSettings" value="Basic settings" />
+      <Text id="TN_Menu_BasicSettings_ZeroTeach" value="Zero point teach" />
+      <Text id="TN_Menu_BasicSettings_ZeroReset" value="Zero point reset" />
+      <Text id="TI_ResetCalib" value="Reset calibration" />
+      <Text id="TN_M_CP_Diag_ServiceFunctions" value="Service Functions" />
+      <Text id="TN_M_CP_Param_ServiceFunctions" value="Service Functions" />
+      <Text id="TD_CP_SystemCommand_ActLocatorStart" value="The localization indication is started and is active for 10 minutes. Press the 'Locator Stop' button to end this display mode or press the 'Locator Start' button again to extend the duration of the display by further 10 minutes." />
+      <Text id="TD_CP_SystemCommand_LocatorStart" value="The visual indicators of the device are switched to the localization display pattern, which makes it easier to spot a device in an application." />
+      <Text id="TD_CP_SystemCommand_ActLocatorStop" value="The localization indication has been stopped. Press the 'Locator Start' button to restart the localization indication." />
+      <Text id="TD_CP_SystemCommand_LocatorStop" value="The localization indication pattern is stopped. The optical indicators of the device will show again the device specific states of operation." />
+      <Text id="TN_M_CP_Param_GeneralSettings" value="General Settings" />
+      <Text id="TD_STD_SystemCommand_ApplicationReset" value="The parameter of the technology-specific application are set to default values. Identification parameter remain unchanged. An upload to the data storage of the master will be executed, if activated in the port configuration of the master." />
+      <Text id="TD_STD_SystemCommand_BackToBox" value="The parameters of the device are set to factory default values and communication will be inhibited until the next power cycle. Note: Directly detach the device from the master port!" />
+      <Text id="TD_RestoreCustSett" value="Restore Customer Settings" />
+      <Text id="TD_SaveCustSett" value="Save Customer Settings" />
+      <Text id="TN_M_SP2_Diag_DeviceDiagnostics" value="Device Diagnostics" />
+      <Text id="TI_EV_NewParam" value="New parameters" />
+      <Text id="TD_EV_NewParam" value="Parameters have been changed" />
+      <Text id="TN_PO_SSP_PDO8_CSC_1" value="PD Output" />
+      <Text id="TI_WireQa" value="QA" />
+      <Text id="TI_WireIn1" value="In1" />
+      <Text id="TN_Wire_BN" value="" />
+      <Text id="TN_Wire_WH" value="QA" />
+      <Text id="TN_Wire_BU" value="" />
+      <Text id="TN_Wire_BK" value="" />
+      <Text id="TN_Wire_GY" value="In1" />
+      <Text id="TN_V_CP_FunctionTag" value="Function Tag" />
+      <Text id="TD_V_CP_FunctionTag" value="Possibility to mark a device with function-specific information." />
+      <Text id="TN_V_CP_LocationTag" value="Location Tag" />
+      <Text id="TD_V_CP_LocationTag" value="Possibility to mark a device with location-specific information." />
+      <Text id="TN_M_CP_Diag_DeviceStatusInfo" value="Device Status Information" />
+      <Text id="TN_PI_SSP_PDI48_MSDC48" value="PD Input" />
+      <Text id="TN_SV_SSP_MV_outofrangeminus" value="Out of range (-)" />
+      <Text id="TN_SV_SSP_MV_outofrangeplus" value="Out of range (+)" />
+      <Text id="TN_SV_SSP_MV_nomeasdata" value="No measurement data" />
+      <Text id="TN_SV_SSP_SSC_State_high" value="High" />
+      <Text id="TN_SV_SSP_SSC_State_low" value="Low" />
+      <Text id="TN_V_SSP_MDC_MV" value="MDC - Measurement value" />
+      <Text id="TD_V_SSP_MDC_MV" value="Shows the current measurement value of the sensing element." />
+      <Text id="TN_V_SSP_MDC_Scale" value="MDC - Scale" />
+      <Text id="TD_V_SSP_MDC_Scale" value="Shows the multiplier for the measurement value of the sensor - 10exp(scale)." />
+      <Text id="TN_V_SSP_SSC01_SwSig" value="SSC.1" />
+      <Text id="TD_V_SSP_SSC01_SwSig" value="Indicates the detection status of a switching signal channel depending on process data and SSC.1 Param and SSC.1 Config." />
+      <Text id="TN_V_SSP_SSC02_SwSig" value="SSC.2" />
+      <Text id="TD_V_SSP_SSC02_SwSig" value="Indicates the detection status of a switching signal channel depending on process data and SSC.2 Param and SSC.2 Config." />
+      <Text id="TN_SV_SSP_TI_TeachSelect_default" value="Default Channel" />
+      <Text id="TN_SV_SSP_TI_TeachSelect_ssc01" value="SSC.1" />
+      <Text id="TN_SV_SSP_TI_TeachSelect_ssc02" value="SSC.2" />
+      <Text id="TN_SSP_TI_SystemCommand_TeachSp1" value="Teach SP1" />
+      <Text id="TD_SSP_TI_SystemCommand_TeachSp1" value="Determine setpoint 1 in a single teach procedure." />
+      <Text id="TD_SSP_TI_SystemCommand_ActTeachSp1" value="The new setpoint 1 value is automatically applied after successful execution." />
+      <Text id="TN_SSP_TI_SystemCommand_TeachSp2" value="Teach SP2" />
+      <Text id="TD_SSP_TI_SystemCommand_TeachSp2" value="Determine setpoint 2 in a single teach procedure." />
+      <Text id="TD_SSP_TI_SystemCommand_ActTeachSp2" value="The new setpoint 2 value is automatically applied after successful execution." />
+      <Text id="TN_V_SSP_TI_TeachSelect" value="Teach Select" />
+      <Text id="TD_V_SSP_TI_TeachSelect" value="Selects the switching signal channel for which a teach procedure will be applied." />
+      <Text id="TN_SV_SSP_TI_TeachResult_State_idle" value="Idle" />
+      <Text id="TN_SV_SSP_TI_TeachResult_State_sp1success" value="SP1 success" />
+      <Text id="TN_SV_SSP_TI_TeachResult_State_sp2success" value="SP2 success" />
+      <Text id="TN_SV_SSP_TI_TeachResult_State_sp12success" value="SP1, SP2 success" />
+      <Text id="TN_SV_SSP_TI_TeachResult_State_waitforcommand" value="Wait for command" />
+      <Text id="TN_SV_SSP_TI_TeachResult_State_busy" value="Busy" />
+      <Text id="TN_SV_SSP_TI_TeachResult_State_error" value="Error" />
+      <Text id="TN_V_SSP_TI_TeachResult_State" value="State" />
+      <Text id="TD_V_SSP_TI_TeachResult_State" value="Indicates the current state of the teach procedure." />
+      <Text id="TN_V_SSP_TI_TeachResult_FlagSp1Tp1" value="Flag SP1 TP1" />
+      <Text id="TD_V_SSP_TI_TeachResult_FlagSpTp" value="Indicates the current teach result for the teach point." />
+      <Text id="TN_V_SSP_TI_TeachResult_FlagSp1Tp2" value="Flag SP1 TP2" />
+      <Text id="TN_V_SSP_TI_TeachResult_FlagSp2Tp1" value="Flag SP2 TP1" />
+      <Text id="TN_V_SSP_TI_TeachResult_FlagSp2Tp2" value="Flag SP2 TP2" />
+      <Text id="TN_V_SSP_TI_TeachResult" value="Teach Result" />
+      <Text id="TD_V_SSP_TI_TeachResult" value="Shows the complete result information of the teach procedure including current state and result flags." />
+      <Text id="TN_SV_SSP_TI_TeachResult_FlagSpTp_notok" value="Initial or not ok" />
+      <Text id="TN_SV_SSP_TI_TeachResult_FlagSpTp_ok" value="Ok" />
+      <Text id="TN_V_SSP_SSC_SP1" value="SP1" />
+      <Text id="TD_V_SSP_SSC_SP1" value="Defines the setpoint 1 value for the switching signal channel." />
+      <Text id="TN_V_SSP_SSC_SP2" value="SP2" />
+      <Text id="TD_V_SSP_SSC_SP2" value="Defines the setpoint 2 value for the switching signal channel." />
+      <Text id="TN_SV_SSP_SSC_Logic_highactive" value="High active" />
+      <Text id="TN_SV_SSP_SSC_Logic_lowactive" value="Low active" />
+      <Text id="TN_SV_SSP_SSC_Mode_deactivated" value="Deactivated" />
+      <Text id="TN_SV_SSP_SSC_Mode_singlepoint" value="Single point" />
+      <Text id="TN_SV_SSP_SSC_Mode_window" value="Window" />
+      <Text id="TN_SV_SSP_SSC_Mode_twopoint" value="Two point" />
+      <Text id="TN_SV_SSP_SSC_Mode_custom_fgs" value="FGS" />
+      <Text id="TN_SV_SSP_SSC_Mode_custom_signal_level_warning" value="Signal level warning" />
+      <Text id="TN_SV_SSP_SSC_Hysteresis_none" value="None" />
+      <Text id="TN_V_SSP_SSC_Logic" value="Logic" />
+      <Text id="TD_V_SSP_SSC_Logic" value="Defines the logical representation of the switching signal SSC in the process data." />
+      <Text id="TN_V_SSP_SSC_Mode" value="Mode" />
+      <Text id="TD_V_SSP_SSC_Mode" value="Defines the evaluation mode for the switching signal SSC." />
+      <Text id="TN_V_SSP_SSC_Hysteresis" value="Hysteresis" />
+      <Text id="TD_V_SSP_SSC_Hysteresis" value="Defines the hysteresis at the switchpoint. A higher hysteresis may help to increase stability in critical applications." />
+      <Text id="TN_V_SSP_SSC01_Param" value="SSC.1 Param" />
+      <Text id="TD_V_SSP_SSC01_Param" value="Defines the setpoint values for switching signal channel 1." />
+      <Text id="TN_V_SSP_SSC02_Param" value="SSC.2 Param" />
+      <Text id="TD_V_SSP_SSC02_Param" value="Defines the setpoint values for switching signal channel 2." />
+      <Text id="TN_V_SSP_SSC01_Config" value="SSC.1 Config" />
+      <Text id="TD_V_SSP_SSC01_Config" value="Defines the configuration parameter for switching signal channel 1." />
+      <Text id="TN_V_SSP_SSC02_Config" value="SSC.2 Config" />
+      <Text id="TD_V_SSP_SSC02_Config" value="Defines the configuration parameter for switching signal channel 2." />
+      <Text id="TN_V_SSP_MDC_Descriptor" value="MDC Descriptor" />
+      <Text id="TD_V_SSP_MDC_Descriptor" value="Descriptor for the characteristic of the measurement data channel (process data MV)." />
+      <Text id="TN_V_SSP_MDC_Descriptor_LowerValue" value="Lower Value" />
+      <Text id="TD_V_SSP_MDC_Descriptor_LowerValue" value="Shows the lower value of measurement range." />
+      <Text id="TN_V_SSP_MDC_Descriptor_UpperValue" value="Upper Value" />
+      <Text id="TD_V_SSP_MDC_Descriptor_UpperValue" value="Shows the upper value of measurement range." />
+      <Text id="TN_V_SSP_MDC_Descriptor_UnitCode" value="Unit" />
+      <Text id="TD_V_SSP_MDC_Descriptor_UnitCode" value="Shows the physical unit." />
+      <Text id="TN_V_SSP_MDC_Descriptor_Scale" value="Scale" />
+      <Text id="TD_V_SSP_MDC_Descriptor_Scale" value="Shows the multiplier for measurement value - 10exp(scale)." />
+      <Text id="TN_M_SSP_Param_TeachSingleValue" value="Teach - Single Value" />
+      <Text id="TN_M_SSP_Param_SSC01" value="Switching Signal Channel 1" />
+      <Text id="TN_M_SSP_Param_SSC02" value="Switching Signal Channel 2" />
+      <Text id="TN_M_SSP_Diag_InfoMeasData" value="Measurement Data Information" />
+      <Text id="TN_M_SSP_Diag_InfoMeasSignal" value="Measurement Signal Information" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_temperature" value="°C" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_angle" value="°" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_distance" value="m" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_volume" value="m³" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_velocity" value="m/s" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_acceleration" value="m/s²" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_frequency" value="Hz" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_rotation" value="rpm" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_weight" value="kg" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_force" value="N" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_torque" value="N·m" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_pressure" value="Pa" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_viscosity" value="cSt" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_power" value="W" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_current" value="A" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_voltage" value="V" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_conductivity" value="S/m" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_massFlow" value="kg/s" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_percentage" value="%" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_volumeFlow" value="m³/h" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_attenuation" value="dB" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_acidity" value="pH" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_massFraction" value="ppm" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_byteRate" value="B/s" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_bitRate" value="bit/s" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_decibel" value="dBm" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_turnRate" value="°/s" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_turnAcceleration" value="°/s²" />
+      <Text id="TN_SV_SSP_MDC_Descriptor_UnitCode_dataQuantity" value="bit" />
+      <Text id="TN_FU_SystemCommand_BM_UNLOCK_S" value="Start unlocking sequence" />
+      <Text id="TN_FU_SystemCommand_BM_UNLOCK_F" value="Unlocking command 1" />
+      <Text id="TN_FU_SystemCommand_BM_UNLOCK_T" value="Unlocking command 2" />
+      <Text id="TN_V_FU_FW_Password" value="Firmware Password" />
+      <Text id="TN_V_FU_HW_ID_Key" value="Hardware Identification Key" />
+      <Text id="TD_V_FU_HW_ID_Key" value="Identifies the hardware for compatibility check with the firmware to be installed." />
+      <Text id="TN_V_FU_BootmodeStatus" value="Bootmode Status" />
+      <Text id="TN_SV_FU_BootmodeStatus_inactive" value="Bootloader is inactive" />
+      <Text id="TN_SV_FU_BootmodeStatus_active" value="Bootloader is active" />
+      <Text id="TN_V_Peak_Detection_Error" value="Peak detection error" />
+      <Text id="TD_V_Peak_Detection_Error" value="Indicates the status of peak detect error." />
+      <Text id="TN_V_SignalLevelWarning" value="Signal level warning" />
+      <Text id="TD_V_SignalLevelWarning" value="Indicates the status of signal level warning" />
+      <Text id="TN_V_SignalPeakWarning" value="Signal peak height warning" />
+      <Text id="TD_V_SignalPeakWarning" value="Indicates the status of weak peak detection" />
+      <Text id="TN_V_SignalPeakShapeWarning" value="Signal peak shape warning" />
+      <Text id="TD_V_SignalPeakShapeWarning" value="Indicates the status of wide peak detection" />
+      <Text id="TN_V_EstimatedPeakWarning" value="Interference peak warning" />
+      <Text id="TD_V_EstimatedPeakWarning" value="The max. value of the light distribution is estimated as the peak" />
+      <Text id="TN_V_ExposureTimeWarning" value="Exposure time warning" />
+      <Text id="TD_V_ExposureTimeWarning" value="The exposure time reached the max. value of the cycle time" />
+      <Text id="TI_SEC_SecurityLog" value="Security Log" />
+      <Text id="TN_V_ReferenceThickness" value="Reference thickness" />
+      <Text id="TD_V_ReferenceThickness" value="Reference thickness" />
+      <Text id="TN_SV_SSP_TI_TeachSelect_custom" value="MDC1 AO" />
+      <Text id="TN_SV_SP2_Deactivated" value="Deactivated" />
+      <Text id="TN_SV_AO_Current_Output" value="Current Output" />
+      <Text id="TN_SV_AO_Voltage_Output" value="Voltage Output" />
+      <Text id="TN_V_AO_MDC1_AO_Param" value="MDC1 AO Param" />
+      <Text id="TD_V_AO_MDC1_AO_Param" value="Defines the measurement values for analog output." />
+      <Text id="TN_V_AO_MDC1_AO_Param_MVhigh" value="MVhigh" />
+      <Text id="TD_V_AO_MDC1_AO_Param_MVhigh" value="Measurement value for high analog output." />
+      <Text id="TN_V_AO_MDC1_AO_Param_MVlow" value="MVlow" />
+      <Text id="TD_V_AO_MDC1_AO_Param_MVlow" value="Measurement value for low analog output." />
+      <Text id="TN_V_AO_Value" value="Pin 2 Analog Value" />
+      <Text id="TD_V_AO_Value" value="Monitor of analog output value on Pin 2." />
+      <Text id="TN_M_SP2_Param_Output" value="I/O Settings" />
+      <Text id="TN_M_SSP_Param_Teach" value="Teach" />
+      <Text id="TN_M_SSP_Param_TeachTwoValue" value="Teach - Two Value" />
+      <Text id="TN_V_PEAK_WIDTH" value="Peak width" />
+      <Text id="TD_V_PEAK_WIDTH" value="This value indicate the peak width of light distribution graph." />
+      <Text id="TN_V_DetectionThreshold" value="Detection threshold"/>
+      <Text id="TD_V_DetectionThreshold" value="Detection threshold"/>
+      <Text id="TN_V_LevelSwitchingPoint" value="Signal level threshold"/>
+      <Text id="TD_V_LevelSwitchingPoint" value="Signal level threshold"/>
+      <Text id="TN_V_MeasurementSignalStatus" value="Measurement signal status"/>
+      <Text id="TD_V_MeasurementSignalStatus" value="Measurement signal status"/>
+      <Text id="TN_V_V_Light_data_1" value="Light data 1"/>
+      <Text id="TD_V_V_Light_data_1" value="First part 0-115 pixel of raw imager data"/>
+      <Text id="TN_V_V_Light_data_2" value="Light data 2"/>
+      <Text id="TD_V_V_Light_data_2" value="Second part 116-230 pixel of raw imager data"/>
+      <Text id="TN_V_V_Light_data_3" value="Light data 3"/>
+      <Text id="TD_V_V_Light_data_3" value="Third part 231-346 pixel of raw imager data"/>
+      <Text id="TN_V_V_Light_data_4" value="Light data 4"/>
+      <Text id="TD_V_V_Light_data_4" value="Fourth part 347-462 pixel of raw imager data"/>
+      <Text id="TN_V_V_Light_data_5" value="Light data 5"/>
+      <Text id="TD_V_V_Light_data_5" value="Fourth part 463-511 pixel of raw imager data"/>
+      <Text id="TN_M_AO_AO" value="Analog Output" />
+    </PrimaryLanguage>
+  </ExternalTextCollection>
+  <Stamp crc="1969994454"><Checker name="IODD-Checker-V2025.1" version="V2025.1.0.0"/></Stamp>
+</IODevice>

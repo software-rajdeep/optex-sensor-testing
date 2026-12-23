@@ -1,0 +1,36 @@
+﻿1076,98305,17
+19,0,2,0,13,0,0,0
+2,0,System command,5,(130)Restore factory setting,(160)Hold Reset
+12,0,Device lock (Parameters),5,0.1,None,Locked
+12,0,Device lock (Data storage),5.1.1,None,Locked
+193,0,Teaching Status,5,!OK,Out of Range,Cannot be calclulated
+67,0,Upper Limit,2,0,7520,℃,,,,1,4000
+68,0,Lower Limit,2,0,7520,℃,,,,1
+64,0,Emissivity,2,100,1200,,,,,3,950
+65,0,Response Time,2,1,100,s,,,,1,10
+66,0,Emissivity Teaching(Input Target Temp.),2,0,7520,℃,,,,1,1000
+128,0,Timer Function,5,Off,On+Off Delay,One-Shot
+129,0,One Shot Timer (s),2,1,100,s,,,,1,10
+130,0,On Delay Timer (s),2,0,100,s,,,,1,10
+131,0,Off Delay Timer (s),2,0,100,s,,,,1,10
+132,0,Alarm Selection,5,None,Upper Limit Only,Lower Limit Only,*Upper+Lower Limit
+133,0,Alarm Hysteresis,2,0,180,℃,,,,1,20
+160,0,Predicted Maintain Days,2,3653,3653,d,,,,,3653
+161,0,Maintenance Event Hours,2,0,88000,h
+162,0,Operating Time,2,4294967295,4294967295,h
+192,0,Process Data Selection,05,Peak Hold(C),Valley Hold(C),Ambient Temperature(C),Peak Hold(F),Valley Hold(F),Ambient Temperature(F)
+Maintenance Time Reached
+Write count exceeded
+3,16,16,℃,Measured Temperature,192,0,0,0,1,1,1
+3,15,1,℃,Peak Hold(C),192,0,0,0,1,1,1
+1,1,0,,Output State,   , , 
+3,16,16,℃,Measured Temperature,192,0,1,0,1,1,1
+3,15,1,℃,Valley Hold(C),192,0,1,0,1,1,1
+3,16,16,℃,Measured Temperature,192,0,2,0,1,1,1
+3,15,1,℃,Ambient Temperature(C),192,0,2,0,1,1,1
+3,16,16,°F,Measured Temperature,192,0,3,0,1,1,1
+3,15,1,°F,Peak Hold(F),192,0,3,0,1,1,1
+3,16,16,°F,Measured Temperature,192,0,4,0,1,1,1
+3,15,1,°F,Valley Hold(F),192,0,4,0,1,1,1
+3,16,16,°F,Measured Temperature,192,0,5,0,1,1,1
+3,15,1,°F,Ambient Temperature(F),192,0,5,0,1,1,1

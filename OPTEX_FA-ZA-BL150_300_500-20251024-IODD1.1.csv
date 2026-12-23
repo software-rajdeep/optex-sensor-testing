@@ -1,0 +1,93 @@
+﻿1076,65550,17
+74,0,6,0,6,5,0,0
+2,0,System command,5,(128)Device reset,(129)Application reset,(130)Restore factory setting,(131)Back-to-box,(64)Teach Apply,(65)Teach SP1,(66)Teach SP2,(67)Teach SP1 TP1,(68)Teach SP1 TP2,(69)Teach SP2 TP1,(70)Teach SP2 TP2,(71)Teach SP1 Start,(72)Teach SP1 Stop,(73)Teach SP2 Start,(74)Teach SP2 Stop,(79)Teach Cancel,(80)Start unlocking sequence,(81)Unlocking command 1,(82)Unlocking command 2,(126)Locator Start,(127)Locator Stop,(165)Count reset,(166)Zero set
+12,0,Device lock (Local parameterization),5.2.1,None,Locked
+25,0,Function Tag | Possibility to mark a device with function-specific information.,6,0,32
+26,0,Location Tag | Possibility to mark a device with location-specific information.,6,0,32
+49,0,ID of the BLOB that is currently transferred,5,!(-4100)Read waveform,(-4101)Read distance data for the last 500 ms,(0)Idle_ no BLOB transfer active
+17342,0,Hardware Identification Key | Identifies the hardware for compatibility check with the firmware to be installed.,6,24,24
+17343,0,Bootmode Status,5,!Bootloader is inactive,Bootloader is active
+58,0,Teach Apply | Possibility to mark a device with function-specific information.,5,Default Channel - Output1,*SSC.1 - Output1,SSC.2 - Output2,(255)All SSC
+59,0,State | Indicates the current state of the teach procedure.,5.0.4,!Idle,SP1 success,SP2 success,SP1_ SP2 success,Wait for command,Busy,(7)Error
+59,0,Teach Result | Flag SP1 TP1,5.4.1,!Initial or not ok,Ok
+59,0,Teach Result | Flag SP1 TP2,5.5.1,!Initial or not ok,Ok
+59,0,Teach Result | Flag SP2 TP1,5.6.1,!Initial or not ok,Ok
+59,0,Teach Result | Flag SP2 TP2,5.7.1,!Initial or not ok,Ok
+60,1,SSC.1 Param | SP1,1,-32000,32000,mm,,,,1
+60,2,SSC.1 Param | SP2,1,-32000,32000,mm,,,,1
+61,1,SSC.1 Config | Logic,5,High active,Low active
+61,2,SSC.1 Config | Mode,5,Deactivated,*Single point,Window,Two point,(128)Dynamic,(129)1-window,(130)3-point,(131)FGS 1-point,(132)Transparent 1-point
+61,3,SSC.1 Config | Hysteresis,1,!0,1,9999,,,,,,10
+62,1,SSC.2 Param | SP1,1,-32000,32000,mm,,,,1
+62,2,SSC.2 Param | SP2,1,-32000,32000,mm,,,,1
+63,1,SSC.2 Config | Logic,5,High active,Low active
+63,2,SSC.2 Config | Mode,5,Deactivated,Single point,Window,Two point,(128)Dynamic,(129)1-window,(130)3-point,(131)FGS 1-point,(132)Transparent 1-point
+63,3,SSC.2 Config | Hysteresis,1,!0,1,9999,,,,,,10
+64,1,Common Configurations -- Applications | Defines the method of measurement value. ’Invert’: the measurement value indicates the distance from the device. ’Standard’: the measurement value indicates the height of the work.,5,Invert,*Standard
+64,2,Common Configurations -- Response Speed | Defines the response speed.,5,1ms,10ms,20ms,*50ms
+64,3,Common Configurations -- Auto Response Time | Defines the sensitivity. Auto: Adjusts the laser power to detect the work. Fix: Sets the constant value when teach.,5,Auto,Fix,Auto+Hi-Sensitivity,Fix+Hi-Sensitivity
+64,4,Common Configurations -- Zero-set Teach | Defines whether the measurement value is offset to 0 after teach.,5,Disable,*Enable
+65,0,Zero Offset | Defines the offset of measurement value.,1,-2147483648,2147483647,mm,,,,1
+66,1,Common Parameters -- Tolerance | Defines the margin that is used in the teach.,1,0,9999,mm,,,,1,50
+66,2,Common Parameters -- Threshold: Transparent | Defines the threshold of light received.,1,0,999,%,,,,1,200
+67,1,OUT1 Function -- Select | Defines the output function.,5,Normal,Count,Edge
+67,2,OUT1 Function -- Count Threshold | Defines the threshold for the number of times the output signal rises.,1,0,2000000000
+68,1,OUT2 Function -- Select | Defines the output function.,5,Normal,Count,Edge,Error
+68,2,OUT2 Function -- Count Threshold | Defines the threshold for the number of times the output signal rises.,1,0,2000000000
+93,1,Edge -- Cycle Offset | Defines the cycle for edge detection.,2,0,10000
+93,2,Edge -- Lower Limit | Defines the lower threshold for edge detection.,2,0,32000
+93,3,Edge -- Upper Limit | Defines the upper threshold for edge detection.,2,0,32000
+93,4,Edge -- Hysteresis | Defines the hysteresis for edge detection.,2,0,32000
+93,5,Edge -- Direction | Defines the direction of edge detection.,5,Rise,Fall,Both
+96,0,Input | Defines the function of input port.,5,Laser OFF,Laser ON,Teach,Zero Set,Count Reset,Synchronous
+130,1,Delay Mode | Defines the timer function.,5,OFF,ON Delay,OFF Delay,One-shot
+130,2,Delay Time | Defines the delay time.,1,0,9999,mS,,,,,5
+131,0,NPN/PNP | Defines the type of input/output ports.,5,NPN,PNP
+132,1,Delay Mode | Defines the timer function.,5,OFF,ON Delay,OFF Delay,One-shot
+132,2,Delay Time | Defines the delay time.,1,0,9999,mS,,,,,5
+133,1,Analog | Defines the analog output mode. This configuration is supported only for ZA-BLxH types.,5,Disable,Current,Voltage
+133,2,Max Analog Value | Defines the measurement value when analog output is maximum.,1,-32000,32000,mm,,,,1
+133,3,Min Analog Value | Defines the measurement value when analog output is manimum.,1,-32000,32000,mm,,,,1
+160,0,Maintenance Days | Indicates when the amount of light received drops and detection becomes unstable.,2,5000,5000,d
+161,0,Maintenance Event | An event is triggered when the [Maintenance] falls below this set value.,2,0,5000,d
+162,0,Laser Lifetime | Indicates the lifetime of laser.,2,!(65535),5000,5000,d
+163,0,Laser Lifetime Event | An event is triggered when the [Laser Lifetime] falls below this set value.,2,0,5000,d
+180,1,Peak/Bottom -- Peak Distance | Shows the peak measurement value.,1,32767,32767,mm,,,,1
+180,2,Peak/Bottom -- Bottom Distance | Shows the bottom measurement value.,1,32767,32767,mm,,,,1
+180,3,Peak/Bottom -- Edge Hold | Shows the measurement value when an edge is detected.,1,32767,32767
+180,4,Peak/Bottom -- Count | Shows the count of the output1 is turned on.,1,2147483647,2147483647
+180,5,Peak/Bottom -- OUT2 Count | Shows the count of the output2 is turned on.,1,2147483647,2147483647
+190,1,Operating Times -- Total Operating Time | Total operating time.,2,4294967295,4294967295,s
+190,2,Operating Times -- Operating Time | Operaing time.,2,4294967295,4294967295,s
+190,3,Operating Times -- Laser Operating Time | Laser operating time,2,4294967295,4294967295,s
+191,1,Monitor -- Temperature | Shows the internal temperature.,1,32767,32767,℃,,,,2
+191,2,Monitor -- Input Voltage | Shows the supplied voltage.,2,65535,65535,V,,,,2
+192,1,Screen Details -- Display | Defines the display configuration.,5,Normal,Invert
+192,2,Screen Details -- Language | Defines the language.,5,English,日本語,简体字
+192,3,Screen Details -- Eco | Defines the timer of display.,5,Always ON,Eco,OFF
+192,4,Screen Details -- Logo Hidden | Defines the startup logo setting.,5,OFF,ON
+193,0,Transmission Rate | Defines the transmission rate of IO-Link.,5,COM3,COM2
+194,0,Sync Mode | Synchronize laser emission with IO-Link communication to suppress interference between adjacent devices.,5,Async,OFF,Patt1,Patt2,Patt3
+204,0,Find Me | If set to On_ the status LED blinks.,5,OFF,ON
+205,0,Error | Shows the error information. The error is cleared when write access occurred.,2,0,5000
+16512,1,Lower Value | Shows the lower value of measurement range.,1,2147483647,2147483647,mm,,,,1,1013
+16512,2,Upper Value | Shows the upper value of measurement range.,1,2147483647,2147483647,mm,,,,1,1013
+16512,3,MDC Descriptor | Unit,5,!(1010)m
+16512,4,Scale | Shows the multiplier for measurement value - 10exp(scale).,1,127,127,,,,,,1013
+Maintenance | Maintenance time reached.
+Memory Fault | Memory write count has exceeded the limit.
+Over Current | Over current was detected at output.
+IODD undefined event
+Laser Lifetime | Laser life has been reached.
+Teach Failed | Teach result was failed.  Please confirm the teach conditions.
+3,16,16,mm,MDC - Measurement Value | Shows the current measurement value of the sensing element.,,,,0,1,1,1
+3,8,8,,MDC - Scale | Shows the multiplier for the measurement value of the sensor - 10exp(scale).
+1,1,0,,SSC.1 - Switching Signal | Indicates the detection status of an object or measurement value below/above a threshold.
+1,1,1,,SSC.2 - Switching Signal | Indicates the detection status of an object or measurement value below/above a threshold.
+1,1,2,,Laser Status | Indicates the status of laser.
+2,3,5,,Device Status | Indicator for the current device condition and diagnosis state.
+1,1,0,,CSC - Sensor Control | Controls the sensor operation. If disabled_ a substitute value is applied to the process data.
+1,1,1,,Zero-set Input | Imitates the zeroset function on input port.
+1,1,2,,Teach Input | Imitates the teach function on input port.
+1,1,3,,Teach Select | Selects the switching signal channel for which a teach procedure will be applied.
+1,1,4,,Count Reset | Resets values of the Count and OUT2 Count.
