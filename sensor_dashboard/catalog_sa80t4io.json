@@ -1,0 +1,1521 @@
+{
+ "device": {
+  "vendor": "OPTEX FA",
+  "vendor_id": 1076,
+  "product": "SA-80T-4IO",
+  "product_id": 98305,
+  "description": "M18 Cylindrical Thermometer, 0 to +400 °C, IO-Link, 4-byte input / 0-byte output",
+  "iodd_version": "V1.1",
+  "iodd_release": "2022-01-14",
+  "manual": "SA-80_datasheet_7803901.pdf"
+ },
+ "channel": null,
+ "process_input": {
+  "selection": 0,
+  "id": "PI_PeakHold_c",
+  "bitLength": 32,
+  "fields": [
+   {
+    "sub": 1,
+    "offset": 16,
+    "name": "Measured Temperature",
+    "kind": "int",
+    "bits": 16,
+    "gradient": 0.1,
+    "unit": "°C",
+    "values": []
+   },
+   {
+    "sub": 2,
+    "offset": 1,
+    "name": "Peak Hold(C)",
+    "kind": "int",
+    "bits": 15,
+    "gradient": 0.1,
+    "unit": "°C",
+    "values": []
+   },
+   {
+    "sub": 3,
+    "offset": 0,
+    "name": "Output State",
+    "kind": "bool",
+    "bits": 1,
+    "gradient": 0.0,
+    "unit": "",
+    "values": [
+     {
+      "value": "false",
+      "name": "OFF"
+     },
+     {
+      "value": "true",
+      "name": "ON"
+     }
+    ]
+   }
+  ]
+ },
+ "process_input_conditions": [
+  {
+   "selection": 0,
+   "id": "PI_PeakHold_c",
+   "bitLength": 32,
+   "fields": [
+    {
+     "sub": 1,
+     "offset": 16,
+     "name": "Measured Temperature",
+     "kind": "int",
+     "bits": 16,
+     "gradient": 0.1,
+     "unit": "°C",
+     "values": []
+    },
+    {
+     "sub": 2,
+     "offset": 1,
+     "name": "Peak Hold(C)",
+     "kind": "int",
+     "bits": 15,
+     "gradient": 0.1,
+     "unit": "°C",
+     "values": []
+    },
+    {
+     "sub": 3,
+     "offset": 0,
+     "name": "Output State",
+     "kind": "bool",
+     "bits": 1,
+     "gradient": 0.0,
+     "unit": "",
+     "values": [
+      {
+       "value": "false",
+       "name": "OFF"
+      },
+      {
+       "value": "true",
+       "name": "ON"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "selection": 1,
+   "id": "PI_ValleyHold_c",
+   "bitLength": 32,
+   "fields": [
+    {
+     "sub": 1,
+     "offset": 16,
+     "name": "Measured Temperature",
+     "kind": "int",
+     "bits": 16,
+     "gradient": 0.1,
+     "unit": "°C",
+     "values": []
+    },
+    {
+     "sub": 2,
+     "offset": 1,
+     "name": "Valley Hold(C)",
+     "kind": "int",
+     "bits": 15,
+     "gradient": 0.1,
+     "unit": "°C",
+     "values": []
+    },
+    {
+     "sub": 3,
+     "offset": 0,
+     "name": "Output State",
+     "kind": "bool",
+     "bits": 1,
+     "gradient": 0.0,
+     "unit": "",
+     "values": [
+      {
+       "value": "false",
+       "name": "OFF"
+      },
+      {
+       "value": "true",
+       "name": "ON"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "selection": 2,
+   "id": "PI_Head_Temp_c",
+   "bitLength": 32,
+   "fields": [
+    {
+     "sub": 1,
+     "offset": 16,
+     "name": "Measured Temperature",
+     "kind": "int",
+     "bits": 16,
+     "gradient": 0.1,
+     "unit": "°C",
+     "values": []
+    },
+    {
+     "sub": 2,
+     "offset": 1,
+     "name": "Ambient Temperature(C)",
+     "kind": "int",
+     "bits": 15,
+     "gradient": 0.1,
+     "unit": "°C",
+     "values": []
+    },
+    {
+     "sub": 3,
+     "offset": 0,
+     "name": "Output State",
+     "kind": "bool",
+     "bits": 1,
+     "gradient": 0.0,
+     "unit": "",
+     "values": [
+      {
+       "value": "false",
+       "name": "OFF"
+      },
+      {
+       "value": "true",
+       "name": "ON"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "selection": 3,
+   "id": "PI_PeakHold_f",
+   "bitLength": 32,
+   "fields": [
+    {
+     "sub": 1,
+     "offset": 16,
+     "name": "Measured Temperature",
+     "kind": "int",
+     "bits": 16,
+     "gradient": 0.1,
+     "unit": "°F",
+     "values": []
+    },
+    {
+     "sub": 2,
+     "offset": 1,
+     "name": "Peak Hold(F)",
+     "kind": "int",
+     "bits": 15,
+     "gradient": 0.1,
+     "unit": "°F",
+     "values": []
+    },
+    {
+     "sub": 3,
+     "offset": 0,
+     "name": "Output State",
+     "kind": "bool",
+     "bits": 1,
+     "gradient": 0.0,
+     "unit": "",
+     "values": [
+      {
+       "value": "false",
+       "name": "OFF"
+      },
+      {
+       "value": "true",
+       "name": "ON"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "selection": 4,
+   "id": "PI_ValleyHold_f",
+   "bitLength": 32,
+   "fields": [
+    {
+     "sub": 1,
+     "offset": 16,
+     "name": "Measured Temperature",
+     "kind": "int",
+     "bits": 16,
+     "gradient": 0.1,
+     "unit": "°F",
+     "values": []
+    },
+    {
+     "sub": 2,
+     "offset": 1,
+     "name": "Valley Hold(F)",
+     "kind": "int",
+     "bits": 15,
+     "gradient": 0.1,
+     "unit": "°F",
+     "values": []
+    },
+    {
+     "sub": 3,
+     "offset": 0,
+     "name": "Output State",
+     "kind": "bool",
+     "bits": 1,
+     "gradient": 0.0,
+     "unit": "",
+     "values": [
+      {
+       "value": "false",
+       "name": "OFF"
+      },
+      {
+       "value": "true",
+       "name": "ON"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "selection": 5,
+   "id": "PI_Head_Temp_f",
+   "bitLength": 32,
+   "fields": [
+    {
+     "sub": 1,
+     "offset": 16,
+     "name": "Measured Temperature",
+     "kind": "int",
+     "bits": 16,
+     "gradient": 0.1,
+     "unit": "°F",
+     "values": []
+    },
+    {
+     "sub": 2,
+     "offset": 1,
+     "name": "Ambient Temperature(F)",
+     "kind": "int",
+     "bits": 15,
+     "gradient": 0.1,
+     "unit": "°F",
+     "values": []
+    },
+    {
+     "sub": 3,
+     "offset": 0,
+     "name": "Output State",
+     "kind": "bool",
+     "bits": 1,
+     "gradient": 0.0,
+     "unit": "",
+     "values": [
+      {
+       "value": "false",
+       "name": "OFF"
+      },
+      {
+       "value": "true",
+       "name": "ON"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "variables": [
+  {
+   "index": 193,
+   "var_id": "V_Teach_Status",
+   "name": "Teaching Status",
+   "access": "ro",
+   "group": "Monitoring / device",
+   "items": [
+    {
+     "index": 193,
+     "sub": 0,
+     "var_id": "V_Teach_Status",
+     "var_name": "Teaching Status",
+     "name": "Teaching Status",
+     "label": "Teaching Status",
+     "desc": "",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "OK"
+      },
+      {
+       "value": "1",
+       "name": "Out of Range"
+      },
+      {
+       "value": "2",
+       "name": "Cannot be calclulated"
+      }
+     ],
+     "default": null,
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Monitoring / device",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 67,
+   "var_id": "V_Alarm_High",
+   "name": "Upper Limit",
+   "access": "rw",
+   "group": "Alarm settings",
+   "items": [
+    {
+     "index": 67,
+     "sub": 0,
+     "var_id": "V_Alarm_High",
+     "var_name": "Upper Limit",
+     "name": "Upper Limit",
+     "label": "Alarm Upper Limit",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 0,
+      "max": 7520
+     },
+     "values": [],
+     "default": "4000",
+     "gradient": 0.1,
+     "unit": "°C",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Alarm settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 68,
+   "var_id": "V_Alarm_Low",
+   "name": "Lower Limit",
+   "access": "rw",
+   "group": "Alarm settings",
+   "items": [
+    {
+     "index": 68,
+     "sub": 0,
+     "var_id": "V_Alarm_Low",
+     "var_name": "Lower Limit",
+     "name": "Lower Limit",
+     "label": "Alarm Lower Limit",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 0,
+      "max": 7520
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 0.1,
+     "unit": "°C",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Alarm settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 64,
+   "var_id": "V_Emissivity",
+   "name": "Emissivity",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 64,
+     "sub": 0,
+     "var_id": "V_Emissivity",
+     "var_name": "Emissivity",
+     "name": "Emissivity",
+     "label": "Emissivity",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 100,
+      "max": 1200
+     },
+     "values": [],
+     "default": "950",
+     "gradient": 0.001,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 65,
+   "var_id": "V_Response_Time",
+   "name": "Response Time",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 65,
+     "sub": 0,
+     "var_id": "V_Response_Time",
+     "var_name": "Response Time",
+     "name": "Response Time",
+     "label": "Response Time",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": {
+      "min": 1,
+      "max": 100
+     },
+     "values": [],
+     "default": "10",
+     "gradient": 1,
+     "unit": "s",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 66,
+   "var_id": "V_Auto_Emissivity",
+   "name": "Emissivity Teaching(Input Target Temp.)",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 66,
+     "sub": 0,
+     "var_id": "V_Auto_Emissivity",
+     "var_name": "Emissivity Teaching(Input Target Temp.)",
+     "name": "Emissivity Teaching(Input Target Temp.)",
+     "label": "Emissivity Teaching (Target Temp.)",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 0,
+      "max": 7520
+     },
+     "values": [],
+     "default": "1000",
+     "gradient": 0.1,
+     "unit": "°C",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 128,
+   "var_id": "V_Timer_Selection",
+   "name": "Timer Function",
+   "access": "rw",
+   "group": "Timer settings",
+   "items": [
+    {
+     "index": 128,
+     "sub": 0,
+     "var_id": "V_Timer_Selection",
+     "var_name": "Timer Function",
+     "name": "Timer Function",
+     "label": "Timer Function",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Off"
+      },
+      {
+       "value": "1",
+       "name": "On+Off Delay"
+      },
+      {
+       "value": "2",
+       "name": "One-Shot"
+      }
+     ],
+     "default": "0",
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Timer settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 129,
+   "var_id": "V_One_Shot_Timer",
+   "name": "One Shot Timer (s)",
+   "access": "rw",
+   "group": "Timer settings",
+   "items": [
+    {
+     "index": 129,
+     "sub": 0,
+     "var_id": "V_One_Shot_Timer",
+     "var_name": "One Shot Timer (s)",
+     "name": "One Shot Timer (s)",
+     "label": "One Shot Timer",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": {
+      "min": 1,
+      "max": 100
+     },
+     "values": [],
+     "default": "10",
+     "gradient": 1,
+     "unit": "s",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Timer settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 130,
+   "var_id": "V_On_Delay_Timer",
+   "name": "On Delay Timer (s)",
+   "access": "rw",
+   "group": "Timer settings",
+   "items": [
+    {
+     "index": 130,
+     "sub": 0,
+     "var_id": "V_On_Delay_Timer",
+     "var_name": "On Delay Timer (s)",
+     "name": "On Delay Timer (s)",
+     "label": "On Delay Timer",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "values": [],
+     "default": "10",
+     "gradient": 1,
+     "unit": "s",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Timer settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 131,
+   "var_id": "V_Off_Delay_Timer",
+   "name": "Off Delay Timer (s)",
+   "access": "rw",
+   "group": "Timer settings",
+   "items": [
+    {
+     "index": 131,
+     "sub": 0,
+     "var_id": "V_Off_Delay_Timer",
+     "var_name": "Off Delay Timer (s)",
+     "name": "Off Delay Timer (s)",
+     "label": "Off Delay Timer",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": {
+      "min": 0,
+      "max": 100
+     },
+     "values": [],
+     "default": "10",
+     "gradient": 1,
+     "unit": "s",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Timer settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 132,
+   "var_id": "V_Alarm_Selection",
+   "name": "Alarm Selection",
+   "access": "rw",
+   "group": "Alarm settings",
+   "items": [
+    {
+     "index": 132,
+     "sub": 0,
+     "var_id": "V_Alarm_Selection",
+     "var_name": "Alarm Selection",
+     "name": "Alarm Selection",
+     "label": "Alarm Selection",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "None"
+      },
+      {
+       "value": "1",
+       "name": "Upper Limit Only"
+      },
+      {
+       "value": "2",
+       "name": "Lower Limit Only"
+      },
+      {
+       "value": "3",
+       "name": "Upper+Lower Limit"
+      }
+     ],
+     "default": "3",
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Alarm settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 133,
+   "var_id": "V_Alarm_Hysteresis",
+   "name": "Alarm Hysteresis",
+   "access": "rw",
+   "group": "Alarm settings",
+   "items": [
+    {
+     "index": 133,
+     "sub": 0,
+     "var_id": "V_Alarm_Hysteresis",
+     "var_name": "Alarm Hysteresis",
+     "name": "Alarm Hysteresis",
+     "label": "Alarm Hysteresis",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": {
+      "min": 0,
+      "max": 180
+     },
+     "values": [],
+     "default": "20",
+     "gradient": 0.1,
+     "unit": "°C",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Alarm settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 160,
+   "var_id": "V_Expected_Days_for_Maintain",
+   "name": "Predicted Maintain Days",
+   "access": "ro",
+   "group": "Maintenance",
+   "items": [
+    {
+     "index": 160,
+     "sub": 0,
+     "var_id": "V_Expected_Days_for_Maintain",
+     "var_name": "Predicted Maintain Days",
+     "name": "Predicted Maintain Days",
+     "label": "Predicted Maintenance Days",
+     "desc": "",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 0,
+      "max": 3653
+     },
+     "values": [],
+     "default": "3653",
+     "gradient": 1,
+     "unit": "d",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Maintenance",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 161,
+   "var_id": "V_Maintain_Event_Hours",
+   "name": "Maintenance Event Hours",
+   "access": "rw",
+   "group": "Maintenance",
+   "items": [
+    {
+     "index": 161,
+     "sub": 0,
+     "var_id": "V_Maintain_Event_Hours",
+     "var_name": "Maintenance Event Hours",
+     "name": "Maintenance Event Hours",
+     "label": "Maintenance Event Hours",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 32,
+     "range": {
+      "min": 0,
+      "max": 88000
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 1,
+     "unit": "h",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Maintenance",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 162,
+   "var_id": "V_Operation_Hours",
+   "name": "Operating Time",
+   "access": "ro",
+   "group": "Maintenance",
+   "items": [
+    {
+     "index": 162,
+     "sub": 0,
+     "var_id": "V_Operation_Hours",
+     "var_name": "Operating Time",
+     "name": "Operating Time",
+     "label": "Operating Time",
+     "desc": "",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 32,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 1,
+     "unit": "h",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Maintenance",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 192,
+   "var_id": "V_Process_Data_Selection",
+   "name": "Process Data Selection",
+   "access": "rw",
+   "group": "Process data settings",
+   "items": [
+    {
+     "index": 192,
+     "sub": 0,
+     "var_id": "V_Process_Data_Selection",
+     "var_name": "Process Data Selection",
+     "name": "Process Data Selection",
+     "label": "Process Data Selection",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Peak Hold(C)"
+      },
+      {
+       "value": "1",
+       "name": "Valley Hold(C)"
+      },
+      {
+       "value": "2",
+       "name": "Ambient Temperature(C)"
+      },
+      {
+       "value": "3",
+       "name": "Peak Hold(F)"
+      },
+      {
+       "value": "4",
+       "name": "Valley Hold(F)"
+      },
+      {
+       "value": "5",
+       "name": "Ambient Temperature(F)"
+      }
+     ],
+     "default": "0",
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Process data settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "var_id": "V_Sys_SystemCommand",
+   "name": "System Command",
+   "access": "wo",
+   "group": "Device commands",
+   "items": [
+    {
+     "index": 2,
+     "sub": 0,
+     "var_id": "V_Sys_SystemCommand",
+     "var_name": "System Command",
+     "name": "System Command",
+     "label": "System Command",
+     "desc": "IO-Link standard system command (write-only).",
+     "access": "wo",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "130",
+       "name": "Restore factory setting"
+      },
+      {
+       "value": "160",
+       "name": "Hold Reset"
+      },
+      {
+       "value": "128",
+       "name": "Device reset"
+      }
+     ],
+     "default": null,
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Device commands",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "var_id": "V_DeviceAccessLocks",
+   "name": "Device Access Locks",
+   "access": "rw",
+   "group": "Device commands",
+   "items": [
+    {
+     "index": 12,
+     "sub": 0,
+     "var_id": "V_DeviceAccessLocks",
+     "var_name": "Device Access Locks",
+     "name": "Device Access Locks",
+     "label": "Device Access Locks",
+     "desc": "IO-Link standard Device Access Locks (bit 0: parameters locked, bit 1: data storage locked).",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "None (unlocked)"
+      },
+      {
+       "value": "1",
+       "name": "Parameters locked"
+      },
+      {
+       "value": "2",
+       "name": "Data storage locked"
+      },
+      {
+       "value": "3",
+       "name": "Parameters + data storage locked"
+      }
+     ],
+     "default": null,
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Device commands",
+     "poll": true
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "index": 193,
+   "sub": 0,
+   "var_id": "V_Teach_Status",
+   "var_name": "Teaching Status",
+   "name": "Teaching Status",
+   "label": "Teaching Status",
+   "desc": "",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "OK"
+    },
+    {
+     "value": "1",
+     "name": "Out of Range"
+    },
+    {
+     "value": "2",
+     "name": "Cannot be calclulated"
+    }
+   ],
+   "default": null,
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 67,
+   "sub": 0,
+   "var_id": "V_Alarm_High",
+   "var_name": "Upper Limit",
+   "name": "Upper Limit",
+   "label": "Alarm Upper Limit",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 0,
+    "max": 7520
+   },
+   "values": [],
+   "default": "4000",
+   "gradient": 0.1,
+   "unit": "°C",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Alarm settings",
+   "poll": true
+  },
+  {
+   "index": 68,
+   "sub": 0,
+   "var_id": "V_Alarm_Low",
+   "var_name": "Lower Limit",
+   "name": "Lower Limit",
+   "label": "Alarm Lower Limit",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 0,
+    "max": 7520
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 0.1,
+   "unit": "°C",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Alarm settings",
+   "poll": true
+  },
+  {
+   "index": 64,
+   "sub": 0,
+   "var_id": "V_Emissivity",
+   "var_name": "Emissivity",
+   "name": "Emissivity",
+   "label": "Emissivity",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 100,
+    "max": 1200
+   },
+   "values": [],
+   "default": "950",
+   "gradient": 0.001,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 65,
+   "sub": 0,
+   "var_id": "V_Response_Time",
+   "var_name": "Response Time",
+   "name": "Response Time",
+   "label": "Response Time",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": {
+    "min": 1,
+    "max": 100
+   },
+   "values": [],
+   "default": "10",
+   "gradient": 1,
+   "unit": "s",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 66,
+   "sub": 0,
+   "var_id": "V_Auto_Emissivity",
+   "var_name": "Emissivity Teaching(Input Target Temp.)",
+   "name": "Emissivity Teaching(Input Target Temp.)",
+   "label": "Emissivity Teaching (Target Temp.)",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 0,
+    "max": 7520
+   },
+   "values": [],
+   "default": "1000",
+   "gradient": 0.1,
+   "unit": "°C",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 128,
+   "sub": 0,
+   "var_id": "V_Timer_Selection",
+   "var_name": "Timer Function",
+   "name": "Timer Function",
+   "label": "Timer Function",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Off"
+    },
+    {
+     "value": "1",
+     "name": "On+Off Delay"
+    },
+    {
+     "value": "2",
+     "name": "One-Shot"
+    }
+   ],
+   "default": "0",
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Timer settings",
+   "poll": true
+  },
+  {
+   "index": 129,
+   "sub": 0,
+   "var_id": "V_One_Shot_Timer",
+   "var_name": "One Shot Timer (s)",
+   "name": "One Shot Timer (s)",
+   "label": "One Shot Timer",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": {
+    "min": 1,
+    "max": 100
+   },
+   "values": [],
+   "default": "10",
+   "gradient": 1,
+   "unit": "s",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Timer settings",
+   "poll": true
+  },
+  {
+   "index": 130,
+   "sub": 0,
+   "var_id": "V_On_Delay_Timer",
+   "var_name": "On Delay Timer (s)",
+   "name": "On Delay Timer (s)",
+   "label": "On Delay Timer",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": {
+    "min": 0,
+    "max": 100
+   },
+   "values": [],
+   "default": "10",
+   "gradient": 1,
+   "unit": "s",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Timer settings",
+   "poll": true
+  },
+  {
+   "index": 131,
+   "sub": 0,
+   "var_id": "V_Off_Delay_Timer",
+   "var_name": "Off Delay Timer (s)",
+   "name": "Off Delay Timer (s)",
+   "label": "Off Delay Timer",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": {
+    "min": 0,
+    "max": 100
+   },
+   "values": [],
+   "default": "10",
+   "gradient": 1,
+   "unit": "s",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Timer settings",
+   "poll": true
+  },
+  {
+   "index": 132,
+   "sub": 0,
+   "var_id": "V_Alarm_Selection",
+   "var_name": "Alarm Selection",
+   "name": "Alarm Selection",
+   "label": "Alarm Selection",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "None"
+    },
+    {
+     "value": "1",
+     "name": "Upper Limit Only"
+    },
+    {
+     "value": "2",
+     "name": "Lower Limit Only"
+    },
+    {
+     "value": "3",
+     "name": "Upper+Lower Limit"
+    }
+   ],
+   "default": "3",
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Alarm settings",
+   "poll": true
+  },
+  {
+   "index": 133,
+   "sub": 0,
+   "var_id": "V_Alarm_Hysteresis",
+   "var_name": "Alarm Hysteresis",
+   "name": "Alarm Hysteresis",
+   "label": "Alarm Hysteresis",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": {
+    "min": 0,
+    "max": 180
+   },
+   "values": [],
+   "default": "20",
+   "gradient": 0.1,
+   "unit": "°C",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Alarm settings",
+   "poll": true
+  },
+  {
+   "index": 160,
+   "sub": 0,
+   "var_id": "V_Expected_Days_for_Maintain",
+   "var_name": "Predicted Maintain Days",
+   "name": "Predicted Maintain Days",
+   "label": "Predicted Maintenance Days",
+   "desc": "",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 0,
+    "max": 3653
+   },
+   "values": [],
+   "default": "3653",
+   "gradient": 1,
+   "unit": "d",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Maintenance",
+   "poll": true
+  },
+  {
+   "index": 161,
+   "sub": 0,
+   "var_id": "V_Maintain_Event_Hours",
+   "var_name": "Maintenance Event Hours",
+   "name": "Maintenance Event Hours",
+   "label": "Maintenance Event Hours",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 32,
+   "range": {
+    "min": 0,
+    "max": 88000
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 1,
+   "unit": "h",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Maintenance",
+   "poll": true
+  },
+  {
+   "index": 162,
+   "sub": 0,
+   "var_id": "V_Operation_Hours",
+   "var_name": "Operating Time",
+   "name": "Operating Time",
+   "label": "Operating Time",
+   "desc": "",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 32,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 1,
+   "unit": "h",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Maintenance",
+   "poll": true
+  },
+  {
+   "index": 192,
+   "sub": 0,
+   "var_id": "V_Process_Data_Selection",
+   "var_name": "Process Data Selection",
+   "name": "Process Data Selection",
+   "label": "Process Data Selection",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Peak Hold(C)"
+    },
+    {
+     "value": "1",
+     "name": "Valley Hold(C)"
+    },
+    {
+     "value": "2",
+     "name": "Ambient Temperature(C)"
+    },
+    {
+     "value": "3",
+     "name": "Peak Hold(F)"
+    },
+    {
+     "value": "4",
+     "name": "Valley Hold(F)"
+    },
+    {
+     "value": "5",
+     "name": "Ambient Temperature(F)"
+    }
+   ],
+   "default": "0",
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Process data settings",
+   "poll": true
+  },
+  {
+   "index": 2,
+   "sub": 0,
+   "var_id": "V_Sys_SystemCommand",
+   "var_name": "System Command",
+   "name": "System Command",
+   "label": "System Command",
+   "desc": "IO-Link standard system command (write-only).",
+   "access": "wo",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "130",
+     "name": "Restore factory setting"
+    },
+    {
+     "value": "160",
+     "name": "Hold Reset"
+    },
+    {
+     "value": "128",
+     "name": "Device reset"
+    }
+   ],
+   "default": null,
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Device commands",
+   "poll": true
+  },
+  {
+   "index": 12,
+   "sub": 0,
+   "var_id": "V_DeviceAccessLocks",
+   "var_name": "Device Access Locks",
+   "name": "Device Access Locks",
+   "label": "Device Access Locks",
+   "desc": "IO-Link standard Device Access Locks (bit 0: parameters locked, bit 1: data storage locked).",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "None (unlocked)"
+    },
+    {
+     "value": "1",
+     "name": "Parameters locked"
+    },
+    {
+     "value": "2",
+     "name": "Data storage locked"
+    },
+    {
+     "value": "3",
+     "name": "Parameters + data storage locked"
+    }
+   ],
+   "default": null,
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Device commands",
+   "poll": true
+  }
+ ]
+}

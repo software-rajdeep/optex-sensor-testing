@@ -1,0 +1,7298 @@
+{
+ "device": {
+  "vendor": "OPTEX FA",
+  "vendor_id": 1076,
+  "product": "CD2S-50",
+  "product_id": 77832,
+  "description": "FASTUS CD2S Series Optical/Laser Displacement Sensor, 50 mm centre, IO-Link",
+  "iodd_version": "V1.1",
+  "iodd_release": "2026-07-06",
+  "manual": "CD2S-50.pdf"
+ },
+ "channel": null,
+ "process_input": {
+  "bitLength": 48,
+  "fields": []
+ },
+ "variables": [
+  {
+   "index": 25,
+   "var_id": "V_CP_FunctionTag",
+   "name": "Function Tag",
+   "access": "rw",
+   "group": "Identification tags",
+   "items": [
+    {
+     "index": 25,
+     "sub": 0,
+     "var_id": "V_CP_FunctionTag",
+     "var_name": "Function Tag",
+     "name": "Function Tag",
+     "label": "Function Tag",
+     "desc": "Possibility to mark a device with function-specific information.",
+     "access": "rw",
+     "kind": "string",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": "***",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 32,
+     "count": null,
+     "element": null,
+     "group": "Identification tags",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "var_id": "V_CP_LocationTag",
+   "name": "Location Tag",
+   "access": "rw",
+   "group": "Identification tags",
+   "items": [
+    {
+     "index": 26,
+     "sub": 0,
+     "var_id": "V_CP_LocationTag",
+     "var_name": "Location Tag",
+     "name": "Location Tag",
+     "label": "Location Tag",
+     "desc": "Possibility to mark a device with location-specific information.",
+     "access": "rw",
+     "kind": "string",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": "***",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 32,
+     "count": null,
+     "element": null,
+     "group": "Identification tags",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 58,
+   "var_id": "V_SSP_TI_TeachSelect",
+   "name": "Teach Select",
+   "access": "rw",
+   "group": "Teach",
+   "items": [
+    {
+     "index": 58,
+     "sub": 0,
+     "var_id": "V_SSP_TI_TeachSelect",
+     "var_name": "Teach Select",
+     "name": "Teach Select",
+     "label": "Teach Select",
+     "desc": "Selects the switching signal channel for which a teach procedure will be applied.",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Default Channel"
+      },
+      {
+       "value": "1",
+       "name": "SSC.1"
+      },
+      {
+       "value": "2",
+       "name": "SSC.2"
+      },
+      {
+       "value": "192",
+       "name": "MDC1 AO"
+      }
+     ],
+     "default": "1",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Teach",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 59,
+   "var_id": "V_SSP_TI_TeachResult",
+   "name": "Teach Result",
+   "access": "ro",
+   "group": "Teach",
+   "items": [
+    {
+     "index": 59,
+     "sub": 1,
+     "var_id": "V_SSP_TI_TeachResult",
+     "var_name": "Teach Result",
+     "name": "State",
+     "label": "Teach Result — State",
+     "desc": "Indicates the current state of the teach procedure.",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 4,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Idle"
+      },
+      {
+       "value": "1",
+       "name": "SP1 success"
+      },
+      {
+       "value": "2",
+       "name": "SP2 success"
+      },
+      {
+       "value": "3",
+       "name": "SP1, SP2 success"
+      },
+      {
+       "value": "4",
+       "name": "Wait for command"
+      },
+      {
+       "value": "5",
+       "name": "Busy"
+      },
+      {
+       "value": "7",
+       "name": "Error"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Teach",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 0,
+     "field_bits": 4,
+     "record_bit_length": 8
+    },
+    {
+     "index": 59,
+     "sub": 2,
+     "var_id": "V_SSP_TI_TeachResult",
+     "var_name": "Teach Result",
+     "name": "Flag SP1 TP1",
+     "label": "Teach Result — Flag SP1 TP1",
+     "desc": "Indicates the current teach result for the teach point.",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "false",
+       "name": "Initial or not ok"
+      },
+      {
+       "value": "true",
+       "name": "Ok"
+      }
+     ],
+     "default": "false",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Teach",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 4,
+     "field_bits": 1,
+     "record_bit_length": 8
+    },
+    {
+     "index": 59,
+     "sub": 3,
+     "var_id": "V_SSP_TI_TeachResult",
+     "var_name": "Teach Result",
+     "name": "Flag SP1 TP2",
+     "label": "Teach Result — Flag SP1 TP2",
+     "desc": "Indicates the current teach result for the teach point.",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "false",
+       "name": "Initial or not ok"
+      },
+      {
+       "value": "true",
+       "name": "Ok"
+      }
+     ],
+     "default": "false",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Teach",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 5,
+     "field_bits": 1,
+     "record_bit_length": 8
+    },
+    {
+     "index": 59,
+     "sub": 4,
+     "var_id": "V_SSP_TI_TeachResult",
+     "var_name": "Teach Result",
+     "name": "Flag SP2 TP1",
+     "label": "Teach Result — Flag SP2 TP1",
+     "desc": "Indicates the current teach result for the teach point.",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "false",
+       "name": "Initial or not ok"
+      },
+      {
+       "value": "true",
+       "name": "Ok"
+      }
+     ],
+     "default": "false",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Teach",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 6,
+     "field_bits": 1,
+     "record_bit_length": 8
+    },
+    {
+     "index": 59,
+     "sub": 5,
+     "var_id": "V_SSP_TI_TeachResult",
+     "var_name": "Teach Result",
+     "name": "Flag SP2 TP2",
+     "label": "Teach Result — Flag SP2 TP2",
+     "desc": "Indicates the current teach result for the teach point.",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "false",
+       "name": "Initial or not ok"
+      },
+      {
+       "value": "true",
+       "name": "Ok"
+      }
+     ],
+     "default": "false",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Teach",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 7,
+     "field_bits": 1,
+     "record_bit_length": 8
+    }
+   ]
+  },
+  {
+   "index": 60,
+   "var_id": "V_SSP_SSC01_Param",
+   "name": "SSC.1 Param",
+   "access": "rw",
+   "group": "Output 1 — SSC.1",
+   "items": [
+    {
+     "index": 60,
+     "sub": 1,
+     "var_id": "V_SSP_SSC01_Param",
+     "var_name": "SSC.1 Param",
+     "name": "SP1",
+     "label": "SSC.1 Setpoint 1 (SP1)",
+     "desc": "Defines the setpoint 1 value for the switching signal channel.",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -524287,
+      "max": 524287
+     },
+     "values": [],
+     "default": "-15000",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "Dec",
+     "fixedLength": null,
+     "group": "Output 1 — SSC.1",
+     "poll": true
+    },
+    {
+     "index": 60,
+     "sub": 2,
+     "var_id": "V_SSP_SSC01_Param",
+     "var_name": "SSC.1 Param",
+     "name": "SP2",
+     "label": "SSC.1 Setpoint 2 (SP2)",
+     "desc": "Defines the setpoint 2 value for the switching signal channel.",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -524287,
+      "max": 524287
+     },
+     "values": [],
+     "default": "15000",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "Dec",
+     "fixedLength": null,
+     "group": "Output 1 — SSC.1",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 62,
+   "var_id": "V_SSP_SSC02_Param",
+   "name": "SSC.2 Param",
+   "access": "rw",
+   "group": "Output 2 — SSC.2",
+   "items": [
+    {
+     "index": 62,
+     "sub": 1,
+     "var_id": "V_SSP_SSC02_Param",
+     "var_name": "SSC.2 Param",
+     "name": "SP1",
+     "label": "SSC.2 Setpoint 1 (SP1)",
+     "desc": "Defines the setpoint 1 value for the switching signal channel.",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -524287,
+      "max": 524287
+     },
+     "values": [],
+     "default": "-15000",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "Dec",
+     "fixedLength": null,
+     "group": "Output 2 — SSC.2",
+     "poll": true
+    },
+    {
+     "index": 62,
+     "sub": 2,
+     "var_id": "V_SSP_SSC02_Param",
+     "var_name": "SSC.2 Param",
+     "name": "SP2",
+     "label": "SSC.2 Setpoint 2 (SP2)",
+     "desc": "Defines the setpoint 2 value for the switching signal channel.",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -524287,
+      "max": 524287
+     },
+     "values": [],
+     "default": "15000",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "Dec",
+     "fixedLength": null,
+     "group": "Output 2 — SSC.2",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 61,
+   "var_id": "V_SSP_SSC01_Config",
+   "name": "SSC.1 Config",
+   "access": "rw",
+   "group": "Output 1 — SSC.1",
+   "items": [
+    {
+     "index": 61,
+     "sub": 1,
+     "var_id": "V_SSP_SSC01_Config",
+     "var_name": "SSC.1 Config",
+     "name": "Logic",
+     "label": "SSC.1 Logic (High / Low active)",
+     "desc": "Defines the logical representation of the switching signal SSC in the process data.",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "High active"
+      },
+      {
+       "value": "1",
+       "name": "Low active"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Output 1 — SSC.1",
+     "poll": true
+    },
+    {
+     "index": 61,
+     "sub": 2,
+     "var_id": "V_SSP_SSC01_Config",
+     "var_name": "SSC.1 Config",
+     "name": "Mode",
+     "label": "SSC.1 Mode",
+     "desc": "Defines the evaluation mode for the switching signal SSC.",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Deactivated"
+      },
+      {
+       "value": "1",
+       "name": "Single point"
+      },
+      {
+       "value": "2",
+       "name": "Window"
+      },
+      {
+       "value": "3",
+       "name": "Two point"
+      },
+      {
+       "value": "128",
+       "name": "FGS"
+      },
+      {
+       "value": "131",
+       "name": "Signal level warning"
+      }
+     ],
+     "default": "1",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Output 1 — SSC.1",
+     "poll": true
+    },
+    {
+     "index": 61,
+     "sub": 3,
+     "var_id": "V_SSP_SSC01_Config",
+     "var_name": "SSC.1 Config",
+     "name": "Hysteresis",
+     "label": "SSC.1 Hysteresis",
+     "desc": "Defines the hysteresis at the switchpoint. A higher hysteresis may help to increase stability in critical applications.",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": 1,
+      "max": 524287
+     },
+     "values": [
+      {
+       "value": "0",
+       "name": "None"
+      }
+     ],
+     "default": "150",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Output 1 — SSC.1",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 63,
+   "var_id": "V_SSP_SSC02_Config",
+   "name": "SSC.2 Config",
+   "access": "rw",
+   "group": "Output 2 — SSC.2",
+   "items": [
+    {
+     "index": 63,
+     "sub": 1,
+     "var_id": "V_SSP_SSC02_Config",
+     "var_name": "SSC.2 Config",
+     "name": "Logic",
+     "label": "SSC.2 Logic (High / Low active)",
+     "desc": "Defines the logical representation of the switching signal SSC in the process data.",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "High active"
+      },
+      {
+       "value": "1",
+       "name": "Low active"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Output 2 — SSC.2",
+     "poll": true
+    },
+    {
+     "index": 63,
+     "sub": 2,
+     "var_id": "V_SSP_SSC02_Config",
+     "var_name": "SSC.2 Config",
+     "name": "Mode",
+     "label": "SSC.2 Mode",
+     "desc": "Defines the evaluation mode for the switching signal SSC.",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Deactivated"
+      },
+      {
+       "value": "1",
+       "name": "Single point"
+      },
+      {
+       "value": "2",
+       "name": "Window"
+      },
+      {
+       "value": "3",
+       "name": "Two point"
+      },
+      {
+       "value": "128",
+       "name": "FGS"
+      },
+      {
+       "value": "131",
+       "name": "Signal level warning"
+      }
+     ],
+     "default": "1",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Output 2 — SSC.2",
+     "poll": true
+    },
+    {
+     "index": 63,
+     "sub": 3,
+     "var_id": "V_SSP_SSC02_Config",
+     "var_name": "SSC.2 Config",
+     "name": "Hysteresis",
+     "label": "SSC.2 Hysteresis",
+     "desc": "Defines the hysteresis at the switchpoint. A higher hysteresis may help to increase stability in critical applications.",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": 1,
+      "max": 524287
+     },
+     "values": [
+      {
+       "value": "0",
+       "name": "None"
+      }
+     ],
+     "default": "150",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Output 2 — SSC.2",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 122,
+   "var_id": "V_MfFunction",
+   "name": "Pin 5 configuration",
+   "access": "rw",
+   "group": "Input / Pin 5",
+   "items": [
+    {
+     "index": 122,
+     "sub": 0,
+     "var_id": "V_MfFunction",
+     "var_name": "Pin 5 configuration",
+     "name": "Pin 5 configuration",
+     "label": "Pin 5 configuration",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Deactivated"
+      },
+      {
+       "value": "16",
+       "name": "Sender off"
+      },
+      {
+       "value": "17",
+       "name": "Teach-in"
+      },
+      {
+       "value": "80",
+       "name": "Measured value"
+      },
+      {
+       "value": "81",
+       "name": "Peak value"
+      },
+      {
+       "value": "82",
+       "name": "Lowest value"
+      },
+      {
+       "value": "85",
+       "name": "Zero point teach-in"
+      },
+      {
+       "value": "86",
+       "name": "Analog teach-in"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Input / Pin 5",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 175,
+   "var_id": "V_Level",
+   "name": "Signal level",
+   "access": "ro",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 175,
+     "sub": 0,
+     "var_id": "V_Level",
+     "var_name": "Signal level",
+     "name": "Signal level",
+     "label": "Signal level",
+     "desc": "Read current signal level (intensity value)",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 0,
+      "max": 4095
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 226,
+   "var_id": "V_SystemState",
+   "name": "System state",
+   "access": "ro",
+   "group": "Input / Pin 5",
+   "items": [
+    {
+     "index": 226,
+     "sub": 1,
+     "var_id": "V_SystemState",
+     "var_name": "System state",
+     "name": "Input signal state Pin 5",
+     "label": "System state — Input signal state Pin 5",
+     "desc": "Communication and sensor application status",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "true",
+       "name": "External input HIGH"
+      },
+      {
+       "value": "false",
+       "name": "External input LOW"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Input / Pin 5",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 7,
+     "field_bits": 1,
+     "record_bit_length": 16
+    }
+   ]
+  },
+  {
+   "index": 227,
+   "var_id": "V_Notificationhandling",
+   "name": "Notification handling",
+   "access": "rw",
+   "group": "Input / Pin 5",
+   "items": [
+    {
+     "index": 227,
+     "sub": 0,
+     "var_id": "V_Notificationhandling",
+     "var_name": "Notification handling",
+     "name": "Notification handling",
+     "label": "Notification handling",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "All enabled"
+      },
+      {
+       "value": "1",
+       "name": "All disabled"
+      },
+      {
+       "value": "2",
+       "name": "Events enabled, PD invalid flag disabled"
+      },
+      {
+       "value": "3",
+       "name": "Events disabled, PD invalid flag enabled"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Input / Pin 5",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 229,
+   "var_id": "V_Distance_to_object",
+   "name": "Distance to object",
+   "access": "ro",
+   "group": "Monitoring / device",
+   "items": [
+    {
+     "index": 229,
+     "sub": 1,
+     "var_id": "V_Distance_to_object",
+     "var_name": "Distance to object",
+     "name": "Distance",
+     "label": "Distance to Object — Distance",
+     "desc": "Read current distance to object / distance to background",
+     "access": "ro",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -524287,
+      "max": 524287
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 229,
+     "sub": 2,
+     "var_id": "V_Distance_to_object",
+     "var_name": "Distance to object",
+     "name": "Distance qualifier",
+     "label": "Distance to Object — Qualifier",
+     "desc": "Read current distance to object / distance to background",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Distance in range"
+      },
+      {
+       "value": "1",
+       "name": "Distance over-run"
+      },
+      {
+       "value": "2",
+       "name": "Distance under-run"
+      },
+      {
+       "value": "3",
+       "name": "No distance information"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Monitoring / device",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 234,
+   "var_id": "V_Display_settings",
+   "name": "Display settings",
+   "access": "rw",
+   "group": "Display settings",
+   "items": [
+    {
+     "index": 234,
+     "sub": 1,
+     "var_id": "V_Display_settings",
+     "var_name": "Display settings",
+     "name": "Display brightness",
+     "label": "Display Brightness",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "10",
+       "name": "10%"
+      },
+      {
+       "value": "20",
+       "name": "20%"
+      },
+      {
+       "value": "30",
+       "name": "30%"
+      },
+      {
+       "value": "40",
+       "name": "40%"
+      },
+      {
+       "value": "50",
+       "name": "50%"
+      },
+      {
+       "value": "60",
+       "name": "60%"
+      },
+      {
+       "value": "70",
+       "name": "70%"
+      },
+      {
+       "value": "80",
+       "name": "80%"
+      },
+      {
+       "value": "90",
+       "name": "90%"
+      },
+      {
+       "value": "100",
+       "name": "100%"
+      }
+     ],
+     "default": "30",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Display settings",
+     "poll": true
+    },
+    {
+     "index": 234,
+     "sub": 2,
+     "var_id": "V_Display_settings",
+     "var_name": "Display settings",
+     "name": "Eco mode",
+     "label": "Eco Mode / Display Off Time",
+     "desc": "By enabling the eco mode, display is deactivated 20 seconds after last key was pushed.",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Deactivated"
+      },
+      {
+       "value": "10",
+       "name": "10 s"
+      },
+      {
+       "value": "20",
+       "name": "20 s"
+      },
+      {
+       "value": "60",
+       "name": "60 s"
+      },
+      {
+       "value": "300",
+       "name": "300 s"
+      },
+      {
+       "value": "1200",
+       "name": "1200 s"
+      },
+      {
+       "value": "3600",
+       "name": "3600 s"
+      }
+     ],
+     "default": "300",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Display settings",
+     "poll": true
+    },
+    {
+     "index": 234,
+     "sub": 3,
+     "var_id": "V_Display_settings",
+     "var_name": "Display settings",
+     "name": "Turn display",
+     "label": "Turn Display (0° / 180°)",
+     "desc": "This function turns the display figures by 180°.",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "0°"
+      },
+      {
+       "value": "1",
+       "name": "180°"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Display settings",
+     "poll": true
+    },
+    {
+     "index": 234,
+     "sub": 4,
+     "var_id": "V_Display_settings",
+     "var_name": "Display settings",
+     "name": "Display language",
+     "label": "Display Language",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "English"
+      },
+      {
+       "value": "1",
+       "name": "German"
+      },
+      {
+       "value": "2",
+       "name": "Spanish"
+      },
+      {
+       "value": "3",
+       "name": "Japanese"
+      },
+      {
+       "value": "4",
+       "name": "Simplified Chinese"
+      },
+      {
+       "value": "5",
+       "name": "Traditional Chinese"
+      },
+      {
+       "value": "6",
+       "name": "Korean"
+      }
+     ],
+     "default": "3",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Display settings",
+     "poll": true
+    },
+    {
+     "index": 234,
+     "sub": 5,
+     "var_id": "V_Display_settings",
+     "var_name": "Display settings",
+     "name": "Decimal digits",
+     "label": "Decimal Digits",
+     "desc": "Display format of decimal places",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "1"
+      },
+      {
+       "value": "1",
+       "name": "0.1"
+      },
+      {
+       "value": "2",
+       "name": "0.01"
+      },
+      {
+       "value": "3",
+       "name": "0.001"
+      }
+     ],
+     "default": "2",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Display settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 630,
+   "var_id": "V_MDC1_AO_Param",
+   "name": "MDC1 AO Param",
+   "access": "rw",
+   "group": "Analog output",
+   "items": [
+    {
+     "index": 630,
+     "sub": 1,
+     "var_id": "V_MDC1_AO_Param",
+     "var_name": "MDC1 AO Param",
+     "name": "MVlow",
+     "label": "Analog Output MVlow",
+     "desc": "Measurement value for low analog output.",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -524287,
+      "max": 524287
+     },
+     "values": [],
+     "default": "-15000",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Analog output",
+     "poll": true
+    },
+    {
+     "index": 630,
+     "sub": 2,
+     "var_id": "V_MDC1_AO_Param",
+     "var_name": "MDC1 AO Param",
+     "name": "MVhigh",
+     "label": "Analog Output MVhigh",
+     "desc": "Measurement value for high analog output.",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -524287,
+      "max": 524287
+     },
+     "values": [],
+     "default": "15000",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Analog output",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 635,
+   "var_id": "V_Pin2_AO_Value",
+   "name": "Pin 2 Analog Value",
+   "access": "ro",
+   "group": "Analog output",
+   "items": [
+    {
+     "index": 635,
+     "sub": 0,
+     "var_id": "V_Pin2_AO_Value",
+     "var_name": "Pin 2 Analog Value",
+     "name": "Pin 2 Analog Value",
+     "label": "Pin 2 Analog Value",
+     "desc": "Monitor of analog output value on Pin 2.",
+     "access": "ro",
+     "kind": "float",
+     "bits": 32,
+     "range": null,
+     "values": [],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Analog output",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 1085,
+   "var_id": "V_SSC1_Timer_mode",
+   "name": "SSC.1 Timer mode",
+   "access": "rw",
+   "group": "Output 1 — SSC.1",
+   "items": [
+    {
+     "index": 1085,
+     "sub": 0,
+     "var_id": "V_SSC1_Timer_mode",
+     "var_name": "SSC.1 Timer mode",
+     "name": "SSC.1 Timer mode",
+     "label": "SSC.1 Timer mode",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Deactivated"
+      },
+      {
+       "value": "1",
+       "name": "T-on delay"
+      },
+      {
+       "value": "2",
+       "name": "T-off delay"
+      },
+      {
+       "value": "3",
+       "name": "T-on/T-off delay"
+      },
+      {
+       "value": "4",
+       "name": "Impulse (one shot)"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Output 1 — SSC.1",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 1087,
+   "var_id": "V_SSC1_Timer_setup",
+   "name": "SSC.1 Timer setup",
+   "access": "rw",
+   "group": "Output 1 — SSC.1",
+   "items": [
+    {
+     "index": 1087,
+     "sub": 0,
+     "var_id": "V_SSC1_Timer_setup",
+     "var_name": "SSC.1 Timer setup",
+     "name": "SSC.1 Timer setup",
+     "label": "SSC.1 Timer setup",
+     "desc": "SSC.1 Timer setup time in ms",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 1,
+      "max": 10000
+     },
+     "values": [],
+     "default": "100",
+     "gradient": 1,
+     "unit": "ms",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Output 1 — SSC.1",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4360,
+   "var_id": "V_Light_data_1",
+   "name": "Light data 1",
+   "access": "ro",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4360,
+     "sub": 0,
+     "var_id": "V_Light_data_1",
+     "var_name": "Light data 1",
+     "name": "Light data 1",
+     "label": "Light data 1",
+     "desc": "First part 0-115 pixel of raw imager data",
+     "access": "ro",
+     "kind": "array",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": 116,
+     "element": {
+      "xsi": "UIntegerT",
+      "bits": 16,
+      "kind": "uint"
+     },
+     "group": "Measurement settings",
+     "poll": false,
+     "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+    }
+   ]
+  },
+  {
+   "index": 4361,
+   "var_id": "V_Light_data_2",
+   "name": "Light data 2",
+   "access": "ro",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4361,
+     "sub": 0,
+     "var_id": "V_Light_data_2",
+     "var_name": "Light data 2",
+     "name": "Light data 2",
+     "label": "Light data 2",
+     "desc": "Second part 116-230 pixel of raw imager data",
+     "access": "ro",
+     "kind": "array",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": 116,
+     "element": {
+      "xsi": "UIntegerT",
+      "bits": 16,
+      "kind": "uint"
+     },
+     "group": "Measurement settings",
+     "poll": false,
+     "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+    }
+   ]
+  },
+  {
+   "index": 4362,
+   "var_id": "V_Light_data_3",
+   "name": "Light data 3",
+   "access": "ro",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4362,
+     "sub": 0,
+     "var_id": "V_Light_data_3",
+     "var_name": "Light data 3",
+     "name": "Light data 3",
+     "label": "Light data 3",
+     "desc": "Third part 231-346 pixel of raw imager data",
+     "access": "ro",
+     "kind": "array",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": 116,
+     "element": {
+      "xsi": "UIntegerT",
+      "bits": 16,
+      "kind": "uint"
+     },
+     "group": "Measurement settings",
+     "poll": false,
+     "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+    }
+   ]
+  },
+  {
+   "index": 4363,
+   "var_id": "V_Light_data_4",
+   "name": "Light data 4",
+   "access": "ro",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4363,
+     "sub": 0,
+     "var_id": "V_Light_data_4",
+     "var_name": "Light data 4",
+     "name": "Light data 4",
+     "label": "Light data 4",
+     "desc": "Fourth part 347-462 pixel of raw imager data",
+     "access": "ro",
+     "kind": "array",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": 116,
+     "element": {
+      "xsi": "UIntegerT",
+      "bits": 16,
+      "kind": "uint"
+     },
+     "group": "Measurement settings",
+     "poll": false,
+     "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+    }
+   ]
+  },
+  {
+   "index": 4364,
+   "var_id": "V_Light_data_5",
+   "name": "Light data 5",
+   "access": "ro",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4364,
+     "sub": 0,
+     "var_id": "V_Light_data_5",
+     "var_name": "Light data 5",
+     "name": "Light data 5",
+     "label": "Light data 5",
+     "desc": "Fourth part 463-511 pixel of raw imager data",
+     "access": "ro",
+     "kind": "array",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": 48,
+     "element": {
+      "xsi": "UIntegerT",
+      "bits": 16,
+      "kind": "uint"
+     },
+     "group": "Measurement settings",
+     "poll": false,
+     "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+    }
+   ]
+  },
+  {
+   "index": 4367,
+   "var_id": "V_roiSetup",
+   "name": "Region of interest",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4367,
+     "sub": 1,
+     "var_id": "V_roiSetup",
+     "var_name": "Region of interest",
+     "name": "ROI near",
+     "label": "ROI / Mask Near",
+     "desc": "Near limit value has to be smaller than far limit value",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -16500,
+      "max": 16500
+     },
+     "values": [],
+     "default": "-16500",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true
+    },
+    {
+     "index": 4367,
+     "sub": 2,
+     "var_id": "V_roiSetup",
+     "var_name": "Region of interest",
+     "name": "ROI far",
+     "label": "ROI / Mask Far",
+     "desc": "Far limit value has to be higher than near limit value",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -16500,
+      "max": 16500
+     },
+     "values": [],
+     "default": "16500",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4368,
+   "var_id": "V_samplePeriod",
+   "name": "Cycle time",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4368,
+     "sub": 0,
+     "var_id": "V_samplePeriod",
+     "var_name": "Cycle time",
+     "name": "Cycle time",
+     "label": "Cycle time",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Auto"
+      },
+      {
+       "value": "333",
+       "name": "0.333ms"
+      },
+      {
+       "value": "500",
+       "name": "0.5 ms"
+      },
+      {
+       "value": "1000",
+       "name": "1 ms"
+      },
+      {
+       "value": "2000",
+       "name": "2 ms"
+      },
+      {
+       "value": "4000",
+       "name": "4 ms"
+      },
+      {
+       "value": "8000",
+       "name": "8 ms"
+      },
+      {
+       "value": "16000",
+       "name": "16 ms"
+      }
+     ],
+     "default": "1000",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4371,
+   "var_id": "V_SSC1_tolerance",
+   "name": "SSC.1 tolerance",
+   "access": "rw",
+   "group": "Output 1 — SSC.1",
+   "items": [
+    {
+     "index": 4371,
+     "sub": 0,
+     "var_id": "V_SSC1_tolerance",
+     "var_name": "SSC.1 tolerance",
+     "name": "SSC.1 tolerance",
+     "label": "SSC.1 tolerance",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 32,
+     "range": {
+      "min": 0,
+      "max": 524287
+     },
+     "values": [],
+     "default": "600",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Output 1 — SSC.1",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4372,
+   "var_id": "V_SSC2_tolerance",
+   "name": "SSC.2 tolerance",
+   "access": "rw",
+   "group": "Output 2 — SSC.2",
+   "items": [
+    {
+     "index": 4372,
+     "sub": 0,
+     "var_id": "V_SSC2_tolerance",
+     "var_name": "SSC.2 tolerance",
+     "name": "SSC.2 tolerance",
+     "label": "SSC.2 tolerance",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 32,
+     "range": {
+      "min": 0,
+      "max": 524287
+     },
+     "values": [],
+     "default": "600",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Output 2 — SSC.2",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4373,
+   "var_id": "V_measureAverageDeep",
+   "name": "Average filter",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4373,
+     "sub": 0,
+     "var_id": "V_measureAverageDeep",
+     "var_name": "Average filter",
+     "name": "Average filter",
+     "label": "Average filter",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Deactivated"
+      },
+      {
+       "value": "4",
+       "name": "4"
+      },
+      {
+       "value": "16",
+       "name": "16"
+      },
+      {
+       "value": "64",
+       "name": "64"
+      },
+      {
+       "value": "128",
+       "name": "128"
+      }
+     ],
+     "default": "16",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4374,
+   "var_id": "V_measureMedianDeep",
+   "name": "Median filter",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4374,
+     "sub": 0,
+     "var_id": "V_measureMedianDeep",
+     "var_name": "Median filter",
+     "name": "Median filter",
+     "label": "Median filter",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Deactivated"
+      },
+      {
+       "value": "3",
+       "name": "3"
+      },
+      {
+       "value": "7",
+       "name": "7"
+      },
+      {
+       "value": "15",
+       "name": "15"
+      }
+     ],
+     "default": "7",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4375,
+   "var_id": "V_countingDirection",
+   "name": "Measurement direction",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4375,
+     "sub": 0,
+     "var_id": "V_countingDirection",
+     "var_name": "Measurement direction",
+     "name": "Measurement direction",
+     "label": "Measurement direction",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Positive"
+      },
+      {
+       "value": "1",
+       "name": "Negative"
+      }
+     ],
+     "default": "1",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4376,
+   "var_id": "V_offset",
+   "name": "Measurement value offset",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4376,
+     "sub": 0,
+     "var_id": "V_offset",
+     "var_name": "Measurement value offset",
+     "name": "Measurement value offset",
+     "label": "Measurement value offset",
+     "desc": "",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -400000,
+      "max": 400000
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4377,
+   "var_id": "V_errorModeTime",
+   "name": "Error suppression time",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4377,
+     "sub": 0,
+     "var_id": "V_errorModeTime",
+     "var_name": "Error suppression time",
+     "name": "Error suppression time",
+     "label": "Error suppression time",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 32,
+     "range": {
+      "min": 1,
+      "max": 9999
+     },
+     "values": [],
+     "default": "100",
+     "gradient": 1,
+     "unit": "ms",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4378,
+   "var_id": "V_errorValue",
+   "name": "Substitute value",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4378,
+     "sub": 0,
+     "var_id": "V_errorValue",
+     "var_name": "Substitute value",
+     "name": "Substitute value",
+     "label": "Substitute value",
+     "desc": "",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -999999,
+      "max": 999999
+     },
+     "values": [],
+     "default": "999999",
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4379,
+   "var_id": "V_errorOutputMode",
+   "name": "Error mode",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4379,
+     "sub": 0,
+     "var_id": "V_errorOutputMode",
+     "var_name": "Error mode",
+     "name": "Error mode",
+     "label": "Error mode",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "User-defined value"
+      },
+      {
+       "value": "1",
+       "name": "Hold last value"
+      },
+      {
+       "value": "2",
+       "name": "Hold last value + timer"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4381,
+   "var_id": "V_Calibration_span",
+   "name": "Calibration span",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4381,
+     "sub": 0,
+     "var_id": "V_Calibration_span",
+     "var_name": "Calibration span",
+     "name": "Calibration span",
+     "label": "Calibration span",
+     "desc": "",
+     "access": "rw",
+     "kind": "float",
+     "bits": 32,
+     "range": {
+      "min": -2.0,
+      "max": 2.0
+     },
+     "values": [],
+     "default": "1.0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4400,
+   "var_id": "V_MF_Debouncing",
+   "name": "Pin 5 debouncing",
+   "access": "rw",
+   "group": "Input / Pin 5",
+   "items": [
+    {
+     "index": 4400,
+     "sub": 0,
+     "var_id": "V_MF_Debouncing",
+     "var_name": "Pin 5 debouncing",
+     "name": "Pin 5 debouncing",
+     "label": "Pin 5 debouncing",
+     "desc": "",
+     "access": "rw",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "true",
+       "name": "Yes"
+      },
+      {
+       "value": "false",
+       "name": "No"
+      }
+     ],
+     "default": "false",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Input / Pin 5",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4534,
+   "var_id": "V_firmwareVerification",
+   "name": "Firmware verification",
+   "access": "ro",
+   "group": "Monitoring / device",
+   "items": [
+    {
+     "index": 4534,
+     "sub": 1,
+     "var_id": "V_firmwareVerification",
+     "var_name": "Firmware verification",
+     "name": "Firmware verification",
+     "label": "Firmware verification",
+     "desc": "Verification code and build date for verification of all firmware parts",
+     "access": "ro",
+     "kind": "string",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 19,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4534,
+     "sub": 2,
+     "var_id": "V_firmwareVerification",
+     "var_name": "Firmware verification",
+     "name": "Firmware build date",
+     "label": "Firmware verification — Firmware build date",
+     "desc": "Verification code and build date for verification of all firmware parts",
+     "access": "ro",
+     "kind": "string",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 19,
+     "group": "Monitoring / device",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 16512,
+   "var_id": "V_SSP_MDC_Descriptor",
+   "name": "MDC Descriptor",
+   "access": "ro",
+   "group": "Process data descriptor",
+   "items": [
+    {
+     "index": 16512,
+     "sub": 1,
+     "var_id": "V_SSP_MDC_Descriptor",
+     "var_name": "MDC Descriptor",
+     "name": "Lower Value",
+     "label": "MDC Descriptor: Lower Value",
+     "desc": "Shows the lower value of measurement range.",
+     "access": "ro",
+     "kind": "int",
+     "bits": 32,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Process data descriptor",
+     "poll": true
+    },
+    {
+     "index": 16512,
+     "sub": 2,
+     "var_id": "V_SSP_MDC_Descriptor",
+     "var_name": "MDC Descriptor",
+     "name": "Upper Value",
+     "label": "MDC Descriptor: Upper Value",
+     "desc": "Shows the upper value of measurement range.",
+     "access": "ro",
+     "kind": "int",
+     "bits": 32,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Process data descriptor",
+     "poll": true
+    },
+    {
+     "index": 16512,
+     "sub": 3,
+     "var_id": "V_SSP_MDC_Descriptor",
+     "var_name": "MDC Descriptor",
+     "name": "Unit",
+     "label": "MDC Descriptor: Unit",
+     "desc": "Shows the physical unit.",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 16,
+     "range": null,
+     "values": [
+      {
+       "value": "1001",
+       "name": "°C"
+      },
+      {
+       "value": "1005",
+       "name": "°"
+      },
+      {
+       "value": "1010",
+       "name": "m"
+      },
+      {
+       "value": "1034",
+       "name": "m³"
+      },
+      {
+       "value": "1061",
+       "name": "m/s"
+      },
+      {
+       "value": "1076",
+       "name": "m/s²"
+      },
+      {
+       "value": "1077",
+       "name": "Hz"
+      },
+      {
+       "value": "1085",
+       "name": "rpm"
+      },
+      {
+       "value": "1088",
+       "name": "kg"
+      },
+      {
+       "value": "1120",
+       "name": "N"
+      },
+      {
+       "value": "1126",
+       "name": "N·m"
+      },
+      {
+       "value": "1130",
+       "name": "Pa"
+      },
+      {
+       "value": "1164",
+       "name": "cSt"
+      },
+      {
+       "value": "1186",
+       "name": "W"
+      },
+      {
+       "value": "1209",
+       "name": "A"
+      },
+      {
+       "value": "1240",
+       "name": "V"
+      },
+      {
+       "value": "1299",
+       "name": "S/m"
+      },
+      {
+       "value": "1322",
+       "name": "kg/s"
+      },
+      {
+       "value": "1342",
+       "name": "%"
+      },
+      {
+       "value": "1349",
+       "name": "m³/h"
+      },
+      {
+       "value": "1383",
+       "name": "dB"
+      },
+      {
+       "value": "1422",
+       "name": "pH"
+      },
+      {
+       "value": "1423",
+       "name": "ppm"
+      },
+      {
+       "value": "1675",
+       "name": "B/s"
+      },
+      {
+       "value": "1684",
+       "name": "bit/s"
+      },
+      {
+       "value": "1689",
+       "name": "dBm"
+      },
+      {
+       "value": "1691",
+       "name": "°/s"
+      },
+      {
+       "value": "1692",
+       "name": "°/s²"
+      },
+      {
+       "value": "1694",
+       "name": "bit"
+      }
+     ],
+     "default": "1010",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Process data descriptor",
+     "poll": true
+    },
+    {
+     "index": 16512,
+     "sub": 4,
+     "var_id": "V_SSP_MDC_Descriptor",
+     "var_name": "MDC Descriptor",
+     "name": "Scale",
+     "label": "MDC Descriptor: Scale",
+     "desc": "Shows the multiplier for measurement value - 10exp(scale).",
+     "access": "ro",
+     "kind": "int",
+     "bits": 8,
+     "range": null,
+     "values": [],
+     "default": "-6",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Process data descriptor",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 17341,
+   "var_id": "V_FU_FW_Password",
+   "name": "Firmware Password",
+   "access": "wo",
+   "group": "Process data descriptor",
+   "items": [
+    {
+     "index": 17341,
+     "sub": 0,
+     "var_id": "V_FU_FW_Password",
+     "var_name": "Firmware Password",
+     "name": "Firmware Password",
+     "label": "Firmware Password",
+     "desc": "",
+     "access": "wo",
+     "kind": "string",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 16,
+     "count": null,
+     "element": null,
+     "group": "Process data descriptor",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 17342,
+   "var_id": "V_FU_HW_ID_Key",
+   "name": "Hardware Identification Key",
+   "access": "ro",
+   "group": "Process data descriptor",
+   "items": [
+    {
+     "index": 17342,
+     "sub": 0,
+     "var_id": "V_FU_HW_ID_Key",
+     "var_name": "Hardware Identification Key",
+     "name": "Hardware Identification Key",
+     "label": "Hardware Identification Key",
+     "desc": "Identifies the hardware for compatibility check with the firmware to be installed.",
+     "access": "ro",
+     "kind": "string",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 32,
+     "count": null,
+     "element": null,
+     "group": "Process data descriptor",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 17343,
+   "var_id": "V_FU_BootmodeStatus",
+   "name": "Bootmode Status",
+   "access": "ro",
+   "group": "Process data descriptor",
+   "items": [
+    {
+     "index": 17343,
+     "sub": 0,
+     "var_id": "V_FU_BootmodeStatus",
+     "var_name": "Bootmode Status",
+     "name": "Bootmode Status",
+     "label": "Bootmode Status",
+     "desc": "",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Bootloader is inactive"
+      },
+      {
+       "value": "1",
+       "name": "Bootloader is active"
+      }
+     ],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Process data descriptor",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 64,
+   "var_id": "V_DeviceSpecificName",
+   "name": "Device Specific Tag",
+   "access": "rw",
+   "group": "Common settings",
+   "items": [
+    {
+     "index": 64,
+     "sub": 0,
+     "var_id": "V_DeviceSpecificName",
+     "var_name": "Device Specific Tag",
+     "name": "Device Specific Tag",
+     "label": "Device Specific Tag",
+     "desc": "This parameter will not be applicable to data storage!",
+     "access": "rw",
+     "kind": "string",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": "***",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 32,
+     "count": null,
+     "element": null,
+     "group": "Common settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 121,
+   "var_id": "V_Pin2Configuration",
+   "name": "Pin 2 configuration",
+   "access": "rw",
+   "group": "Analog output",
+   "items": [
+    {
+     "index": 121,
+     "sub": 0,
+     "var_id": "V_Pin2Configuration",
+     "var_name": "Pin 2 configuration",
+     "name": "Pin 2 configuration",
+     "label": "Pin 2 configuration",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Deactivated"
+      },
+      {
+       "value": "16",
+       "name": "Current Output"
+      },
+      {
+       "value": "17",
+       "name": "Voltage Output"
+      }
+     ],
+     "default": "16",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Analog output",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 153,
+   "var_id": "V_Temperature",
+   "name": "Temperature",
+   "access": "ro",
+   "group": "Monitoring / device",
+   "items": [
+    {
+     "index": 153,
+     "sub": 1,
+     "var_id": "V_Temperature",
+     "var_name": "Temperature",
+     "name": "Current temperature",
+     "label": "Temperature — Current",
+     "desc": "Sensor-internal temperature",
+     "access": "ro",
+     "kind": "int",
+     "bits": 8,
+     "range": {
+      "min": -128,
+      "max": 127
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 1,
+     "unit": "°C",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 153,
+     "sub": 2,
+     "var_id": "V_Temperature",
+     "var_name": "Temperature",
+     "name": "Max. temperature all time",
+     "label": "Temperature — Max. (all time)",
+     "desc": "Sensor-internal temperature",
+     "access": "ro",
+     "kind": "int",
+     "bits": 8,
+     "range": {
+      "min": -128,
+      "max": 127
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 1,
+     "unit": "°C",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 153,
+     "sub": 3,
+     "var_id": "V_Temperature",
+     "var_name": "Temperature",
+     "name": "Min. temperature all time",
+     "label": "Temperature — Min. (all time)",
+     "desc": "Sensor-internal temperature",
+     "access": "ro",
+     "kind": "int",
+     "bits": 8,
+     "range": {
+      "min": -128,
+      "max": 127
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 1,
+     "unit": "°C",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 153,
+     "sub": 4,
+     "var_id": "V_Temperature",
+     "var_name": "Temperature",
+     "name": "Max. temperature since last reset",
+     "label": "Temperature — Max. (since reset)",
+     "desc": "Sensor-internal temperature",
+     "access": "ro",
+     "kind": "int",
+     "bits": 8,
+     "range": {
+      "min": -128,
+      "max": 127
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 1,
+     "unit": "°C",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 153,
+     "sub": 5,
+     "var_id": "V_Temperature",
+     "var_name": "Temperature",
+     "name": "Min. temperature since last reset",
+     "label": "Temperature — Min. (since reset)",
+     "desc": "Sensor-internal temperature",
+     "access": "ro",
+     "kind": "int",
+     "bits": 8,
+     "range": {
+      "min": -128,
+      "max": 127
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 1,
+     "unit": "°C",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Monitoring / device",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 190,
+   "var_id": "V_Operatinghours",
+   "name": "Operating hours",
+   "access": "ro",
+   "group": "Monitoring / device",
+   "items": [
+    {
+     "index": 190,
+     "sub": 1,
+     "var_id": "V_Operatinghours",
+     "var_name": "Operating hours",
+     "name": "Operating hours sensor",
+     "label": "Operating Hours — Sensor",
+     "desc": "",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 32,
+     "range": {
+      "min": 0,
+      "max": 1000000
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 1,
+     "unit": "h",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 190,
+     "sub": 2,
+     "var_id": "V_Operatinghours",
+     "var_name": "Operating hours",
+     "name": "Operating hours Laser",
+     "label": "Operating Hours — Laser",
+     "desc": "",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 32,
+     "range": {
+      "min": 0,
+      "max": 1000000
+     },
+     "values": [],
+     "default": "0",
+     "gradient": 1,
+     "unit": "h",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Monitoring / device",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 16000,
+   "var_id": "V_DeviceIDSetup",
+   "name": "Device ID setup",
+   "access": "rw",
+   "group": "Monitoring / device",
+   "items": [
+    {
+     "index": 16000,
+     "sub": 0,
+     "var_id": "V_DeviceIDSetup",
+     "var_name": "Device ID setup",
+     "name": "Device ID setup",
+     "label": "Device ID setup",
+     "desc": "Device ID change becomes active after next power cycle of the device. Device IDs supported: see value range.",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 32,
+     "range": null,
+     "values": [],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Monitoring / device",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 1086,
+   "var_id": "V_SSC2_Timer_mode",
+   "name": "SSC.2 Timer mode",
+   "access": "rw",
+   "group": "Output 2 — SSC.2",
+   "items": [
+    {
+     "index": 1086,
+     "sub": 0,
+     "var_id": "V_SSC2_Timer_mode",
+     "var_name": "SSC.2 Timer mode",
+     "name": "SSC.2 Timer mode",
+     "label": "SSC.2 Timer mode",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Deactivated"
+      },
+      {
+       "value": "1",
+       "name": "T-on delay"
+      },
+      {
+       "value": "2",
+       "name": "T-off delay"
+      },
+      {
+       "value": "3",
+       "name": "T-on/T-off delay"
+      },
+      {
+       "value": "4",
+       "name": "Impulse (one shot)"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Output 2 — SSC.2",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 1088,
+   "var_id": "V_SSC2_Timer_setup",
+   "name": "SSC.2 Timer setup",
+   "access": "rw",
+   "group": "Output 2 — SSC.2",
+   "items": [
+    {
+     "index": 1088,
+     "sub": 0,
+     "var_id": "V_SSC2_Timer_setup",
+     "var_name": "SSC.2 Timer setup",
+     "name": "SSC.2 Timer setup",
+     "label": "SSC.2 Timer setup",
+     "desc": "SSC.2 Timer setup time in ms",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 1,
+      "max": 10000
+     },
+     "values": [],
+     "default": "100",
+     "gradient": 1,
+     "unit": "ms",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Output 2 — SSC.2",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 176,
+   "var_id": "V_LevelSwitchingPoint",
+   "name": "Signal level threshold",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 176,
+     "sub": 0,
+     "var_id": "V_LevelSwitchingPoint",
+     "var_name": "Signal level threshold",
+     "name": "Signal level threshold",
+     "label": "Signal level threshold",
+     "desc": "Signal level threshold",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 0,
+      "max": 4095
+     },
+     "values": [],
+     "default": "2048",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 177,
+   "var_id": "V_ExposureTime",
+   "name": "Exposure time",
+   "access": "ro",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 177,
+     "sub": 0,
+     "var_id": "V_ExposureTime",
+     "var_name": "Exposure time",
+     "name": "Exposure time",
+     "label": "Exposure time",
+     "desc": "Current exposure time",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 16,
+     "range": null,
+     "values": [],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4389,
+   "var_id": "V_ErrorHistory",
+   "name": "Error history",
+   "access": "ro",
+   "group": "Monitoring / device",
+   "items": [
+    {
+     "index": 4389,
+     "sub": 1,
+     "var_id": "V_ErrorHistory",
+     "var_name": "Error history",
+     "name": "History 1",
+     "label": "Error History — 1",
+     "desc": "",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 13,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4389,
+     "sub": 2,
+     "var_id": "V_ErrorHistory",
+     "var_name": "Error history",
+     "name": "History 2",
+     "label": "Error History — 2",
+     "desc": "",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 13,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4389,
+     "sub": 3,
+     "var_id": "V_ErrorHistory",
+     "var_name": "Error history",
+     "name": "History 3",
+     "label": "Error History — 3",
+     "desc": "",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 13,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4389,
+     "sub": 4,
+     "var_id": "V_ErrorHistory",
+     "var_name": "Error history",
+     "name": "History 4",
+     "label": "Error History — 4",
+     "desc": "",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 13,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4389,
+     "sub": 5,
+     "var_id": "V_ErrorHistory",
+     "var_name": "Error history",
+     "name": "History 5",
+     "label": "Error History — 5",
+     "desc": "",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 13,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4389,
+     "sub": 6,
+     "var_id": "V_ErrorHistory",
+     "var_name": "Error history",
+     "name": "History 6",
+     "label": "Error History — 6",
+     "desc": "",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 13,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4389,
+     "sub": 7,
+     "var_id": "V_ErrorHistory",
+     "var_name": "Error history",
+     "name": "History 7",
+     "label": "Error History — 7",
+     "desc": "",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 13,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4389,
+     "sub": 8,
+     "var_id": "V_ErrorHistory",
+     "var_name": "Error history",
+     "name": "History 8",
+     "label": "Error History — 8",
+     "desc": "",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 13,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4389,
+     "sub": 9,
+     "var_id": "V_ErrorHistory",
+     "var_name": "Error history",
+     "name": "History 9",
+     "label": "Error History — 9",
+     "desc": "",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 13,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4389,
+     "sub": 10,
+     "var_id": "V_ErrorHistory",
+     "var_name": "Error history",
+     "name": "History 10",
+     "label": "Error History — 10",
+     "desc": "",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 13,
+     "group": "Monitoring / device",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4390,
+   "var_id": "V_ErrorCounter",
+   "name": "Error Counter",
+   "access": "ro",
+   "group": "Monitoring / device",
+   "items": [
+    {
+     "index": 4390,
+     "sub": 1,
+     "var_id": "V_ErrorCounter",
+     "var_name": "Error Counter",
+     "name": "ErrCntHighTemp",
+     "label": "Error Counter — High Temp",
+     "desc": "Error counter of device high temperature",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 8,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4390,
+     "sub": 2,
+     "var_id": "V_ErrorCounter",
+     "var_name": "Error Counter",
+     "name": "ErrCntLowTemp",
+     "label": "Error Counter — Low Temp",
+     "desc": "Error counter of device low temprerature",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 8,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4390,
+     "sub": 3,
+     "var_id": "V_ErrorCounter",
+     "var_name": "Error Counter",
+     "name": "ErrCntOutShort",
+     "label": "Error Counter — Output Short",
+     "desc": "Error counter of output short-circuit",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 8,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4390,
+     "sub": 4,
+     "var_id": "V_ErrorCounter",
+     "var_name": "Error Counter",
+     "name": "ErrCntIPHYHighTemp",
+     "label": "Error Counter — IO-Link PHY High Temp",
+     "desc": "Error counter of IO-Link PHY high temperature",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 8,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4390,
+     "sub": 5,
+     "var_id": "V_ErrorCounter",
+     "var_name": "Error Counter",
+     "name": "ErrCntPowHigh",
+     "label": "Error Counter — Power High",
+     "desc": "Error counter of power supply voltage is high",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 8,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4390,
+     "sub": 6,
+     "var_id": "V_ErrorCounter",
+     "var_name": "Error Counter",
+     "name": "ErrCntPowLow",
+     "label": "Error Counter — Power Low",
+     "desc": "Error counter of power supply voltage is low",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 8,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4390,
+     "sub": 7,
+     "var_id": "V_ErrorCounter",
+     "var_name": "Error Counter",
+     "name": "ErrCntLaserDeg",
+     "label": "Error Counter — Laser Degradation",
+     "desc": "Error counter of laser degradation",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 8,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4390,
+     "sub": 8,
+     "var_id": "V_ErrorCounter",
+     "var_name": "Error Counter",
+     "name": "ErrCntAnaCurrOpen",
+     "label": "Error Counter — Analog Current Open",
+     "desc": "Error counter of analog current output open-circuit",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 8,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4390,
+     "sub": 9,
+     "var_id": "V_ErrorCounter",
+     "var_name": "Error Counter",
+     "name": "ErrCntAnaVolShort",
+     "label": "Error Counter — Analog Voltage Short",
+     "desc": "Error counter of analog voltage output short-circuit",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 8,
+     "group": "Monitoring / device",
+     "poll": true
+    },
+    {
+     "index": 4390,
+     "sub": 10,
+     "var_id": "V_ErrorCounter",
+     "var_name": "Error Counter",
+     "name": "ErrCntAnaCompOH",
+     "label": "Error Counter — Analog Component Overheat",
+     "desc": "Error counter of analog component overheat",
+     "access": "ro",
+     "kind": "octets",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": 8,
+     "group": "Monitoring / device",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4384,
+   "var_id": "V_Peak_width",
+   "name": "Peak width",
+   "access": "ro",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4384,
+     "sub": 0,
+     "var_id": "V_Peak_width",
+     "var_name": "Peak width",
+     "name": "Peak width",
+     "label": "Peak width",
+     "desc": "light waveform peak width",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 0,
+      "max": 511
+     },
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4369,
+   "var_id": "V_Peak_Select",
+   "name": "Peak selection",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4369,
+     "sub": 0,
+     "var_id": "V_Peak_Select",
+     "var_name": "Peak selection",
+     "name": "Peak selection",
+     "label": "Peak selection",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "Off"
+      },
+      {
+       "value": "1",
+       "name": "Near side peak select"
+      },
+      {
+       "value": "3",
+       "name": "Far side peak select"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 1093,
+   "var_id": "V_Inverter_Ext_input",
+   "name": "Pin 5 input logic",
+   "access": "rw",
+   "group": "Input / Pin 5",
+   "items": [
+    {
+     "index": 1093,
+     "sub": 0,
+     "var_id": "V_Inverter_Ext_input",
+     "var_name": "Pin 5 input logic",
+     "name": "Pin 5 input logic",
+     "label": "Pin 5 input logic",
+     "desc": "",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "High active (Not inverted)"
+      },
+      {
+       "value": "1",
+       "name": "Low-active (Inverted)"
+      }
+     ],
+     "default": "0",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Input / Pin 5",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 16010,
+   "var_id": "V_SEC_TI_SecurityLog",
+   "name": "Security Log",
+   "access": "ro",
+   "group": "Monitoring / device",
+   "items": [
+    {
+     "index": 16010,
+     "sub": 0,
+     "var_id": "V_SEC_TI_SecurityLog",
+     "var_name": "Security Log",
+     "name": "Security Log",
+     "label": "Security Log",
+     "desc": "",
+     "access": "ro",
+     "kind": "array",
+     "bits": 0,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": 16,
+     "element": {
+      "xsi": "StringT",
+      "bits": 0,
+      "fixedLength": 12,
+      "kind": "string"
+     },
+     "group": "Monitoring / device",
+     "poll": false,
+     "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+    }
+   ]
+  },
+  {
+   "index": 4396,
+   "var_id": "V_ReferenceThickness",
+   "name": "Reference thickness",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4396,
+     "sub": 0,
+     "var_id": "V_ReferenceThickness",
+     "var_name": "Reference thickness",
+     "name": "Reference thickness",
+     "label": "Reference thickness",
+     "desc": "Reference thickness",
+     "access": "rw",
+     "kind": "int",
+     "bits": 32,
+     "range": {
+      "min": -524287,
+      "max": 524287
+     },
+     "values": [],
+     "default": null,
+     "gradient": 0.001,
+     "unit": "mm",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4397,
+   "var_id": "V_DetectionThreshold",
+   "name": "Detection threshold",
+   "access": "rw",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4397,
+     "sub": 0,
+     "var_id": "V_DetectionThreshold",
+     "var_name": "Detection threshold",
+     "name": "Detection threshold",
+     "label": "Detection threshold",
+     "desc": "Detection threshold",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": {
+      "min": 0,
+      "max": 4095
+     },
+     "values": [],
+     "default": "250",
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "count": null,
+     "element": null,
+     "group": "Measurement settings",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 4399,
+   "var_id": "V_MeasurementSignalStatus",
+   "name": "Measurement signal status",
+   "access": "ro",
+   "group": "Measurement settings",
+   "items": [
+    {
+     "index": 4399,
+     "sub": 1,
+     "var_id": "V_MeasurementSignalStatus",
+     "var_name": "Measurement signal status",
+     "name": "Peak detection error",
+     "label": "Signal Status — Peak Detection Error",
+     "desc": "Indicates the status of peak detect error.",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "false",
+       "name": "Low"
+      },
+      {
+       "value": "true",
+       "name": "High"
+      }
+     ],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 5,
+     "field_bits": 1,
+     "record_bit_length": 8
+    },
+    {
+     "index": 4399,
+     "sub": 2,
+     "var_id": "V_MeasurementSignalStatus",
+     "var_name": "Measurement signal status",
+     "name": "Signal level warning",
+     "label": "Signal Status — Signal Level Warning",
+     "desc": "Indicates the status of signal level warning",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "false",
+       "name": "Low"
+      },
+      {
+       "value": "true",
+       "name": "High"
+      }
+     ],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 4,
+     "field_bits": 1,
+     "record_bit_length": 8
+    },
+    {
+     "index": 4399,
+     "sub": 3,
+     "var_id": "V_MeasurementSignalStatus",
+     "var_name": "Measurement signal status",
+     "name": "Signal peak height warning",
+     "label": "Signal Status — Signal Peak Height Warning",
+     "desc": "Indicates the status of weak peak detection",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "false",
+       "name": "Low"
+      },
+      {
+       "value": "true",
+       "name": "High"
+      }
+     ],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 3,
+     "field_bits": 1,
+     "record_bit_length": 8
+    },
+    {
+     "index": 4399,
+     "sub": 4,
+     "var_id": "V_MeasurementSignalStatus",
+     "var_name": "Measurement signal status",
+     "name": "Signal peak shape warning",
+     "label": "Signal Status — Signal Peak Shape Warning",
+     "desc": "Indicates the status of wide peak detection",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "false",
+       "name": "Low"
+      },
+      {
+       "value": "true",
+       "name": "High"
+      }
+     ],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 2,
+     "field_bits": 1,
+     "record_bit_length": 8
+    },
+    {
+     "index": 4399,
+     "sub": 5,
+     "var_id": "V_MeasurementSignalStatus",
+     "var_name": "Measurement signal status",
+     "name": "Interference peak warning",
+     "label": "Signal Status — Interference Peak Warning",
+     "desc": "The max. value of the light distribution is estimated as the peak",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "false",
+       "name": "Low"
+      },
+      {
+       "value": "true",
+       "name": "High"
+      }
+     ],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 1,
+     "field_bits": 1,
+     "record_bit_length": 8
+    },
+    {
+     "index": 4399,
+     "sub": 6,
+     "var_id": "V_MeasurementSignalStatus",
+     "var_name": "Measurement signal status",
+     "name": "Exposure time warning",
+     "label": "Signal Status — Exposure Time Warning",
+     "desc": "The exposure time reached the max. value of the cycle time",
+     "access": "ro",
+     "kind": "bool",
+     "bits": 0,
+     "range": null,
+     "values": [
+      {
+       "value": "false",
+       "name": "Low"
+      },
+      {
+       "value": "true",
+       "name": "High"
+      }
+     ],
+     "default": null,
+     "gradient": 0.0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Measurement settings",
+     "poll": true,
+     "record_sub0": true,
+     "bit_offset": 0,
+     "field_bits": 1,
+     "record_bit_length": 8
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "var_id": "V_Sys_SystemCommand",
+   "name": "System Command",
+   "access": "wo",
+   "group": "Device commands",
+   "items": [
+    {
+     "index": 2,
+     "sub": 0,
+     "var_id": "V_Sys_SystemCommand",
+     "var_name": "System Command",
+     "name": "System Command",
+     "label": "System Command",
+     "desc": "IO-Link standard system command (write-only).",
+     "access": "wo",
+     "kind": "uint",
+     "bits": 8,
+     "range": null,
+     "values": [
+      {
+       "value": "129",
+       "name": "Application reset"
+      },
+      {
+       "value": "131",
+       "name": "Back-to-box"
+      },
+      {
+       "value": "65",
+       "name": "Teach SP1"
+      },
+      {
+       "value": "66",
+       "name": "Teach SP2"
+      },
+      {
+       "value": "80",
+       "name": "Start unlocking sequence"
+      },
+      {
+       "value": "81",
+       "name": "Unlocking command 1"
+      },
+      {
+       "value": "82",
+       "name": "Unlocking command 2"
+      },
+      {
+       "value": "126",
+       "name": "Locator Start"
+      },
+      {
+       "value": "127",
+       "name": "Locator Stop"
+      },
+      {
+       "value": "192",
+       "name": "Save Customer Settings"
+      },
+      {
+       "value": "193",
+       "name": "Restore Customer Settings"
+      },
+      {
+       "value": "194",
+       "name": "Zero point teach"
+      },
+      {
+       "value": "195",
+       "name": "Zero point reset"
+      },
+      {
+       "value": "196",
+       "name": "Calibration"
+      },
+      {
+       "value": "130",
+       "name": "Restore factory settings"
+      },
+      {
+       "value": "128",
+       "name": "Device reset"
+      },
+      {
+       "value": "165",
+       "name": "Count reset"
+      }
+     ],
+     "default": null,
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Device commands",
+     "poll": true
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "var_id": "V_DeviceAccessLocks",
+   "name": "Device Access Locks",
+   "access": "rw",
+   "group": "Device commands",
+   "items": [
+    {
+     "index": 12,
+     "sub": 0,
+     "var_id": "V_DeviceAccessLocks",
+     "var_name": "Device Access Locks",
+     "name": "Device lock (Local user interface)",
+     "label": "Device Lock (Local User Interface)",
+     "desc": "Locks/unlocks parameterization from the device's local UI (index 12).",
+     "access": "rw",
+     "kind": "uint",
+     "bits": 16,
+     "range": null,
+     "values": [
+      {
+       "value": "0",
+       "name": "None (unlocked)"
+      },
+      {
+       "value": "1",
+       "name": "Locked"
+      }
+     ],
+     "default": null,
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "fixedLength": null,
+     "group": "Device commands",
+     "poll": true
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "index": 25,
+   "sub": 0,
+   "var_id": "V_CP_FunctionTag",
+   "var_name": "Function Tag",
+   "name": "Function Tag",
+   "label": "Function Tag",
+   "desc": "Possibility to mark a device with function-specific information.",
+   "access": "rw",
+   "kind": "string",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": "***",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 32,
+   "count": null,
+   "element": null,
+   "group": "Identification tags",
+   "poll": true
+  },
+  {
+   "index": 26,
+   "sub": 0,
+   "var_id": "V_CP_LocationTag",
+   "var_name": "Location Tag",
+   "name": "Location Tag",
+   "label": "Location Tag",
+   "desc": "Possibility to mark a device with location-specific information.",
+   "access": "rw",
+   "kind": "string",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": "***",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 32,
+   "count": null,
+   "element": null,
+   "group": "Identification tags",
+   "poll": true
+  },
+  {
+   "index": 58,
+   "sub": 0,
+   "var_id": "V_SSP_TI_TeachSelect",
+   "var_name": "Teach Select",
+   "name": "Teach Select",
+   "label": "Teach Select",
+   "desc": "Selects the switching signal channel for which a teach procedure will be applied.",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Default Channel"
+    },
+    {
+     "value": "1",
+     "name": "SSC.1"
+    },
+    {
+     "value": "2",
+     "name": "SSC.2"
+    },
+    {
+     "value": "192",
+     "name": "MDC1 AO"
+    }
+   ],
+   "default": "1",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Teach",
+   "poll": true
+  },
+  {
+   "index": 59,
+   "sub": 1,
+   "var_id": "V_SSP_TI_TeachResult",
+   "var_name": "Teach Result",
+   "name": "State",
+   "label": "Teach Result — State",
+   "desc": "Indicates the current state of the teach procedure.",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 4,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Idle"
+    },
+    {
+     "value": "1",
+     "name": "SP1 success"
+    },
+    {
+     "value": "2",
+     "name": "SP2 success"
+    },
+    {
+     "value": "3",
+     "name": "SP1, SP2 success"
+    },
+    {
+     "value": "4",
+     "name": "Wait for command"
+    },
+    {
+     "value": "5",
+     "name": "Busy"
+    },
+    {
+     "value": "7",
+     "name": "Error"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Teach",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 0,
+   "field_bits": 4,
+   "record_bit_length": 8
+  },
+  {
+   "index": 59,
+   "sub": 2,
+   "var_id": "V_SSP_TI_TeachResult",
+   "var_name": "Teach Result",
+   "name": "Flag SP1 TP1",
+   "label": "Teach Result — Flag SP1 TP1",
+   "desc": "Indicates the current teach result for the teach point.",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "false",
+     "name": "Initial or not ok"
+    },
+    {
+     "value": "true",
+     "name": "Ok"
+    }
+   ],
+   "default": "false",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Teach",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 4,
+   "field_bits": 1,
+   "record_bit_length": 8
+  },
+  {
+   "index": 59,
+   "sub": 3,
+   "var_id": "V_SSP_TI_TeachResult",
+   "var_name": "Teach Result",
+   "name": "Flag SP1 TP2",
+   "label": "Teach Result — Flag SP1 TP2",
+   "desc": "Indicates the current teach result for the teach point.",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "false",
+     "name": "Initial or not ok"
+    },
+    {
+     "value": "true",
+     "name": "Ok"
+    }
+   ],
+   "default": "false",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Teach",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 5,
+   "field_bits": 1,
+   "record_bit_length": 8
+  },
+  {
+   "index": 59,
+   "sub": 4,
+   "var_id": "V_SSP_TI_TeachResult",
+   "var_name": "Teach Result",
+   "name": "Flag SP2 TP1",
+   "label": "Teach Result — Flag SP2 TP1",
+   "desc": "Indicates the current teach result for the teach point.",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "false",
+     "name": "Initial or not ok"
+    },
+    {
+     "value": "true",
+     "name": "Ok"
+    }
+   ],
+   "default": "false",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Teach",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 6,
+   "field_bits": 1,
+   "record_bit_length": 8
+  },
+  {
+   "index": 59,
+   "sub": 5,
+   "var_id": "V_SSP_TI_TeachResult",
+   "var_name": "Teach Result",
+   "name": "Flag SP2 TP2",
+   "label": "Teach Result — Flag SP2 TP2",
+   "desc": "Indicates the current teach result for the teach point.",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "false",
+     "name": "Initial or not ok"
+    },
+    {
+     "value": "true",
+     "name": "Ok"
+    }
+   ],
+   "default": "false",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Teach",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 7,
+   "field_bits": 1,
+   "record_bit_length": 8
+  },
+  {
+   "index": 60,
+   "sub": 1,
+   "var_id": "V_SSP_SSC01_Param",
+   "var_name": "SSC.1 Param",
+   "name": "SP1",
+   "label": "SSC.1 Setpoint 1 (SP1)",
+   "desc": "Defines the setpoint 1 value for the switching signal channel.",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -524287,
+    "max": 524287
+   },
+   "values": [],
+   "default": "-15000",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "Dec",
+   "fixedLength": null,
+   "group": "Output 1 — SSC.1",
+   "poll": true
+  },
+  {
+   "index": 60,
+   "sub": 2,
+   "var_id": "V_SSP_SSC01_Param",
+   "var_name": "SSC.1 Param",
+   "name": "SP2",
+   "label": "SSC.1 Setpoint 2 (SP2)",
+   "desc": "Defines the setpoint 2 value for the switching signal channel.",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -524287,
+    "max": 524287
+   },
+   "values": [],
+   "default": "15000",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "Dec",
+   "fixedLength": null,
+   "group": "Output 1 — SSC.1",
+   "poll": true
+  },
+  {
+   "index": 62,
+   "sub": 1,
+   "var_id": "V_SSP_SSC02_Param",
+   "var_name": "SSC.2 Param",
+   "name": "SP1",
+   "label": "SSC.2 Setpoint 1 (SP1)",
+   "desc": "Defines the setpoint 1 value for the switching signal channel.",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -524287,
+    "max": 524287
+   },
+   "values": [],
+   "default": "-15000",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "Dec",
+   "fixedLength": null,
+   "group": "Output 2 — SSC.2",
+   "poll": true
+  },
+  {
+   "index": 62,
+   "sub": 2,
+   "var_id": "V_SSP_SSC02_Param",
+   "var_name": "SSC.2 Param",
+   "name": "SP2",
+   "label": "SSC.2 Setpoint 2 (SP2)",
+   "desc": "Defines the setpoint 2 value for the switching signal channel.",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -524287,
+    "max": 524287
+   },
+   "values": [],
+   "default": "15000",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "Dec",
+   "fixedLength": null,
+   "group": "Output 2 — SSC.2",
+   "poll": true
+  },
+  {
+   "index": 61,
+   "sub": 1,
+   "var_id": "V_SSP_SSC01_Config",
+   "var_name": "SSC.1 Config",
+   "name": "Logic",
+   "label": "SSC.1 Logic (High / Low active)",
+   "desc": "Defines the logical representation of the switching signal SSC in the process data.",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "High active"
+    },
+    {
+     "value": "1",
+     "name": "Low active"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Output 1 — SSC.1",
+   "poll": true
+  },
+  {
+   "index": 61,
+   "sub": 2,
+   "var_id": "V_SSP_SSC01_Config",
+   "var_name": "SSC.1 Config",
+   "name": "Mode",
+   "label": "SSC.1 Mode",
+   "desc": "Defines the evaluation mode for the switching signal SSC.",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Deactivated"
+    },
+    {
+     "value": "1",
+     "name": "Single point"
+    },
+    {
+     "value": "2",
+     "name": "Window"
+    },
+    {
+     "value": "3",
+     "name": "Two point"
+    },
+    {
+     "value": "128",
+     "name": "FGS"
+    },
+    {
+     "value": "131",
+     "name": "Signal level warning"
+    }
+   ],
+   "default": "1",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Output 1 — SSC.1",
+   "poll": true
+  },
+  {
+   "index": 61,
+   "sub": 3,
+   "var_id": "V_SSP_SSC01_Config",
+   "var_name": "SSC.1 Config",
+   "name": "Hysteresis",
+   "label": "SSC.1 Hysteresis",
+   "desc": "Defines the hysteresis at the switchpoint. A higher hysteresis may help to increase stability in critical applications.",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": 1,
+    "max": 524287
+   },
+   "values": [
+    {
+     "value": "0",
+     "name": "None"
+    }
+   ],
+   "default": "150",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Output 1 — SSC.1",
+   "poll": true
+  },
+  {
+   "index": 63,
+   "sub": 1,
+   "var_id": "V_SSP_SSC02_Config",
+   "var_name": "SSC.2 Config",
+   "name": "Logic",
+   "label": "SSC.2 Logic (High / Low active)",
+   "desc": "Defines the logical representation of the switching signal SSC in the process data.",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "High active"
+    },
+    {
+     "value": "1",
+     "name": "Low active"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Output 2 — SSC.2",
+   "poll": true
+  },
+  {
+   "index": 63,
+   "sub": 2,
+   "var_id": "V_SSP_SSC02_Config",
+   "var_name": "SSC.2 Config",
+   "name": "Mode",
+   "label": "SSC.2 Mode",
+   "desc": "Defines the evaluation mode for the switching signal SSC.",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Deactivated"
+    },
+    {
+     "value": "1",
+     "name": "Single point"
+    },
+    {
+     "value": "2",
+     "name": "Window"
+    },
+    {
+     "value": "3",
+     "name": "Two point"
+    },
+    {
+     "value": "128",
+     "name": "FGS"
+    },
+    {
+     "value": "131",
+     "name": "Signal level warning"
+    }
+   ],
+   "default": "1",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Output 2 — SSC.2",
+   "poll": true
+  },
+  {
+   "index": 63,
+   "sub": 3,
+   "var_id": "V_SSP_SSC02_Config",
+   "var_name": "SSC.2 Config",
+   "name": "Hysteresis",
+   "label": "SSC.2 Hysteresis",
+   "desc": "Defines the hysteresis at the switchpoint. A higher hysteresis may help to increase stability in critical applications.",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": 1,
+    "max": 524287
+   },
+   "values": [
+    {
+     "value": "0",
+     "name": "None"
+    }
+   ],
+   "default": "150",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Output 2 — SSC.2",
+   "poll": true
+  },
+  {
+   "index": 122,
+   "sub": 0,
+   "var_id": "V_MfFunction",
+   "var_name": "Pin 5 configuration",
+   "name": "Pin 5 configuration",
+   "label": "Pin 5 configuration",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Deactivated"
+    },
+    {
+     "value": "16",
+     "name": "Sender off"
+    },
+    {
+     "value": "17",
+     "name": "Teach-in"
+    },
+    {
+     "value": "80",
+     "name": "Measured value"
+    },
+    {
+     "value": "81",
+     "name": "Peak value"
+    },
+    {
+     "value": "82",
+     "name": "Lowest value"
+    },
+    {
+     "value": "85",
+     "name": "Zero point teach-in"
+    },
+    {
+     "value": "86",
+     "name": "Analog teach-in"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Input / Pin 5",
+   "poll": true
+  },
+  {
+   "index": 175,
+   "sub": 0,
+   "var_id": "V_Level",
+   "var_name": "Signal level",
+   "name": "Signal level",
+   "label": "Signal level",
+   "desc": "Read current signal level (intensity value)",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 0,
+    "max": 4095
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 226,
+   "sub": 1,
+   "var_id": "V_SystemState",
+   "var_name": "System state",
+   "name": "Input signal state Pin 5",
+   "label": "System state — Input signal state Pin 5",
+   "desc": "Communication and sensor application status",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "true",
+     "name": "External input HIGH"
+    },
+    {
+     "value": "false",
+     "name": "External input LOW"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Input / Pin 5",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 7,
+   "field_bits": 1,
+   "record_bit_length": 16
+  },
+  {
+   "index": 227,
+   "sub": 0,
+   "var_id": "V_Notificationhandling",
+   "var_name": "Notification handling",
+   "name": "Notification handling",
+   "label": "Notification handling",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "All enabled"
+    },
+    {
+     "value": "1",
+     "name": "All disabled"
+    },
+    {
+     "value": "2",
+     "name": "Events enabled, PD invalid flag disabled"
+    },
+    {
+     "value": "3",
+     "name": "Events disabled, PD invalid flag enabled"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Input / Pin 5",
+   "poll": true
+  },
+  {
+   "index": 229,
+   "sub": 1,
+   "var_id": "V_Distance_to_object",
+   "var_name": "Distance to object",
+   "name": "Distance",
+   "label": "Distance to Object — Distance",
+   "desc": "Read current distance to object / distance to background",
+   "access": "ro",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -524287,
+    "max": 524287
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 229,
+   "sub": 2,
+   "var_id": "V_Distance_to_object",
+   "var_name": "Distance to object",
+   "name": "Distance qualifier",
+   "label": "Distance to Object — Qualifier",
+   "desc": "Read current distance to object / distance to background",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Distance in range"
+    },
+    {
+     "value": "1",
+     "name": "Distance over-run"
+    },
+    {
+     "value": "2",
+     "name": "Distance under-run"
+    },
+    {
+     "value": "3",
+     "name": "No distance information"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 234,
+   "sub": 1,
+   "var_id": "V_Display_settings",
+   "var_name": "Display settings",
+   "name": "Display brightness",
+   "label": "Display Brightness",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "10",
+     "name": "10%"
+    },
+    {
+     "value": "20",
+     "name": "20%"
+    },
+    {
+     "value": "30",
+     "name": "30%"
+    },
+    {
+     "value": "40",
+     "name": "40%"
+    },
+    {
+     "value": "50",
+     "name": "50%"
+    },
+    {
+     "value": "60",
+     "name": "60%"
+    },
+    {
+     "value": "70",
+     "name": "70%"
+    },
+    {
+     "value": "80",
+     "name": "80%"
+    },
+    {
+     "value": "90",
+     "name": "90%"
+    },
+    {
+     "value": "100",
+     "name": "100%"
+    }
+   ],
+   "default": "30",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Display settings",
+   "poll": true
+  },
+  {
+   "index": 234,
+   "sub": 2,
+   "var_id": "V_Display_settings",
+   "var_name": "Display settings",
+   "name": "Eco mode",
+   "label": "Eco Mode / Display Off Time",
+   "desc": "By enabling the eco mode, display is deactivated 20 seconds after last key was pushed.",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Deactivated"
+    },
+    {
+     "value": "10",
+     "name": "10 s"
+    },
+    {
+     "value": "20",
+     "name": "20 s"
+    },
+    {
+     "value": "60",
+     "name": "60 s"
+    },
+    {
+     "value": "300",
+     "name": "300 s"
+    },
+    {
+     "value": "1200",
+     "name": "1200 s"
+    },
+    {
+     "value": "3600",
+     "name": "3600 s"
+    }
+   ],
+   "default": "300",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Display settings",
+   "poll": true
+  },
+  {
+   "index": 234,
+   "sub": 3,
+   "var_id": "V_Display_settings",
+   "var_name": "Display settings",
+   "name": "Turn display",
+   "label": "Turn Display (0° / 180°)",
+   "desc": "This function turns the display figures by 180°.",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "0°"
+    },
+    {
+     "value": "1",
+     "name": "180°"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Display settings",
+   "poll": true
+  },
+  {
+   "index": 234,
+   "sub": 4,
+   "var_id": "V_Display_settings",
+   "var_name": "Display settings",
+   "name": "Display language",
+   "label": "Display Language",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "English"
+    },
+    {
+     "value": "1",
+     "name": "German"
+    },
+    {
+     "value": "2",
+     "name": "Spanish"
+    },
+    {
+     "value": "3",
+     "name": "Japanese"
+    },
+    {
+     "value": "4",
+     "name": "Simplified Chinese"
+    },
+    {
+     "value": "5",
+     "name": "Traditional Chinese"
+    },
+    {
+     "value": "6",
+     "name": "Korean"
+    }
+   ],
+   "default": "3",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Display settings",
+   "poll": true
+  },
+  {
+   "index": 234,
+   "sub": 5,
+   "var_id": "V_Display_settings",
+   "var_name": "Display settings",
+   "name": "Decimal digits",
+   "label": "Decimal Digits",
+   "desc": "Display format of decimal places",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "1"
+    },
+    {
+     "value": "1",
+     "name": "0.1"
+    },
+    {
+     "value": "2",
+     "name": "0.01"
+    },
+    {
+     "value": "3",
+     "name": "0.001"
+    }
+   ],
+   "default": "2",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Display settings",
+   "poll": true
+  },
+  {
+   "index": 630,
+   "sub": 1,
+   "var_id": "V_MDC1_AO_Param",
+   "var_name": "MDC1 AO Param",
+   "name": "MVlow",
+   "label": "Analog Output MVlow",
+   "desc": "Measurement value for low analog output.",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -524287,
+    "max": 524287
+   },
+   "values": [],
+   "default": "-15000",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Analog output",
+   "poll": true
+  },
+  {
+   "index": 630,
+   "sub": 2,
+   "var_id": "V_MDC1_AO_Param",
+   "var_name": "MDC1 AO Param",
+   "name": "MVhigh",
+   "label": "Analog Output MVhigh",
+   "desc": "Measurement value for high analog output.",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -524287,
+    "max": 524287
+   },
+   "values": [],
+   "default": "15000",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Analog output",
+   "poll": true
+  },
+  {
+   "index": 635,
+   "sub": 0,
+   "var_id": "V_Pin2_AO_Value",
+   "var_name": "Pin 2 Analog Value",
+   "name": "Pin 2 Analog Value",
+   "label": "Pin 2 Analog Value",
+   "desc": "Monitor of analog output value on Pin 2.",
+   "access": "ro",
+   "kind": "float",
+   "bits": 32,
+   "range": null,
+   "values": [],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Analog output",
+   "poll": true
+  },
+  {
+   "index": 1085,
+   "sub": 0,
+   "var_id": "V_SSC1_Timer_mode",
+   "var_name": "SSC.1 Timer mode",
+   "name": "SSC.1 Timer mode",
+   "label": "SSC.1 Timer mode",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Deactivated"
+    },
+    {
+     "value": "1",
+     "name": "T-on delay"
+    },
+    {
+     "value": "2",
+     "name": "T-off delay"
+    },
+    {
+     "value": "3",
+     "name": "T-on/T-off delay"
+    },
+    {
+     "value": "4",
+     "name": "Impulse (one shot)"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Output 1 — SSC.1",
+   "poll": true
+  },
+  {
+   "index": 1087,
+   "sub": 0,
+   "var_id": "V_SSC1_Timer_setup",
+   "var_name": "SSC.1 Timer setup",
+   "name": "SSC.1 Timer setup",
+   "label": "SSC.1 Timer setup",
+   "desc": "SSC.1 Timer setup time in ms",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 1,
+    "max": 10000
+   },
+   "values": [],
+   "default": "100",
+   "gradient": 1,
+   "unit": "ms",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Output 1 — SSC.1",
+   "poll": true
+  },
+  {
+   "index": 4360,
+   "sub": 0,
+   "var_id": "V_Light_data_1",
+   "var_name": "Light data 1",
+   "name": "Light data 1",
+   "label": "Light data 1",
+   "desc": "First part 0-115 pixel of raw imager data",
+   "access": "ro",
+   "kind": "array",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": 116,
+   "element": {
+    "xsi": "UIntegerT",
+    "bits": 16,
+    "kind": "uint"
+   },
+   "group": "Measurement settings",
+   "poll": false,
+   "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+  },
+  {
+   "index": 4361,
+   "sub": 0,
+   "var_id": "V_Light_data_2",
+   "var_name": "Light data 2",
+   "name": "Light data 2",
+   "label": "Light data 2",
+   "desc": "Second part 116-230 pixel of raw imager data",
+   "access": "ro",
+   "kind": "array",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": 116,
+   "element": {
+    "xsi": "UIntegerT",
+    "bits": 16,
+    "kind": "uint"
+   },
+   "group": "Measurement settings",
+   "poll": false,
+   "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+  },
+  {
+   "index": 4362,
+   "sub": 0,
+   "var_id": "V_Light_data_3",
+   "var_name": "Light data 3",
+   "name": "Light data 3",
+   "label": "Light data 3",
+   "desc": "Third part 231-346 pixel of raw imager data",
+   "access": "ro",
+   "kind": "array",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": 116,
+   "element": {
+    "xsi": "UIntegerT",
+    "bits": 16,
+    "kind": "uint"
+   },
+   "group": "Measurement settings",
+   "poll": false,
+   "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+  },
+  {
+   "index": 4363,
+   "sub": 0,
+   "var_id": "V_Light_data_4",
+   "var_name": "Light data 4",
+   "name": "Light data 4",
+   "label": "Light data 4",
+   "desc": "Fourth part 347-462 pixel of raw imager data",
+   "access": "ro",
+   "kind": "array",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": 116,
+   "element": {
+    "xsi": "UIntegerT",
+    "bits": 16,
+    "kind": "uint"
+   },
+   "group": "Measurement settings",
+   "poll": false,
+   "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+  },
+  {
+   "index": 4364,
+   "sub": 0,
+   "var_id": "V_Light_data_5",
+   "var_name": "Light data 5",
+   "name": "Light data 5",
+   "label": "Light data 5",
+   "desc": "Fourth part 463-511 pixel of raw imager data",
+   "access": "ro",
+   "kind": "array",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": 48,
+   "element": {
+    "xsi": "UIntegerT",
+    "bits": 16,
+    "kind": "uint"
+   },
+   "group": "Measurement settings",
+   "poll": false,
+   "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+  },
+  {
+   "index": 4367,
+   "sub": 1,
+   "var_id": "V_roiSetup",
+   "var_name": "Region of interest",
+   "name": "ROI near",
+   "label": "ROI / Mask Near",
+   "desc": "Near limit value has to be smaller than far limit value",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -16500,
+    "max": 16500
+   },
+   "values": [],
+   "default": "-16500",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4367,
+   "sub": 2,
+   "var_id": "V_roiSetup",
+   "var_name": "Region of interest",
+   "name": "ROI far",
+   "label": "ROI / Mask Far",
+   "desc": "Far limit value has to be higher than near limit value",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -16500,
+    "max": 16500
+   },
+   "values": [],
+   "default": "16500",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4368,
+   "sub": 0,
+   "var_id": "V_samplePeriod",
+   "var_name": "Cycle time",
+   "name": "Cycle time",
+   "label": "Cycle time",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Auto"
+    },
+    {
+     "value": "333",
+     "name": "0.333ms"
+    },
+    {
+     "value": "500",
+     "name": "0.5 ms"
+    },
+    {
+     "value": "1000",
+     "name": "1 ms"
+    },
+    {
+     "value": "2000",
+     "name": "2 ms"
+    },
+    {
+     "value": "4000",
+     "name": "4 ms"
+    },
+    {
+     "value": "8000",
+     "name": "8 ms"
+    },
+    {
+     "value": "16000",
+     "name": "16 ms"
+    }
+   ],
+   "default": "1000",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4371,
+   "sub": 0,
+   "var_id": "V_SSC1_tolerance",
+   "var_name": "SSC.1 tolerance",
+   "name": "SSC.1 tolerance",
+   "label": "SSC.1 tolerance",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 32,
+   "range": {
+    "min": 0,
+    "max": 524287
+   },
+   "values": [],
+   "default": "600",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Output 1 — SSC.1",
+   "poll": true
+  },
+  {
+   "index": 4372,
+   "sub": 0,
+   "var_id": "V_SSC2_tolerance",
+   "var_name": "SSC.2 tolerance",
+   "name": "SSC.2 tolerance",
+   "label": "SSC.2 tolerance",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 32,
+   "range": {
+    "min": 0,
+    "max": 524287
+   },
+   "values": [],
+   "default": "600",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Output 2 — SSC.2",
+   "poll": true
+  },
+  {
+   "index": 4373,
+   "sub": 0,
+   "var_id": "V_measureAverageDeep",
+   "var_name": "Average filter",
+   "name": "Average filter",
+   "label": "Average filter",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Deactivated"
+    },
+    {
+     "value": "4",
+     "name": "4"
+    },
+    {
+     "value": "16",
+     "name": "16"
+    },
+    {
+     "value": "64",
+     "name": "64"
+    },
+    {
+     "value": "128",
+     "name": "128"
+    }
+   ],
+   "default": "16",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4374,
+   "sub": 0,
+   "var_id": "V_measureMedianDeep",
+   "var_name": "Median filter",
+   "name": "Median filter",
+   "label": "Median filter",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Deactivated"
+    },
+    {
+     "value": "3",
+     "name": "3"
+    },
+    {
+     "value": "7",
+     "name": "7"
+    },
+    {
+     "value": "15",
+     "name": "15"
+    }
+   ],
+   "default": "7",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4375,
+   "sub": 0,
+   "var_id": "V_countingDirection",
+   "var_name": "Measurement direction",
+   "name": "Measurement direction",
+   "label": "Measurement direction",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Positive"
+    },
+    {
+     "value": "1",
+     "name": "Negative"
+    }
+   ],
+   "default": "1",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4376,
+   "sub": 0,
+   "var_id": "V_offset",
+   "var_name": "Measurement value offset",
+   "name": "Measurement value offset",
+   "label": "Measurement value offset",
+   "desc": "",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -400000,
+    "max": 400000
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4377,
+   "sub": 0,
+   "var_id": "V_errorModeTime",
+   "var_name": "Error suppression time",
+   "name": "Error suppression time",
+   "label": "Error suppression time",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 32,
+   "range": {
+    "min": 1,
+    "max": 9999
+   },
+   "values": [],
+   "default": "100",
+   "gradient": 1,
+   "unit": "ms",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4378,
+   "sub": 0,
+   "var_id": "V_errorValue",
+   "var_name": "Substitute value",
+   "name": "Substitute value",
+   "label": "Substitute value",
+   "desc": "",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -999999,
+    "max": 999999
+   },
+   "values": [],
+   "default": "999999",
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4379,
+   "sub": 0,
+   "var_id": "V_errorOutputMode",
+   "var_name": "Error mode",
+   "name": "Error mode",
+   "label": "Error mode",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "User-defined value"
+    },
+    {
+     "value": "1",
+     "name": "Hold last value"
+    },
+    {
+     "value": "2",
+     "name": "Hold last value + timer"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4381,
+   "sub": 0,
+   "var_id": "V_Calibration_span",
+   "var_name": "Calibration span",
+   "name": "Calibration span",
+   "label": "Calibration span",
+   "desc": "",
+   "access": "rw",
+   "kind": "float",
+   "bits": 32,
+   "range": {
+    "min": -2.0,
+    "max": 2.0
+   },
+   "values": [],
+   "default": "1.0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4400,
+   "sub": 0,
+   "var_id": "V_MF_Debouncing",
+   "var_name": "Pin 5 debouncing",
+   "name": "Pin 5 debouncing",
+   "label": "Pin 5 debouncing",
+   "desc": "",
+   "access": "rw",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "true",
+     "name": "Yes"
+    },
+    {
+     "value": "false",
+     "name": "No"
+    }
+   ],
+   "default": "false",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Input / Pin 5",
+   "poll": true
+  },
+  {
+   "index": 4534,
+   "sub": 1,
+   "var_id": "V_firmwareVerification",
+   "var_name": "Firmware verification",
+   "name": "Firmware verification",
+   "label": "Firmware verification",
+   "desc": "Verification code and build date for verification of all firmware parts",
+   "access": "ro",
+   "kind": "string",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 19,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4534,
+   "sub": 2,
+   "var_id": "V_firmwareVerification",
+   "var_name": "Firmware verification",
+   "name": "Firmware build date",
+   "label": "Firmware verification — Firmware build date",
+   "desc": "Verification code and build date for verification of all firmware parts",
+   "access": "ro",
+   "kind": "string",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 19,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 16512,
+   "sub": 1,
+   "var_id": "V_SSP_MDC_Descriptor",
+   "var_name": "MDC Descriptor",
+   "name": "Lower Value",
+   "label": "MDC Descriptor: Lower Value",
+   "desc": "Shows the lower value of measurement range.",
+   "access": "ro",
+   "kind": "int",
+   "bits": 32,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Process data descriptor",
+   "poll": true
+  },
+  {
+   "index": 16512,
+   "sub": 2,
+   "var_id": "V_SSP_MDC_Descriptor",
+   "var_name": "MDC Descriptor",
+   "name": "Upper Value",
+   "label": "MDC Descriptor: Upper Value",
+   "desc": "Shows the upper value of measurement range.",
+   "access": "ro",
+   "kind": "int",
+   "bits": 32,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Process data descriptor",
+   "poll": true
+  },
+  {
+   "index": 16512,
+   "sub": 3,
+   "var_id": "V_SSP_MDC_Descriptor",
+   "var_name": "MDC Descriptor",
+   "name": "Unit",
+   "label": "MDC Descriptor: Unit",
+   "desc": "Shows the physical unit.",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 16,
+   "range": null,
+   "values": [
+    {
+     "value": "1001",
+     "name": "°C"
+    },
+    {
+     "value": "1005",
+     "name": "°"
+    },
+    {
+     "value": "1010",
+     "name": "m"
+    },
+    {
+     "value": "1034",
+     "name": "m³"
+    },
+    {
+     "value": "1061",
+     "name": "m/s"
+    },
+    {
+     "value": "1076",
+     "name": "m/s²"
+    },
+    {
+     "value": "1077",
+     "name": "Hz"
+    },
+    {
+     "value": "1085",
+     "name": "rpm"
+    },
+    {
+     "value": "1088",
+     "name": "kg"
+    },
+    {
+     "value": "1120",
+     "name": "N"
+    },
+    {
+     "value": "1126",
+     "name": "N·m"
+    },
+    {
+     "value": "1130",
+     "name": "Pa"
+    },
+    {
+     "value": "1164",
+     "name": "cSt"
+    },
+    {
+     "value": "1186",
+     "name": "W"
+    },
+    {
+     "value": "1209",
+     "name": "A"
+    },
+    {
+     "value": "1240",
+     "name": "V"
+    },
+    {
+     "value": "1299",
+     "name": "S/m"
+    },
+    {
+     "value": "1322",
+     "name": "kg/s"
+    },
+    {
+     "value": "1342",
+     "name": "%"
+    },
+    {
+     "value": "1349",
+     "name": "m³/h"
+    },
+    {
+     "value": "1383",
+     "name": "dB"
+    },
+    {
+     "value": "1422",
+     "name": "pH"
+    },
+    {
+     "value": "1423",
+     "name": "ppm"
+    },
+    {
+     "value": "1675",
+     "name": "B/s"
+    },
+    {
+     "value": "1684",
+     "name": "bit/s"
+    },
+    {
+     "value": "1689",
+     "name": "dBm"
+    },
+    {
+     "value": "1691",
+     "name": "°/s"
+    },
+    {
+     "value": "1692",
+     "name": "°/s²"
+    },
+    {
+     "value": "1694",
+     "name": "bit"
+    }
+   ],
+   "default": "1010",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Process data descriptor",
+   "poll": true
+  },
+  {
+   "index": 16512,
+   "sub": 4,
+   "var_id": "V_SSP_MDC_Descriptor",
+   "var_name": "MDC Descriptor",
+   "name": "Scale",
+   "label": "MDC Descriptor: Scale",
+   "desc": "Shows the multiplier for measurement value - 10exp(scale).",
+   "access": "ro",
+   "kind": "int",
+   "bits": 8,
+   "range": null,
+   "values": [],
+   "default": "-6",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Process data descriptor",
+   "poll": true
+  },
+  {
+   "index": 17341,
+   "sub": 0,
+   "var_id": "V_FU_FW_Password",
+   "var_name": "Firmware Password",
+   "name": "Firmware Password",
+   "label": "Firmware Password",
+   "desc": "",
+   "access": "wo",
+   "kind": "string",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 16,
+   "count": null,
+   "element": null,
+   "group": "Process data descriptor",
+   "poll": true
+  },
+  {
+   "index": 17342,
+   "sub": 0,
+   "var_id": "V_FU_HW_ID_Key",
+   "var_name": "Hardware Identification Key",
+   "name": "Hardware Identification Key",
+   "label": "Hardware Identification Key",
+   "desc": "Identifies the hardware for compatibility check with the firmware to be installed.",
+   "access": "ro",
+   "kind": "string",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 32,
+   "count": null,
+   "element": null,
+   "group": "Process data descriptor",
+   "poll": true
+  },
+  {
+   "index": 17343,
+   "sub": 0,
+   "var_id": "V_FU_BootmodeStatus",
+   "var_name": "Bootmode Status",
+   "name": "Bootmode Status",
+   "label": "Bootmode Status",
+   "desc": "",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Bootloader is inactive"
+    },
+    {
+     "value": "1",
+     "name": "Bootloader is active"
+    }
+   ],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Process data descriptor",
+   "poll": true
+  },
+  {
+   "index": 64,
+   "sub": 0,
+   "var_id": "V_DeviceSpecificName",
+   "var_name": "Device Specific Tag",
+   "name": "Device Specific Tag",
+   "label": "Device Specific Tag",
+   "desc": "This parameter will not be applicable to data storage!",
+   "access": "rw",
+   "kind": "string",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": "***",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 32,
+   "count": null,
+   "element": null,
+   "group": "Common settings",
+   "poll": true
+  },
+  {
+   "index": 121,
+   "sub": 0,
+   "var_id": "V_Pin2Configuration",
+   "var_name": "Pin 2 configuration",
+   "name": "Pin 2 configuration",
+   "label": "Pin 2 configuration",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Deactivated"
+    },
+    {
+     "value": "16",
+     "name": "Current Output"
+    },
+    {
+     "value": "17",
+     "name": "Voltage Output"
+    }
+   ],
+   "default": "16",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Analog output",
+   "poll": true
+  },
+  {
+   "index": 153,
+   "sub": 1,
+   "var_id": "V_Temperature",
+   "var_name": "Temperature",
+   "name": "Current temperature",
+   "label": "Temperature — Current",
+   "desc": "Sensor-internal temperature",
+   "access": "ro",
+   "kind": "int",
+   "bits": 8,
+   "range": {
+    "min": -128,
+    "max": 127
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 1,
+   "unit": "°C",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 153,
+   "sub": 2,
+   "var_id": "V_Temperature",
+   "var_name": "Temperature",
+   "name": "Max. temperature all time",
+   "label": "Temperature — Max. (all time)",
+   "desc": "Sensor-internal temperature",
+   "access": "ro",
+   "kind": "int",
+   "bits": 8,
+   "range": {
+    "min": -128,
+    "max": 127
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 1,
+   "unit": "°C",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 153,
+   "sub": 3,
+   "var_id": "V_Temperature",
+   "var_name": "Temperature",
+   "name": "Min. temperature all time",
+   "label": "Temperature — Min. (all time)",
+   "desc": "Sensor-internal temperature",
+   "access": "ro",
+   "kind": "int",
+   "bits": 8,
+   "range": {
+    "min": -128,
+    "max": 127
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 1,
+   "unit": "°C",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 153,
+   "sub": 4,
+   "var_id": "V_Temperature",
+   "var_name": "Temperature",
+   "name": "Max. temperature since last reset",
+   "label": "Temperature — Max. (since reset)",
+   "desc": "Sensor-internal temperature",
+   "access": "ro",
+   "kind": "int",
+   "bits": 8,
+   "range": {
+    "min": -128,
+    "max": 127
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 1,
+   "unit": "°C",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 153,
+   "sub": 5,
+   "var_id": "V_Temperature",
+   "var_name": "Temperature",
+   "name": "Min. temperature since last reset",
+   "label": "Temperature — Min. (since reset)",
+   "desc": "Sensor-internal temperature",
+   "access": "ro",
+   "kind": "int",
+   "bits": 8,
+   "range": {
+    "min": -128,
+    "max": 127
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 1,
+   "unit": "°C",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 190,
+   "sub": 1,
+   "var_id": "V_Operatinghours",
+   "var_name": "Operating hours",
+   "name": "Operating hours sensor",
+   "label": "Operating Hours — Sensor",
+   "desc": "",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 32,
+   "range": {
+    "min": 0,
+    "max": 1000000
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 1,
+   "unit": "h",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 190,
+   "sub": 2,
+   "var_id": "V_Operatinghours",
+   "var_name": "Operating hours",
+   "name": "Operating hours Laser",
+   "label": "Operating Hours — Laser",
+   "desc": "",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 32,
+   "range": {
+    "min": 0,
+    "max": 1000000
+   },
+   "values": [],
+   "default": "0",
+   "gradient": 1,
+   "unit": "h",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 16000,
+   "sub": 0,
+   "var_id": "V_DeviceIDSetup",
+   "var_name": "Device ID setup",
+   "name": "Device ID setup",
+   "label": "Device ID setup",
+   "desc": "Device ID change becomes active after next power cycle of the device. Device IDs supported: see value range.",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 32,
+   "range": null,
+   "values": [],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 1086,
+   "sub": 0,
+   "var_id": "V_SSC2_Timer_mode",
+   "var_name": "SSC.2 Timer mode",
+   "name": "SSC.2 Timer mode",
+   "label": "SSC.2 Timer mode",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Deactivated"
+    },
+    {
+     "value": "1",
+     "name": "T-on delay"
+    },
+    {
+     "value": "2",
+     "name": "T-off delay"
+    },
+    {
+     "value": "3",
+     "name": "T-on/T-off delay"
+    },
+    {
+     "value": "4",
+     "name": "Impulse (one shot)"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Output 2 — SSC.2",
+   "poll": true
+  },
+  {
+   "index": 1088,
+   "sub": 0,
+   "var_id": "V_SSC2_Timer_setup",
+   "var_name": "SSC.2 Timer setup",
+   "name": "SSC.2 Timer setup",
+   "label": "SSC.2 Timer setup",
+   "desc": "SSC.2 Timer setup time in ms",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 1,
+    "max": 10000
+   },
+   "values": [],
+   "default": "100",
+   "gradient": 1,
+   "unit": "ms",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Output 2 — SSC.2",
+   "poll": true
+  },
+  {
+   "index": 176,
+   "sub": 0,
+   "var_id": "V_LevelSwitchingPoint",
+   "var_name": "Signal level threshold",
+   "name": "Signal level threshold",
+   "label": "Signal level threshold",
+   "desc": "Signal level threshold",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 0,
+    "max": 4095
+   },
+   "values": [],
+   "default": "2048",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 177,
+   "sub": 0,
+   "var_id": "V_ExposureTime",
+   "var_name": "Exposure time",
+   "name": "Exposure time",
+   "label": "Exposure time",
+   "desc": "Current exposure time",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 16,
+   "range": null,
+   "values": [],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4389,
+   "sub": 1,
+   "var_id": "V_ErrorHistory",
+   "var_name": "Error history",
+   "name": "History 1",
+   "label": "Error History — 1",
+   "desc": "",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 13,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4389,
+   "sub": 2,
+   "var_id": "V_ErrorHistory",
+   "var_name": "Error history",
+   "name": "History 2",
+   "label": "Error History — 2",
+   "desc": "",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 13,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4389,
+   "sub": 3,
+   "var_id": "V_ErrorHistory",
+   "var_name": "Error history",
+   "name": "History 3",
+   "label": "Error History — 3",
+   "desc": "",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 13,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4389,
+   "sub": 4,
+   "var_id": "V_ErrorHistory",
+   "var_name": "Error history",
+   "name": "History 4",
+   "label": "Error History — 4",
+   "desc": "",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 13,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4389,
+   "sub": 5,
+   "var_id": "V_ErrorHistory",
+   "var_name": "Error history",
+   "name": "History 5",
+   "label": "Error History — 5",
+   "desc": "",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 13,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4389,
+   "sub": 6,
+   "var_id": "V_ErrorHistory",
+   "var_name": "Error history",
+   "name": "History 6",
+   "label": "Error History — 6",
+   "desc": "",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 13,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4389,
+   "sub": 7,
+   "var_id": "V_ErrorHistory",
+   "var_name": "Error history",
+   "name": "History 7",
+   "label": "Error History — 7",
+   "desc": "",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 13,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4389,
+   "sub": 8,
+   "var_id": "V_ErrorHistory",
+   "var_name": "Error history",
+   "name": "History 8",
+   "label": "Error History — 8",
+   "desc": "",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 13,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4389,
+   "sub": 9,
+   "var_id": "V_ErrorHistory",
+   "var_name": "Error history",
+   "name": "History 9",
+   "label": "Error History — 9",
+   "desc": "",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 13,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4389,
+   "sub": 10,
+   "var_id": "V_ErrorHistory",
+   "var_name": "Error history",
+   "name": "History 10",
+   "label": "Error History — 10",
+   "desc": "",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 13,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4390,
+   "sub": 1,
+   "var_id": "V_ErrorCounter",
+   "var_name": "Error Counter",
+   "name": "ErrCntHighTemp",
+   "label": "Error Counter — High Temp",
+   "desc": "Error counter of device high temperature",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 8,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4390,
+   "sub": 2,
+   "var_id": "V_ErrorCounter",
+   "var_name": "Error Counter",
+   "name": "ErrCntLowTemp",
+   "label": "Error Counter — Low Temp",
+   "desc": "Error counter of device low temprerature",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 8,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4390,
+   "sub": 3,
+   "var_id": "V_ErrorCounter",
+   "var_name": "Error Counter",
+   "name": "ErrCntOutShort",
+   "label": "Error Counter — Output Short",
+   "desc": "Error counter of output short-circuit",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 8,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4390,
+   "sub": 4,
+   "var_id": "V_ErrorCounter",
+   "var_name": "Error Counter",
+   "name": "ErrCntIPHYHighTemp",
+   "label": "Error Counter — IO-Link PHY High Temp",
+   "desc": "Error counter of IO-Link PHY high temperature",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 8,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4390,
+   "sub": 5,
+   "var_id": "V_ErrorCounter",
+   "var_name": "Error Counter",
+   "name": "ErrCntPowHigh",
+   "label": "Error Counter — Power High",
+   "desc": "Error counter of power supply voltage is high",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 8,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4390,
+   "sub": 6,
+   "var_id": "V_ErrorCounter",
+   "var_name": "Error Counter",
+   "name": "ErrCntPowLow",
+   "label": "Error Counter — Power Low",
+   "desc": "Error counter of power supply voltage is low",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 8,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4390,
+   "sub": 7,
+   "var_id": "V_ErrorCounter",
+   "var_name": "Error Counter",
+   "name": "ErrCntLaserDeg",
+   "label": "Error Counter — Laser Degradation",
+   "desc": "Error counter of laser degradation",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 8,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4390,
+   "sub": 8,
+   "var_id": "V_ErrorCounter",
+   "var_name": "Error Counter",
+   "name": "ErrCntAnaCurrOpen",
+   "label": "Error Counter — Analog Current Open",
+   "desc": "Error counter of analog current output open-circuit",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 8,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4390,
+   "sub": 9,
+   "var_id": "V_ErrorCounter",
+   "var_name": "Error Counter",
+   "name": "ErrCntAnaVolShort",
+   "label": "Error Counter — Analog Voltage Short",
+   "desc": "Error counter of analog voltage output short-circuit",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 8,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4390,
+   "sub": 10,
+   "var_id": "V_ErrorCounter",
+   "var_name": "Error Counter",
+   "name": "ErrCntAnaCompOH",
+   "label": "Error Counter — Analog Component Overheat",
+   "desc": "Error counter of analog component overheat",
+   "access": "ro",
+   "kind": "octets",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": 8,
+   "group": "Monitoring / device",
+   "poll": true
+  },
+  {
+   "index": 4384,
+   "sub": 0,
+   "var_id": "V_Peak_width",
+   "var_name": "Peak width",
+   "name": "Peak width",
+   "label": "Peak width",
+   "desc": "light waveform peak width",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 0,
+    "max": 511
+   },
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4369,
+   "sub": 0,
+   "var_id": "V_Peak_Select",
+   "var_name": "Peak selection",
+   "name": "Peak selection",
+   "label": "Peak selection",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "Off"
+    },
+    {
+     "value": "1",
+     "name": "Near side peak select"
+    },
+    {
+     "value": "3",
+     "name": "Far side peak select"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 1093,
+   "sub": 0,
+   "var_id": "V_Inverter_Ext_input",
+   "var_name": "Pin 5 input logic",
+   "name": "Pin 5 input logic",
+   "label": "Pin 5 input logic",
+   "desc": "",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "High active (Not inverted)"
+    },
+    {
+     "value": "1",
+     "name": "Low-active (Inverted)"
+    }
+   ],
+   "default": "0",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Input / Pin 5",
+   "poll": true
+  },
+  {
+   "index": 16010,
+   "sub": 0,
+   "var_id": "V_SEC_TI_SecurityLog",
+   "var_name": "Security Log",
+   "name": "Security Log",
+   "label": "Security Log",
+   "desc": "",
+   "access": "ro",
+   "kind": "array",
+   "bits": 0,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": 16,
+   "element": {
+    "xsi": "StringT",
+    "bits": 0,
+    "fixedLength": 12,
+    "kind": "string"
+   },
+   "group": "Monitoring / device",
+   "poll": false,
+   "unsupported_reason": "Array payload is larger than the master's 32-byte ISDU library area"
+  },
+  {
+   "index": 4396,
+   "sub": 0,
+   "var_id": "V_ReferenceThickness",
+   "var_name": "Reference thickness",
+   "name": "Reference thickness",
+   "label": "Reference thickness",
+   "desc": "Reference thickness",
+   "access": "rw",
+   "kind": "int",
+   "bits": 32,
+   "range": {
+    "min": -524287,
+    "max": 524287
+   },
+   "values": [],
+   "default": null,
+   "gradient": 0.001,
+   "unit": "mm",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4397,
+   "sub": 0,
+   "var_id": "V_DetectionThreshold",
+   "var_name": "Detection threshold",
+   "name": "Detection threshold",
+   "label": "Detection threshold",
+   "desc": "Detection threshold",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": {
+    "min": 0,
+    "max": 4095
+   },
+   "values": [],
+   "default": "250",
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "count": null,
+   "element": null,
+   "group": "Measurement settings",
+   "poll": true
+  },
+  {
+   "index": 4399,
+   "sub": 1,
+   "var_id": "V_MeasurementSignalStatus",
+   "var_name": "Measurement signal status",
+   "name": "Peak detection error",
+   "label": "Signal Status — Peak Detection Error",
+   "desc": "Indicates the status of peak detect error.",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "false",
+     "name": "Low"
+    },
+    {
+     "value": "true",
+     "name": "High"
+    }
+   ],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 5,
+   "field_bits": 1,
+   "record_bit_length": 8
+  },
+  {
+   "index": 4399,
+   "sub": 2,
+   "var_id": "V_MeasurementSignalStatus",
+   "var_name": "Measurement signal status",
+   "name": "Signal level warning",
+   "label": "Signal Status — Signal Level Warning",
+   "desc": "Indicates the status of signal level warning",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "false",
+     "name": "Low"
+    },
+    {
+     "value": "true",
+     "name": "High"
+    }
+   ],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 4,
+   "field_bits": 1,
+   "record_bit_length": 8
+  },
+  {
+   "index": 4399,
+   "sub": 3,
+   "var_id": "V_MeasurementSignalStatus",
+   "var_name": "Measurement signal status",
+   "name": "Signal peak height warning",
+   "label": "Signal Status — Signal Peak Height Warning",
+   "desc": "Indicates the status of weak peak detection",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "false",
+     "name": "Low"
+    },
+    {
+     "value": "true",
+     "name": "High"
+    }
+   ],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 3,
+   "field_bits": 1,
+   "record_bit_length": 8
+  },
+  {
+   "index": 4399,
+   "sub": 4,
+   "var_id": "V_MeasurementSignalStatus",
+   "var_name": "Measurement signal status",
+   "name": "Signal peak shape warning",
+   "label": "Signal Status — Signal Peak Shape Warning",
+   "desc": "Indicates the status of wide peak detection",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "false",
+     "name": "Low"
+    },
+    {
+     "value": "true",
+     "name": "High"
+    }
+   ],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 2,
+   "field_bits": 1,
+   "record_bit_length": 8
+  },
+  {
+   "index": 4399,
+   "sub": 5,
+   "var_id": "V_MeasurementSignalStatus",
+   "var_name": "Measurement signal status",
+   "name": "Interference peak warning",
+   "label": "Signal Status — Interference Peak Warning",
+   "desc": "The max. value of the light distribution is estimated as the peak",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "false",
+     "name": "Low"
+    },
+    {
+     "value": "true",
+     "name": "High"
+    }
+   ],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 1,
+   "field_bits": 1,
+   "record_bit_length": 8
+  },
+  {
+   "index": 4399,
+   "sub": 6,
+   "var_id": "V_MeasurementSignalStatus",
+   "var_name": "Measurement signal status",
+   "name": "Exposure time warning",
+   "label": "Signal Status — Exposure Time Warning",
+   "desc": "The exposure time reached the max. value of the cycle time",
+   "access": "ro",
+   "kind": "bool",
+   "bits": 0,
+   "range": null,
+   "values": [
+    {
+     "value": "false",
+     "name": "Low"
+    },
+    {
+     "value": "true",
+     "name": "High"
+    }
+   ],
+   "default": null,
+   "gradient": 0.0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Measurement settings",
+   "poll": true,
+   "record_sub0": true,
+   "bit_offset": 0,
+   "field_bits": 1,
+   "record_bit_length": 8
+  },
+  {
+   "index": 2,
+   "sub": 0,
+   "var_id": "V_Sys_SystemCommand",
+   "var_name": "System Command",
+   "name": "System Command",
+   "label": "System Command",
+   "desc": "IO-Link standard system command (write-only).",
+   "access": "wo",
+   "kind": "uint",
+   "bits": 8,
+   "range": null,
+   "values": [
+    {
+     "value": "129",
+     "name": "Application reset"
+    },
+    {
+     "value": "131",
+     "name": "Back-to-box"
+    },
+    {
+     "value": "65",
+     "name": "Teach SP1"
+    },
+    {
+     "value": "66",
+     "name": "Teach SP2"
+    },
+    {
+     "value": "80",
+     "name": "Start unlocking sequence"
+    },
+    {
+     "value": "81",
+     "name": "Unlocking command 1"
+    },
+    {
+     "value": "82",
+     "name": "Unlocking command 2"
+    },
+    {
+     "value": "126",
+     "name": "Locator Start"
+    },
+    {
+     "value": "127",
+     "name": "Locator Stop"
+    },
+    {
+     "value": "192",
+     "name": "Save Customer Settings"
+    },
+    {
+     "value": "193",
+     "name": "Restore Customer Settings"
+    },
+    {
+     "value": "194",
+     "name": "Zero point teach"
+    },
+    {
+     "value": "195",
+     "name": "Zero point reset"
+    },
+    {
+     "value": "196",
+     "name": "Calibration"
+    },
+    {
+     "value": "130",
+     "name": "Restore factory settings"
+    },
+    {
+     "value": "128",
+     "name": "Device reset"
+    },
+    {
+     "value": "165",
+     "name": "Count reset"
+    }
+   ],
+   "default": null,
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Device commands",
+   "poll": true
+  },
+  {
+   "index": 12,
+   "sub": 0,
+   "var_id": "V_DeviceAccessLocks",
+   "var_name": "Device Access Locks",
+   "name": "Device lock (Local user interface)",
+   "label": "Device Lock (Local User Interface)",
+   "desc": "Locks/unlocks parameterization from the device's local UI (index 12).",
+   "access": "rw",
+   "kind": "uint",
+   "bits": 16,
+   "range": null,
+   "values": [
+    {
+     "value": "0",
+     "name": "None (unlocked)"
+    },
+    {
+     "value": "1",
+     "name": "Locked"
+    }
+   ],
+   "default": null,
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "fixedLength": null,
+   "group": "Device commands",
+   "poll": true
+  }
+ ]
+}

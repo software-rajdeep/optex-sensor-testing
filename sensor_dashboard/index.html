@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPTEX Sensor Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="sensor-picker">
+        <label for="sensorSearch">Sensor</label>
+        <div class="picker-row">
+          <input type="search" id="sensorSearch" placeholder="Search sensor…" autocomplete="off" aria-label="Search sensor">
+          <select id="sensorSelect" aria-label="Select sensor"></select>
+        </div>
+      </div>
+      <h1 id="sensorTitle">OPTEX ZA-BL150</h1>
+    </div>
+    <div class="topbar-right">
+      <div id="conn" class="pill pill-off">Connecting…</div>
+      <div class="updated">Updated <span id="updated">—</span></div>
+      <button id="refreshBtn" class="btn btn-ghost-light" title="Re-read every parameter from the sensor">Refresh all</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- master / device notice -->
+  <div id="notice" class="notice hidden"></div>
+
+  <!-- live reading -->
+  <section class="grid-live">
+    <div class="card measure-card">
+      <div class="card-head">
+        <h2>Live measurement</h2>
+      </div>
+      <div class="measure-body">
+        <div class="measure-value" id="m_value">—</div>
+        <div class="measure-meta" id="m_meta">waiting for the sensor…</div>
+        <div class="range-wrap">
+          <div class="range-labels"><span id="r_min">—</span><span id="r_max">—</span></div>
+          <div class="range-track"><div class="range-fill" id="r_fill"></div><div class="range-marker" id="r_marker"></div></div>
+        </div>
+      </div>
+      <div class="chip-row" id="signal_chips"></div>
+    </div>
+
+    <div class="card device-card">
+      <div class="card-head"><h2>Device identity</h2></div>
+      <dl class="kv">
+        <dt>Product</dt><dd id="id_product">—</dd>
+        <dt>Serial number</dt><dd id="id_serial">—</dd>
+        <dt>Hardware / firmware</dt><dd id="id_versions">—</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- read-only monitoring readings -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Monitoring</h2>
+    </div>
+    <div class="reading-grid" id="readingGrid"></div>
+  </section>
+
+  <!-- tabs -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="menu">Setting menu</button>
+    <button class="tab" data-tab="all">All parameters</button>
+    <button class="tab" data-tab="rw">Writable inputs</button>
+    <button class="tab" data-tab="ro">Read-only</button>
+    <button class="tab" data-tab="manual">Manual reference</button>
+  </nav>
+
+  <section class="panel" id="panel-all">
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search parameters…">
+      <select id="groupFilter"><option value="">All groups</option></select>
+    </div>
+    <div class="table-wrap">
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th style="width:24%">Parameter</th>
+            <th style="width:17%">Live value</th>
+            <th style="width:9%">Access</th>
+            <th style="width:19%">Range / options</th>
+            <th style="width:7%">Default</th>
+            <th style="width:24%">Input</th>
+          </tr>
+        </thead>
+        <tbody id="paramBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-manual">
+
+    <!-- ZA-BL150 manual reference -->
+    <div class="manual-sensor" data-sensor="za_bl150">
+      <div class="card">
+        <div class="card-head">
+          <h2>Manual reference — ZA-BL150</h2>
+        </div>
+        <div class="manual-layout">
+          <div class="manual-tables">
+            <h3>Table 1 — Setting menu list (first / second level)</h3>
+            <table class="ref-table">
+              <thead><tr><th>Menu</th><th>Setting / range</th><th>Default</th><th>Writable</th></tr></thead>
+              <tbody>
+                <tr><td>P1 NO, NC</td><td>NO / NC</td><td>NO</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>P2 Response Time</td><td>1 / 10 / 20 / 50 ms</td><td>50 ms</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>P3 Delay Mode</td><td>OFF / ON Delay / OFF Delay / One-shot</td><td>OFF</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>P4 Delay Time</td><td>0 – 9999 ms</td><td>5 ms</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>P5 Hysteresis</td><td>BL150: 0.1 – 99.9 mm (model dependent)</td><td>1 mm</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>P6 Applications</td><td>Auto / High Sensitivity / Fixed High Sensitivity</td><td>Auto</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>P7 Input</td><td>Laser OFF / Laser ON / Teach / Zero set / Count reset / Synchronous</td><td>Laser OFF</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>P8 Output / display</td><td>Output function, display language, eco, logo</td><td>—</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>P9 Initialization</td><td>Initialization / factory settings / count reset</td><td>—</td><td><span class="badge badge-rw">Input</span></td></tr>
+              </tbody>
+            </table>
+
+            <h3>Table 2 — [PA]-[K1] Function</h3>
+            <table class="ref-table">
+              <thead><tr><th>Menu</th><th>Setting / range</th><th>Default</th><th>Writable</th></tr></thead>
+              <tbody>
+                <tr><td>C1 Applications</td><td>Invert / Standard</td><td>Standard</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>C2 Peak/Bottom</td><td>Peak distance / bottom distance hold</td><td>—</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>C3 Zero-set Teach</td><td>Enable / Disable</td><td>Enable</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>C4 Zero set</td><td>ON / OFF</td><td>ON</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>C5 Hysteresis</td><td>BL150: 0.1 – 99.9 mm</td><td>1 mm</td><td><span class="badge badge-rw">Input</span></td></tr>
+              </tbody>
+            </table>
+
+            <h3>Table 3 — [PA]-[K2] Maintenance</h3>
+            <table class="ref-table">
+              <thead><tr><th>Menu</th><th>Setting / range</th><th>Default</th><th>Writable</th></tr></thead>
+              <tbody>
+                <tr><td>E1 Maintenance Days</td><td>0 – 5000 days</td><td>5000</td><td><span class="badge badge-ro">Read-only</span> (monitor)</td></tr>
+                <tr><td>E2 Maintenance Event</td><td>0 – 5000 days</td><td>0</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>E3 Laser Lifetime</td><td>0 – 5000 days</td><td>5000</td><td><span class="badge badge-ro">Read-only</span> (monitor)</td></tr>
+                <tr><td>E4 Laser Lifetime Event</td><td>0 – 5000 days</td><td>0</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>E5 Total Operating Time</td><td>seconds</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+                <tr><td>E6 Operating Time</td><td>seconds</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+                <tr><td>E7 Laser Operating Time</td><td>seconds</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+                <tr><td>E8 Temperature</td><td>°C</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+                <tr><td>E9 Input Voltage</td><td>V</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+                <tr><td>E10 Model Name</td><td>ZA-BL150</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+                <tr><td>E11 Serial Number</td><td>2552207220001L</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+                <tr><td>E12 Firmware Version</td><td>22.1</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+                <tr><td>E13 Error</td><td>error information</td><td>0</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+                <tr><td>E14 Transmission Rate</td><td>COM3 / COM2</td><td>COM3</td><td><span class="badge badge-rw">Input</span></td></tr>
+              </tbody>
+            </table>
+
+            <h3>Table 4 — [PA]-[K3] Output 2</h3>
+            <table class="ref-table">
+              <thead><tr><th>Menu</th><th>Setting / range</th><th>Default</th><th>Writable</th></tr></thead>
+              <tbody>
+                <tr><td>U1 Target Model</td><td>Displacement / 1-point / window / two point</td><td>Displacement</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>U2 Threshold 1</td><td>Same as SSC.2 SP1</td><td>0</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>U3 Threshold 2</td><td>Same as SSC.2 SP2</td><td>0</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>U4 NO / NC</td><td>Same as P1</td><td>NO</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>U5 Delay Mode</td><td>Same as P3</td><td>OFF</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>U6 Delay Time</td><td>Same as P4</td><td>5 ms</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>U7 Hysteresis</td><td>Same as P5</td><td>1 mm</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>U8 OUT2 Function</td><td>Normal / count / edge / error</td><td>Normal</td><td><span class="badge badge-rw">Input</span></td></tr>
+                <tr><td>U9 Counter</td><td>OUT2 count / count threshold</td><td>0</td><td><span class="badge badge-rw">Input</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="manual-photo">
+            <h3>Manual photo</h3>
+            <a href="/manual-photo.jpeg" target="_blank" rel="noopener"><img src="/manual-photo.jpeg" alt="ZA-BL150 setting menu manual photo"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CD2S-50 manual reference -->
+    <div class="manual-sensor" data-sensor="cd2s50">
+      <div class="card">
+        <div class="card-head">
+          <h2>Manual reference — CD2S-50</h2>
+        </div>
+        <p class="muted small">Menu list from the supplied FASTUS CD2S Series recreated technical manual (CD2S-50.pdf) and the OPTEX FA CD2S-50 IODD. Output 2 settings can only be changed over IO-Link.</p>
+        <div class="manual-tables">
+          <h3>Basic settings</h3>
+          <table class="ref-table">
+            <thead><tr><th>Item</th><th>Settings</th><th>Default</th><th>Writable</th></tr></thead>
+            <tbody>
+              <tr><td>Language</td><td>English / German / Spanish / Simplified Chinese / Japanese / Traditional Chinese / Korean</td><td>Japanese</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>Output polarity</td><td>PNP / NPN / PP</td><td>NPN</td><td><span class="badge badge-ro">Not in IODD</span></td></tr>
+              <tr><td>Analog output</td><td>4–20 mA / 0–10 V / OFF</td><td>4–20 mA</td><td><span class="badge badge-rw">Input</span></td></tr>
+            </tbody>
+          </table>
+
+          <h3>A. Measurement setting</h3>
+          <table class="ref-table">
+            <thead><tr><th>Code</th><th>Item</th><th>Setting / range</th><th>Default</th></tr></thead>
+            <tbody>
+              <tr><td>A1</td><td>Sampling period</td><td>333 µs / 500 µs / 1 ms / 2 ms / 4 ms / 8 ms / 16 ms / Auto</td><td>1 ms</td></tr>
+              <tr><td>A2</td><td>Moving average</td><td>OFF / 4 / 16 / 64 / 128</td><td>16</td></tr>
+              <tr><td>A3</td><td>Median filter</td><td>OFF / 3 / 7 / 15</td><td>7</td></tr>
+              <tr><td>A4</td><td>Measurement direction</td><td>Positive / Negative</td><td>Negative</td></tr>
+              <tr><td>A5</td><td>Measured value offset</td><td>−400.000 to +400.000 mm</td><td>0</td></tr>
+              <tr><td>A6</td><td>Mask Near</td><td>CD2S-50: −16.5 to +16.5 mm</td><td>−16.5 mm</td></tr>
+              <tr><td>A7</td><td>Mask Far</td><td>CD2S-50: −16.5 to +16.5 mm</td><td>+16.5 mm</td></tr>
+              <tr><td>A8</td><td>Error Mode</td><td>Clamp value / Hold last value / Hold last value + timer</td><td>Clamp value</td></tr>
+              <tr><td>A9</td><td>Set Clamp Value</td><td>−999.999 to +999.999 mm</td><td>999.999</td></tr>
+              <tr><td>A10</td><td>Error Hold Time</td><td>1 to 9999 ms</td><td>200</td></tr>
+              <tr><td>A11</td><td>Span Teach</td><td>−2.0 to +2.0</td><td>—</td></tr>
+              <tr><td>A12</td><td>Peak Select</td><td>OFF / Near side / Far side</td><td>OFF</td></tr>
+              <tr><td>A13</td><td>Peak Selection Threshold</td><td>0 to 4095</td><td>250</td></tr>
+            </tbody>
+          </table>
+
+          <h3>B. Digital Output 1 / Digital Output 2</h3>
+          <table class="ref-table">
+            <thead><tr><th>Code</th><th>Item</th><th>Setting / range</th><th>Default</th></tr></thead>
+            <tbody>
+              <tr><td>B1</td><td>Mode</td><td>1 point / Window / FGS 1-point / Light level error / 2 point / OFF</td><td>1 point</td></tr>
+              <tr><td>B2</td><td>Teach 1 Auto</td><td>Saves the current value as SP1</td><td>—</td></tr>
+              <tr><td>B3</td><td>Threshold 1</td><td>Near end to Far end</td><td>Near end / Light level 250</td></tr>
+              <tr><td>B4</td><td>Teach 2 Auto</td><td>Saves the current value as SP2</td><td>—</td></tr>
+              <tr><td>B5</td><td>Threshold 2</td><td>Near end to Far end</td><td>Far end</td></tr>
+              <tr><td>B6</td><td>Output Mode</td><td>N.O. / N.C.</td><td>N.O.</td></tr>
+              <tr><td>B7</td><td>Delay Timer</td><td>OFF / On delay / Off delay / On / Off delay / One shot</td><td>OFF</td></tr>
+              <tr><td>B8</td><td>Timer Set</td><td>1 to 60000 ms</td><td>100</td></tr>
+              <tr><td>B9</td><td>Hysteresis</td><td>0 to 524.287 mm (model-dependent)</td><td>Model-dependent</td></tr>
+              <tr><td>B10</td><td>Tolerance</td><td>0 to 524.287 mm (model-dependent)</td><td>Model-dependent</td></tr>
+            </tbody>
+          </table>
+
+          <h3>C. Analog output</h3>
+          <table class="ref-table">
+            <thead><tr><th>Code</th><th>Item</th><th>Setting / range</th><th>Default</th></tr></thead>
+            <tbody>
+              <tr><td>C1</td><td>Analog Output</td><td>4–20 mA / 0–10 V / OFF</td><td>4–20 mA</td></tr>
+              <tr><td>C2</td><td>4 mA Teach</td><td>Teach and save current measurement value as 4 mA point</td><td>—</td></tr>
+              <tr><td>C3</td><td>4 mA Manual</td><td>Near end to Far end</td><td>Near end</td></tr>
+              <tr><td>C4</td><td>20 mA Teach</td><td>Teach and save current measurement value as 20 mA point</td><td>—</td></tr>
+              <tr><td>C5</td><td>20 mA Manual</td><td>Near end to Far end</td><td>Far end</td></tr>
+              <tr><td>C6</td><td>0 V Teach</td><td>Teach and save current measurement value as 0 V point</td><td>—</td></tr>
+              <tr><td>C7</td><td>0 V Manual</td><td>Near end to Far end</td><td>Near end</td></tr>
+              <tr><td>C8</td><td>10 V Teach</td><td>Teach and save current measurement value as 10 V point</td><td>—</td></tr>
+              <tr><td>C9</td><td>10 V Manual</td><td>Near end to Far end</td><td>Far end</td></tr>
+            </tbody>
+          </table>
+
+          <h3>D. Input</h3>
+          <table class="ref-table">
+            <thead><tr><th>Code</th><th>Item</th><th>Setting / range</th><th>Default</th></tr></thead>
+            <tbody>
+              <tr><td>D1</td><td>Input Function</td><td>OFF / Threshold Teach / Analog Teach / Hold / Zero-point Teach / Laser OFF</td><td>OFF</td></tr>
+              <tr><td>D2</td><td>Input Hold Mode</td><td>Measured value / Peak value / Lowest value</td><td>Measured value</td></tr>
+              <tr><td>D3</td><td>Input Delay</td><td>No / Yes</td><td>No</td></tr>
+              <tr><td>D4</td><td>Input Mode</td><td>N.O. / N.C.</td><td>N.O.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>E. Device</h3>
+          <table class="ref-table">
+            <thead><tr><th>Code</th><th>Item</th><th>Setting / range</th><th>Default</th></tr></thead>
+            <tbody>
+              <tr><td>E1</td><td>Reset Factory Settings</td><td>No / Yes</td><td>No</td></tr>
+              <tr><td>E2</td><td>Save Customer Settings</td><td>No / Yes</td><td>No</td></tr>
+              <tr><td>E3</td><td>Apply Customer Settings</td><td>No / Yes</td><td>No</td></tr>
+              <tr><td>E4</td><td>Reset Calibration</td><td>No / Yes</td><td>No</td></tr>
+              <tr><td>E5</td><td>Language</td><td>English / German / Spanish / Simplified Chinese / Japanese / Traditional Chinese / Korean</td><td>Japanese</td></tr>
+              <tr><td>E6</td><td>Display Off Time</td><td>OFF / 10 / 20 / 30 / 60 / 120 / 300 / 600 sec</td><td>300</td></tr>
+              <tr><td>E7</td><td>Display Brightness</td><td>0 / 10 / 20 / 30 / 40 / 50 / 60 / 70 / 80 / 90 / 100%</td><td>30</td></tr>
+              <tr><td>E8</td><td>Rotate Display</td><td>0° / 180°</td><td>0°</td></tr>
+              <tr><td>E9</td><td>Laser</td><td>ON / OFF</td><td>ON</td></tr>
+              <tr><td>E10</td><td>Output Polarity</td><td>PNP / NPN / PP</td><td>NPN</td></tr>
+              <tr><td>E11</td><td>No. of Decimal Places</td><td>0.0 / 0.1 / 0.01 / 0.001</td><td>Model-dependent</td></tr>
+            </tbody>
+          </table>
+
+          <h3>G. Information</h3>
+          <table class="ref-table">
+            <thead><tr><th>Code</th><th>Item</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>G1</td><td>Model Number</td><td>Product No.</td></tr>
+              <tr><td>G2</td><td>Serial Number</td><td>Production period of the product</td></tr>
+              <tr><td>G3</td><td>Firmware Version</td><td>Software version of the product</td></tr>
+              <tr><td>G4</td><td>Sensor Operating Hours</td><td>Total time with sensor powered on (hours / minutes)</td></tr>
+              <tr><td>G5</td><td>Laser Operating Hours</td><td>Total time of laser emission (hours / minutes)</td></tr>
+              <tr><td>G6</td><td>Internal Temperature</td><td>Sensor internal temperature (°C)</td></tr>
+              <tr><td>G7</td><td>Error Counter</td><td>Number of errors counted per error type</td></tr>
+              <tr><td>G8</td><td>Error History</td><td>Up to 10 errors stored; oldest overwritten by newest</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Output 2 (IO-Link only)</h3>
+          <table class="ref-table">
+            <thead><tr><th>Menu</th><th>Setting / range</th><th>Default</th></tr></thead>
+            <tbody>
+              <tr><td>U1 Mode</td><td>Deactivated / Single point / Window / Two point / FGS / Signal level warning</td><td>Single point</td></tr>
+              <tr><td>U2 Threshold 1 (SP1)</td><td>−16.5 to +16.5 mm (SSC.2 SP1)</td><td>−15.000 mm</td></tr>
+              <tr><td>U3 Threshold 2 (SP2)</td><td>−16.5 to +16.5 mm (SSC.2 SP2)</td><td>+15.000 mm</td></tr>
+              <tr><td>U4 Logic</td><td>High active / Low active</td><td>High active</td></tr>
+              <tr><td>U5 Timer mode</td><td>Deactivated / T-on / T-off / T-on/off / Impulse</td><td>Deactivated</td></tr>
+              <tr><td>U6 Timer setup</td><td>1 to 10000 ms</td><td>100 ms</td></tr>
+              <tr><td>U7 Hysteresis</td><td>0.001 to 524.287 mm</td><td>0.150 mm</td></tr>
+              <tr><td>U8 Tolerance</td><td>0 to 524.287 mm</td><td>0.600 mm</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SA-80T-4IO manual reference -->
+    <div class="manual-sensor" data-sensor="sa80t4io">
+      <div class="card">
+        <div class="card-head">
+          <h2>Manual reference — SA-80T-4IO</h2>
+        </div>
+        <p class="muted small">From the supplied OPTEX FA SA-80 Series datasheet (SA-80_datasheet_7803901.pdf), drawing OPTEX-FA_SA-80-4IO_2d-EN.dxf and IODD OPTEX_FA-SA-20220114-IODD1.1.xml.</p>
+        <div class="manual-tables">
+          <h3>Specifications</h3>
+          <table class="ref-table">
+            <thead><tr><th>Item</th><th>SA-80T-4IO</th></tr></thead>
+            <tbody>
+              <tr><td>Type</td><td>M18 cylindrical thermometer, IO-Link</td></tr>
+              <tr><td>Measurement range</td><td>0 to +400 °C (32 to 752 °F)</td></tr>
+              <tr><td>Field of view</td><td>ø80 mm at 500 mm</td></tr>
+              <tr><td>Optics</td><td>Thermopile / 8 to 14 µm, silicon lens</td></tr>
+              <tr><td>Response time</td><td>3 ms (IO-Link)</td></tr>
+              <tr><td>Accuracy</td><td>0 to 200 °C: ±2 °C; 201 to 400 °C: ±1% of reading</td></tr>
+              <tr><td>Repeatability</td><td>±1 °C</td></tr>
+              <tr><td>Emissivity adjustment</td><td>0.1 to 1.2</td></tr>
+              <tr><td>Supply voltage</td><td>18 to 30 VDC ±10% (IO-Link power supply)</td></tr>
+              <tr><td>Current consumption</td><td>Max. 50 mA</td></tr>
+              <tr><td>Communication</td><td>IO-Link V1.1, COM2 (38.4 kbps), min. cycle time 3 ms</td></tr>
+              <tr><td>Process data</td><td>4 bytes input / 0 bytes output</td></tr>
+              <tr><td>Connection</td><td>M12 4-pin, 300 mm pigtail cable</td></tr>
+              <tr><td>Protection</td><td>IP67, ambient 0 to +70 °C (operating), storage −20 to +70 °C</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Process data (32-bit input, selected by index 192)</h3>
+          <table class="ref-table">
+            <thead><tr><th>Selection</th><th>Bits 16–31 (measured temp.)</th><th>Bits 1–15</th><th>Bit 0</th></tr></thead>
+            <tbody>
+              <tr><td>0 — Peak Hold (°C)</td><td>Measured Temperature, 0.1 °C/LSB</td><td>Peak Hold (°C), 0.1 °C/LSB</td><td>Output State</td></tr>
+              <tr><td>1 — Valley Hold (°C)</td><td>Measured Temperature, 0.1 °C/LSB</td><td>Valley Hold (°C), 0.1 °C/LSB</td><td>Output State</td></tr>
+              <tr><td>2 — Ambient Temperature (°C)</td><td>Measured Temperature, 0.1 °C/LSB</td><td>Ambient Temperature (°C), 0.1 °C/LSB</td><td>Output State</td></tr>
+              <tr><td>3 — Peak Hold (°F)</td><td>Measured Temperature, 0.1 °F/LSB</td><td>Peak Hold (°F), 0.1 °F/LSB</td><td>Output State</td></tr>
+              <tr><td>4 — Valley Hold (°F)</td><td>Measured Temperature, 0.1 °F/LSB</td><td>Valley Hold (°F), 0.1 °F/LSB</td><td>Output State</td></tr>
+              <tr><td>5 — Ambient Temperature (°F)</td><td>Measured Temperature, 0.1 °F/LSB</td><td>Ambient Temperature (°F), 0.1 °F/LSB</td><td>Output State</td></tr>
+            </tbody>
+          </table>
+
+          <h3>IO-Link parameters (IODD)</h3>
+          <table class="ref-table">
+            <thead><tr><th>Index</th><th>Parameter</th><th>Range / options</th><th>Default</th><th>Access</th></tr></thead>
+            <tbody>
+              <tr><td>2</td><td>System Command</td><td>Restore factory setting / Hold Reset / Device reset</td><td>—</td><td><span class="badge badge-rw">Command</span></td></tr>
+              <tr><td>12</td><td>Device Access Locks</td><td>None / Parameters / Data storage / Both</td><td>—</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>64</td><td>Emissivity</td><td>0.100 to 1.200 (0.001 steps)</td><td>0.950</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>65</td><td>Response Time</td><td>1 to 100 s</td><td>10 s</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>66</td><td>Emissivity Teaching (Target Temp.)</td><td>0.0 to 752.0 °C</td><td>100.0 °C</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>67</td><td>Alarm Upper Limit</td><td>0.0 to 752.0 °C</td><td>400.0 °C</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>68</td><td>Alarm Lower Limit</td><td>0.0 to 752.0 °C</td><td>0.0 °C</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>128</td><td>Timer Function</td><td>Off / On+Off Delay / One-Shot</td><td>Off</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>129</td><td>One Shot Timer</td><td>1 to 100 s</td><td>10 s</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>130</td><td>On Delay Timer</td><td>0 to 100 s</td><td>10 s</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>131</td><td>Off Delay Timer</td><td>0 to 100 s</td><td>10 s</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>132</td><td>Alarm Selection</td><td>None / Upper Limit Only / Lower Limit Only / Upper+Lower Limit</td><td>Upper+Lower Limit</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>133</td><td>Alarm Hysteresis</td><td>0.0 to 18.0 °C</td><td>2.0 °C</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>160</td><td>Predicted Maintenance Days</td><td>0 to 3653 d</td><td>3653 d</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>161</td><td>Maintenance Event Hours</td><td>0 to 88000 h</td><td>0 h</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>162</td><td>Operating Time</td><td>hours</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+              <tr><td>192</td><td>Process Data Selection</td><td>Peak/Valley/Ambient (°C or °F)</td><td>Peak Hold (°C)</td><td><span class="badge badge-rw">Input</span></td></tr>
+              <tr><td>193</td><td>Teaching Status</td><td>OK / Out of Range / Cannot be calculated</td><td>—</td><td><span class="badge badge-ro">Read-only</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
