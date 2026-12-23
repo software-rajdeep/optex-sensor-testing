@@ -784,6 +784,10 @@
       '<span class="chip ' + esc(c.cls) + '">' + esc(c.text) + "</span>").join("");
 
     // identity
+    $("id_vendor").textContent = (l.vendor || "-") + (l.vendor_text ? "  (" + l.vendor_text + ")" : "");
+    $("id_product_function").textContent = l.product_text || "-";
+    $("id_product_id").textContent = l.product_id || String(cfg.productId);
+    $("id_tag").textContent = l.application_tag || "-";
     $("id_product").textContent = (l.product || cfg.short) + "  (ID " + cfg.productId + ")";
     $("id_serial").textContent = l.serial || "…";
     $("id_versions").textContent = (l.hardware != null ? "HW " + l.hardware : "HW —") + " / " + (l.firmware != null ? "FW " + l.firmware : "FW —");

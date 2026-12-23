@@ -52,6 +52,14 @@ UNIT_NAMES = {
     "1289": "ms", "1342": "%",
 }
 
+# Scale/unit hints for direct (non-record) variables.
+DIRECT_HINTS = {
+    (65, 0): {"gradient": 0.1, "unit": "mm"},
+    (160, 0): {"gradient": 1, "unit": "day"},
+    (162, 0): {"gradient": 1, "unit": "day"},
+    (163, 0): {"gradient": 1, "unit": "day"},
+}
+
 
 def parse_type(e):
     tag = strip(e.tag)
@@ -222,7 +230,10 @@ VALUE_NAME_OVERRIDE = {
     (63, 1): {"0": "NO", "1": "NC"},
     (64, 3): {"0": "Auto", "1": "Fix", "2": "Auto+High Sensitivity", "3": "Fix+High Sensitivity"},
     (192, 2): {"0": "English", "1": "日本語", "2": "简体中文"},
-    (192, 3): {"0": "ON", "1": "ECO", "2": "OFF"},
+    (192, 3): {"0": "ON", "1": "Eco", "2": "OFF"},
+    (61, 2): {"0": "Displacement", "1": "1-point", "2": "Window", "3": "2-point",
+              "128": "Dynamic", "129": "1-window", "130": "3-point",
+              "131": "FGS 1-point", "132": "Transparent 1-point"},
     (63, 2): {"0": "Displacement", "1": "1-point", "2": "Window", "3": "2-point",
               "128": "Dynamic", "129": "1-window", "130": "3-point",
               "131": "FGS 1-point", "132": "Transparent 1-point"},
@@ -290,6 +301,7 @@ for v in alltag("Variable"):
             }
             items.append(entry)
     else:
+        dh = DIRECT_HINTS.get((idx, 0), {})
         entry = {
             "index": idx,
             "sub": 0,
@@ -304,8 +316,8 @@ for v in alltag("Variable"):
             "range": t.get("range"),
             "values": clean_values(t.get("range"), t.get("values"), (idx, 0)),
             "default": v.attrib.get("defaultValue"),
-            "gradient": 0,
-            "unit": "",
+            "gradient": dh.get("gradient", 0),
+            "unit": dh.get("unit", ""),
             "displayFormat": "",
             "fixedLength": t.get("fixedLength"),
             "group": group_for(idx, name),
@@ -364,6 +376,15 @@ STANDARD_PARAMS = [
             {"value": "1", "name": "Locked"},
         ],
         "group": "Device commands",
+    },
+    {
+        "index": 32, "sub": 0, "var_id": "V_ErrorCount",
+        "var_name": "Error Count", "name": "Error Count",
+        "label": "Error Count",
+        "desc": "IO-Link standard error counter for the device.",
+        "access": "ro", "kind": "uint", "bits": 16,
+        "values": [],
+        "group": "Monitoring / device",
     },
 ]
 for sp in STANDARD_PARAMS:

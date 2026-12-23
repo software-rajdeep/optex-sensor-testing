@@ -617,11 +617,11 @@
      "values": [
       {
        "value": "0",
-       "name": "Deactivated"
+       "name": "Displacement"
       },
       {
        "value": "1",
-       "name": "Single point"
+       "name": "1-point"
       },
       {
        "value": "2",
@@ -629,7 +629,7 @@
       },
       {
        "value": "3",
-       "name": "Two point"
+       "name": "2-point"
       },
       {
        "value": "128",
@@ -1011,8 +1011,8 @@
      },
      "values": [],
      "default": "0",
-     "gradient": 0,
-     "unit": "",
+     "gradient": 0.1,
+     "unit": "mm",
      "displayFormat": "",
      "fixedLength": null,
      "group": "Common settings"
@@ -1666,8 +1666,8 @@
      },
      "values": [],
      "default": null,
-     "gradient": 0,
-     "unit": "",
+     "gradient": 1,
+     "unit": "day",
      "displayFormat": "",
      "fixedLength": null,
      "group": "Maintenance"
@@ -1730,8 +1730,8 @@
      },
      "values": [],
      "default": null,
-     "gradient": 0,
-     "unit": "",
+     "gradient": 1,
+     "unit": "day",
      "displayFormat": "",
      "fixedLength": null,
      "group": "Maintenance"
@@ -1762,8 +1762,8 @@
      },
      "values": [],
      "default": null,
-     "gradient": 0,
-     "unit": "",
+     "gradient": 1,
+     "unit": "day",
      "displayFormat": "",
      "fixedLength": null,
      "group": "Maintenance"
@@ -2073,7 +2073,7 @@
       },
       {
        "value": "1",
-       "name": "ECO"
+       "name": "Eco"
       },
       {
        "value": "2",
@@ -2521,6 +2521,34 @@
      "group": "Device commands"
     }
    ]
+  },
+  {
+   "index": 32,
+   "var_id": "V_ErrorCount",
+   "name": "Error Count",
+   "access": "ro",
+   "group": "Monitoring / device",
+   "items": [
+    {
+     "index": 32,
+     "sub": 0,
+     "var_id": "V_ErrorCount",
+     "var_name": "Error Count",
+     "name": "Error Count",
+     "label": "Error Count",
+     "desc": "IO-Link standard error counter for the device.",
+     "access": "ro",
+     "kind": "uint",
+     "bits": 16,
+     "range": null,
+     "values": [],
+     "default": null,
+     "gradient": 0,
+     "unit": "",
+     "displayFormat": "",
+     "group": "Monitoring / device"
+    }
+   ]
   }
  ],
  "items": [
@@ -2930,11 +2958,11 @@
    "values": [
     {
      "value": "0",
-     "name": "Deactivated"
+     "name": "Displacement"
     },
     {
      "value": "1",
-     "name": "Single point"
+     "name": "1-point"
     },
     {
      "value": "2",
@@ -2942,7 +2970,7 @@
     },
     {
      "value": "3",
-     "name": "Two point"
+     "name": "2-point"
     },
     {
      "value": "128",
@@ -3288,8 +3316,8 @@
    },
    "values": [],
    "default": "0",
-   "gradient": 0,
-   "unit": "",
+   "gradient": 0.1,
+   "unit": "mm",
    "displayFormat": "",
    "fixedLength": null,
    "group": "Common settings"
@@ -3853,8 +3881,8 @@
    },
    "values": [],
    "default": null,
-   "gradient": 0,
-   "unit": "",
+   "gradient": 1,
+   "unit": "day",
    "displayFormat": "",
    "fixedLength": null,
    "group": "Maintenance"
@@ -3899,8 +3927,8 @@
    },
    "values": [],
    "default": null,
-   "gradient": 0,
-   "unit": "",
+   "gradient": 1,
+   "unit": "day",
    "displayFormat": "",
    "fixedLength": null,
    "group": "Maintenance"
@@ -3922,8 +3950,8 @@
    },
    "values": [],
    "default": null,
-   "gradient": 0,
-   "unit": "",
+   "gradient": 1,
+   "unit": "day",
    "displayFormat": "",
    "fixedLength": null,
    "group": "Maintenance"
@@ -4197,7 +4225,7 @@
     },
     {
      "value": "1",
-     "name": "ECO"
+     "name": "Eco"
     },
     {
      "value": "2",
@@ -4580,6 +4608,25 @@
    "unit": "",
    "displayFormat": "",
    "group": "Device commands"
+  },
+  {
+   "index": 32,
+   "sub": 0,
+   "var_id": "V_ErrorCount",
+   "var_name": "Error Count",
+   "name": "Error Count",
+   "label": "Error Count",
+   "desc": "IO-Link standard error counter for the device.",
+   "access": "ro",
+   "kind": "uint",
+   "bits": 16,
+   "range": null,
+   "values": [],
+   "default": null,
+   "gradient": 0,
+   "unit": "",
+   "displayFormat": "",
+   "group": "Monitoring / device"
   }
  ]
 }

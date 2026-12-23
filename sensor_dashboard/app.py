@@ -13,7 +13,7 @@ The existing za_bl150_dashboard folder is left untouched.
 Standard library only. Environment overrides:
   ZA_MASTER_HOST (192.168.1.13)  ZA_MASTER_PORT (502)
   SENSOR_HTTP_HOST (127.0.0.1)   SENSOR_HTTP_PORT (8796)
-  ZA_PORT_NO (15)                CD2S_PORT_NO (auto-detect)
+  ZA_PORT_NO (auto-detect)        CD2S_PORT_NO (auto-detect)
 """
 import json
 import os
@@ -228,7 +228,8 @@ SENSOR_DEFS = {
         "name": "OPTEX ZA-BL150",
         "short": "ZA-BL150",
         "kind": "za",
-        "channel": int(os.environ.get("ZA_PORT_NO", "15")),
+        "channel": int(os.environ["ZA_PORT_NO"]) if os.environ.get("ZA_PORT_NO") else None,
+        "model_match": "ZA-BL",
         "catalog": "catalog_za_bl150.json",
     },
     "cd2s50": {
@@ -402,7 +403,8 @@ def _new_live():
     return {
         "ok": False, "ts": 0, "error": None,
         "pid": None, "serial": None, "firmware": None, "hardware": None,
-        "vendor": None, "product": None, "product_text": None,
+        "vendor": None, "vendor_text": None, "product": None,
+        "product_id": None, "product_text": None, "application_tag": None,
         "measurement_raw": None, "measurement_mm": None, "measurement_text": "—",
         "measurement_unit": None,
         "secondary_raw": None, "secondary_value": None, "secondary_text": None, "secondary_label": None,
@@ -464,8 +466,9 @@ ACTIVE = {"sensor": SENSOR_ORDER[0]}
 REFRESH_FLAGS = {sid: threading.Event() for sid in SENSOR_ORDER}
 
 IDENTITY_ITEMS = [
-    (0x10, "vendor"), (0x12, "product"), (0x14, "product_text"),
-    (0x15, "serial"), (0x16, "hardware"), (0x17, "firmware"),
+    (0x10, "vendor"), (0x11, "vendor_text"), (0x12, "product"),
+    (0x13, "product_id"), (0x14, "product_text"), (0x15, "serial"),
+    (0x16, "hardware"), (0x17, "firmware"), (0x18, "application_tag"),
 ]
 
 _WARN_BITS = [
