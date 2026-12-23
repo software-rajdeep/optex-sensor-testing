@@ -389,10 +389,7 @@ def channel_for(sid):
     if time.time() - _SA_SCAN["ts"] > 2.0:
         _SA_SCAN["ts"] = time.time()
         for c in range(16):
-            try:
-                model = _word_string(read_regs(DEVICE_MODEL_BASE + c * DEVICE_MODEL_WORDS, 16))
-            except Exception:
-                model = ""
+            model = _word_string(read_regs(DEVICE_MODEL_BASE + c * DEVICE_MODEL_WORDS, 16))
             if token and token in model.upper():
                 cfg["channel"] = c
                 return c
